@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>数1A・2BC基礎問題ランダム生成</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#edf1f8; --panel:#ffffff; --panel2:#f4f7fc; --ink:#16233f; --muted:#5b6b88;
+  --line:#d7e0ef; --accent:#2f4bff; --accent-ink:#ffffff; --good:#0a8a5c; --good-bg:#e2f5ec;
+  --bad:#d63a4e; --bad-bg:#fde9ec; --warn:#b97a08;
+  --c1:#2f6bff; --cA:#0a9a8a; --c2:#7a4fe0; --cB:#e07b1f; --cC:#d63a7a;
+  --shadow:0 10px 30px rgba(22,35,63,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1322;--panel:#16203a;--panel2:#1b2745;--ink:#eef2fb;--muted:#a3b1cb;--line:#2b3a5f;
+  --accent:#7d96ff;--accent-ink:#0d1322;--good:#3fd598;--good-bg:#123528;--bad:#ff7d8f;--bad-bg:#3d1a24;
+  --shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 48px}
+.lead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin:2px 2px 16px}
+.lead h1{font-size:1.35rem;margin:0;font-weight:900;letter-spacing:.01em}
+.lead p{margin:0;color:var(--muted);font-size:.92rem}
+.lead .total{margin-left:auto;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.85rem;color:var(--muted)}
+.lead .total b{color:var(--accent);font-size:1.05rem}
+.layout{display:grid;grid-template-columns:308px 1fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.controls{padding:16px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto}
+.controls h2{font-size:.8rem;margin:14px 0 8px;color:var(--muted);letter-spacing:.12em}
+.controls h2:first-child{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;
+  padding:7px 13px;font-weight:700;font-size:.92rem}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.units{display:flex;flex-wrap:wrap;gap:6px}
+.unit{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;
+  padding:7px 10px;font-size:.88rem;font-weight:700;text-align:left}
+.unit small{display:block;font-weight:500;color:var(--muted);font-size:.7rem;margin-top:1px}
+.unit[aria-pressed="true"]{border-color:var(--accent);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--accent)}
+.unit[aria-pressed="true"] small{color:var(--accent)}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 4px;font-weight:700;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px rgba(22,35,63,.14)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+.stat b{display:block;font-size:1.25rem;font-family:ui-monospace,"SF Mono",Consolas,monospace;line-height:1.1}
+.stat span{font-size:.72rem;color:var(--muted);font-weight:700}
+.hist{display:flex;gap:4px;margin-top:10px;min-height:10px}
+.hist i{width:18px;height:8px;border-radius:4px;background:var(--line)}
+.hist i.ok{background:var(--good)} .hist i.ng{background:var(--bad)}
+details.patterns{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+details.patterns summary{cursor:pointer;font-weight:700;font-size:.9rem;padding:6px 0;min-height:2rem}
+details.patterns h3{font-size:.82rem;margin:12px 0 4px}
+details.patterns ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.82rem;line-height:1.65}
+.stage{min-width:0}
+.qcard{padding:22px 22px 20px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.badge{color:#fff;font-weight:900;font-size:.8rem;border-radius:8px;padding:4px 10px}
+.badge.subj{background:var(--ink);color:var(--bg)}
+.pat{color:var(--muted);font-size:.88rem;font-weight:700}
+.qno{margin-left:auto;font-family:ui-monospace,"SF Mono",Consolas,monospace;color:var(--muted);font-size:.85rem}
+.qtext{font-size:1.22rem;line-height:2.05;font-weight:700;overflow-wrap:anywhere}
+.qtext .note{display:block;font-size:.92rem;color:var(--muted);font-weight:500;line-height:1.7}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.choice{display:flex;gap:12px;align-items:center;text-align:left;background:var(--panel2);
+  border:2px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);
+  font-size:1.08rem;font-weight:700;line-height:1.9;min-height:64px;overflow-wrap:anywhere}
+.choice:hover{border-color:var(--accent)}
+.choice .lab{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);
+  display:grid;place-items:center;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.9rem;background:var(--panel)}
+.choice.correct{border-color:var(--good);background:var(--good-bg)}
+.choice.correct .lab{background:var(--good);border-color:var(--good);color:#fff}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.choice.wrong .lab{background:var(--bad);border-color:var(--bad);color:#fff}
+.choice:disabled{cursor:default;opacity:1}
+.verdict{margin-top:18px;border-radius:14px;padding:14px 16px;line-height:1.9;font-size:1rem;display:none}
+.verdict.show{display:block}
+.verdict.ok{background:var(--good-bg)} .verdict.ng{background:var(--bad-bg)}
+.verdict b.head{font-size:1.1rem}
+.verdict .exp{margin-top:4px}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 22px;font-weight:900;font-size:1rem;min-height:48px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.kbd{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.78rem;color:var(--muted);margin-top:12px}
+.sethead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.sethead h2{margin:0;font-size:1.1rem}
+.sethead .sp{flex:1}
+.setlist{padding:6px 22px 20px}
+.setitem{padding:18px 0;border-bottom:1px dashed var(--line)}
+.setitem:last-child{border-bottom:0}
+.setitem .qtext{font-size:1.08rem}
+.setitem .ans{display:none;margin-top:10px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;line-height:1.9}
+.setlist.reveal .ans{display:block}
+.setitem .ans b{color:var(--good)}
+/* math bits */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;
+  line-height:1.25;font-size:.9em;font-weight:700}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .32em}
+.fr>span:last-child{padding:0 .32em}
+.rt{border-top:1.6px solid currentColor;padding:0 .08em}
+.ov{border-top:1.6px solid currentColor;padding:0 .05em}
+sup,sub{font-size:.68em;line-height:0}
+.va{position:relative;display:inline-block;padding-top:.32em}
+.va::before{content:"→";position:absolute;top:-.28em;left:50%;transform:translateX(-50%);font-size:.72em;font-weight:700}
+.setb{font-weight:900}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:12px}
+  .stage{order:-1}
+  .controls{position:static;max-height:none;overflow:visible;padding:13px}
+  .choices{grid-template-columns:1fr}
+  .qtext{font-size:1.12rem}
+  .lead{margin-bottom:10px;gap:4px 12px}
+  .lead h1{font-size:1.2rem}
+  .lead p{font-size:.85rem}
+  .lead .total{margin-left:0}
+  .kbd{display:none}
+  .controls h2{margin:10px 0 6px}
+  .tab{padding:6px 11px;font-size:.88rem}
+  .units{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .unit{padding:6px 7px;font-size:.8rem;line-height:1.35}
+  .unit small{font-size:.64rem}
+  .qcard{padding:17px 16px 16px}
+}
+@media print{
+  .controls,.actions,.kbd,.lead .total{display:none!important}
+  body{background:#fff}.layout{grid-template-columns:1fr}
+  .panel{box-shadow:none;border:0}
+  .setlist .ans{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lead">
+    <h1>基礎パターン演習</h1>
+    <p>数I・A・II・B・C — 単元を選ぶと、その単元の色々なパターンからランダムに出題します。</p>
+    <div class="total">収録 <b id="totalPat">–</b> パターン / <span id="totalUnit">–</span> 単元</div>
+  </div>
+  <div class="layout">
+    <aside class="panel controls">
+      <h2>科目</h2>
+      <div class="tabs" id="subjTabs"></div>
+      <h2>単元</h2>
+      <div class="units" id="unitChips"></div>
+      <h2>レベル</h2>
+      <div class="seg" id="lvSeg">
+        <button data-lv="1" aria-pressed="true">基礎</button>
+        <button data-lv="2" aria-pressed="false">基礎＋ちょい応用</button>
+      </div>
+      <h2>モード</h2>
+      <div class="seg" id="modeSeg">
+        <button data-mode="single" aria-pressed="true">1問ずつ</button>
+        <button data-mode="set" aria-pressed="false">10問セット</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stN">0</b><span>解答数</span></div>
+        <div class="stat"><b id="stRate">–</b><span>正解率</span></div>
+        <div class="stat"><b id="stStreak">0</b><span>連続正解</span></div>
+      </div>
+      <div class="hist" id="hist" aria-hidden="true"></div>
+      <details class="patterns">
+        <summary>パターン一覧を見る</summary>
+        <div id="patList"></div>
+      </details>
+    </aside>
+    <section class="stage">
+      <div class="panel qcard" id="singleView">
+        <div class="qmeta" id="qMeta"></div>
+        <div class="qtext" id="qText"></div>
+        <div class="choices" id="choices"></div>
+        <div class="verdict" id="verdict"></div>
+        <div class="actions">
+          <button class="btn primary" id="nextBtn">次の問題 →</button>
+          <button class="btn ghost" id="giveBtn">わからない（答えを見る）</button>
+        </div>
+        <div class="kbd">キー操作: 1〜4 / A〜D で解答、Enter で次の問題</div>
+      </div>
+      <div class="panel" id="setView" hidden>
+        <div class="sethead">
+          <h2 id="setTitle">10問セット</h2><span class="sp"></span>
+          <button class="btn ghost" id="toggleAns">解答・解説を表示</button>
+          <button class="btn primary" id="newSet">新しい10問</button>
+        </div>
+        <div class="setlist" id="setList"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+let LV=1, SUBJ="all", UNIT="all", MODE="single";
+let cur=null, answered=false, qCount=0;
+const stats={n:0,ok:0,streak:0};
+const histArr=[];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;};
+const nz=(a,b)=>{let v=0;while(!v)v=R(a,b);return v;};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const fmt=n=>String(n).replace(/-/g,"−");
+function fr(n,d){d=(d===undefined?1:d);
+  if(typeof n!=="number"||typeof d!=="number")
+    return '<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';
+  if(d<0){n=-n;d=-d;}const g=gcd(n,d);n/=g;d/=g;
+  if(d===1)return fmt(n);
+  return '<span class="fr"><span>'+fmt(n)+'</span><span>'+d+'</span></span>';}
+function dec(n){let s=(Math.round(n*10000)/10000).toString();return fmt(s);}
+function sq(n){if(n===0)return "0";let a=1,m=n;
+  for(let i=2;i*i<=m;i++){while(m%(i*i)===0){m/=i*i;a*=i;}}
+  if(m===1)return ""+a;
+  return (a===1?"":a)+'√<span class="rt">'+m+'</span>';}
+/* (n/d)*sqrt(k), simplified display */
+function rv(n,d,k){const g=gcd(n,d);n/=g;d/=g;
+  if(k===1)return fr(n,d);
+  const root='√<span class="rt">'+k+'</span>';
+  if(n===1&&d===1)return root;
+  if(d===1)return n+root;
+  return fr(n,d)+root;}
+function P(terms){let s="";
+  for(const t of terms){const c=t[0],v=t[1];if(!c)continue;
+    const ac=Math.abs(c);const coef=v?(ac===1?"":(Number.isInteger(ac)?ac:fr(Math.round(ac*2),2))):(Number.isInteger(ac)?ac:fr(Math.round(ac*2),2));const body=coef+v;
+    if(!s)s=(c<0?"−":"")+body;else s+=(c<0?" − ":" + ")+body;}
+  return s||"0";}
+const quad=(a,b,c,v)=>{v=v||"x";return P([[a,v+"<sup>2</sup>"],[b,v],[c,""]]);};
+const cub=(a,b,c,d,v)=>{v=v||"x";return P([[a,v+"<sup>3</sup>"],[b,v+"<sup>2</sup>"],[c,v],[d,""]]);};
+const lin=(a,b,v)=>P([[a,v||"x"],[b,""]]);
+const plin=(a,b,v)=>"("+lin(a,b,v)+")";
+const pt=(x,y)=>"("+x+", "+y+")";
+const cx=(a,b)=>P([[a,""],[b,"i"]]);
+const va=s=>'<span class="va">'+s+"</span>";
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+function nCr(n,r){if(r<0||r>n)return 0;r=Math.min(r,n-r);let v=1;for(let i=0;i<r;i++)v=v*(n-i)/(i+1);return Math.round(v);}
+function nPr(n,r){let v=1;for(let i=0;i<r;i++)v*=n-i;return v;}
+function Q(pat,q,ans,wrongs,exp){return{pat:pat,q:q,ans:String(ans),wrongs:wrongs.map(String),exp:exp};}
+function numW(ans,ds){ds=ds||[1,-1,2];return ds.map(d=>fmt(ans+d));}
+function uniqW(ans,cands){const seen=new Set([String(ans).replace(/<\/?(span|sup|sub|br)[^>]*>/g,"")]);const out=[];
+  for(const c of cands){const k=String(c).replace(/<\/?(span|sup|sub|br)[^>]*>/g,"");
+    if(!seen.has(k)){seen.add(k);out.push(String(c));}if(out.length===3)break;}
+  return out;}
+function G(pat,fn,lv){fn.pat=pat;fn.lv=lv||1;return fn;}
+const UNITS=[];
+function U(id,subj,name,gens){UNITS.push({id:id,subj:subj,name:name,gens:gens});}
+const SUBJ_COLOR={"数I":"var(--c1)","数A":"var(--cA)","数II":"var(--c2)","数B":"var(--cB)","数C":"var(--cC)"};
+const TRIPLES=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[12,16,20]];
+/* ================= 数I ================= */
+U("siki","数I","数と式",[
+G("展開・基本",()=>{const a=nz(-6,6),b=nz(-6,6);
+  return Q("展開・基本","次の式を展開せよ。<br>"+plin(1,a)+plin(1,b),
+  quad(1,a+b,a*b),[quad(1,a+b,-a*b),quad(1,a*b,a+b),quad(1,-(a+b),a*b)],
+  "(x+a)(x+b) = x<sup>2</sup> + (a+b)x + ab。a="+fmt(a)+", b="+fmt(b)+" を代入する。");}),
+G("展開・平方と和差",()=>{if(Math.random()<0.5){const a=R(2,4),b=nz(-5,5);
+    return Q("展開・平方",plin(a,b)+"<sup>2</sup> を展開せよ。",
+    quad(a*a,2*a*b,b*b),[quad(a*a,a*b,b*b),quad(a,2*a*b,b*b),quad(a*a,2*a*b,-b*b)],
+    "(ax+b)<sup>2</sup> = a<sup>2</sup>x<sup>2</sup> + 2abx + b<sup>2</sup>。真ん中の項は 2abx。");}
+  const a=R(2,9);
+  return Q("展開・和と差",plin(1,a)+plin(1,-a)+" を展開せよ。",
+  P([[1,"x<sup>2</sup>"],[-a*a,""]]),[P([[1,"x<sup>2</sup>"],[a*a,""]]),quad(1,-2*a,-a*a),quad(1,-a,-a*a)],
+  "(x+a)(x−a) = x<sup>2</sup> − a<sup>2</sup>。");}),
+G("因数分解・基本",()=>{let a=nz(-7,7),b=nz(-7,7);if(a===b)b+=2;
+  return Q("因数分解・基本",quad(1,a+b,a*b)+" を因数分解せよ。",
+  plin(1,a)+plin(1,b),[plin(1,-a)+plin(1,-b),plin(1,a)+plin(1,-b),plin(1,-a)+plin(1,b)],
+  "和が "+fmt(a+b)+"、積が "+fmt(a*b)+" になる2数は "+fmt(a)+" と "+fmt(b)+"。");}),
+G("因数分解・たすき掛け",()=>{const a=R(2,3),c=R(2,3),b=R(1,5),d=nz(-5,5);
+  const A=a*c,B=a*d+b*c,C=b*d;
+  return Q("因数分解・たすき掛け",quad(A,B,C)+" を因数分解せよ。",
+  plin(a,b)+plin(c,d),[plin(a,d)+plin(c,b),plin(a,-b)+plin(c,-d),plin(a,b)+plin(c,-d)],
+  "たすき掛け: "+a+"×"+c+"="+A+"、"+fmt(b)+"×"+fmt(d)+"="+fmt(C)+"、"+a+"×("+fmt(d)+")+"+fmt(b)+"×"+c+"="+fmt(B)+"。");},2),
+G("平方根の計算",()=>{const k=pick([2,3,5,6,7]);let p=R(2,5),q=R(2,5);if(p===q)q++;
+  return Q("平方根の計算","√<span class=\"rt\">"+(p*p*k)+"</span> + √<span class=\"rt\">"+(q*q*k)+"</span> を簡単にせよ。",
+  sq((p+q)*(p+q)*k),[sq((p+q+1)*(p+q+1)*k),sq(p*p*k+q*q*k),sq((p-q)*(p-q)*k)],
+  "√"+(p*p*k)+" = "+p+"√"+k+"、√"+(q*q*k)+" = "+q+"√"+k+" だから和は "+(p+q)+"√"+k+"。");}),
+G("分母の有理化",()=>{const b=pick([2,3,5,6,7]);let a=R(2,9);if(a%b===0)a++;
+  const root='√<span class="rt">'+b+"</span>";
+  return Q("分母の有理化",fr(a,"√"+b)+" の分母を有理化せよ。",
+  fr(a,b)+root,[a+root,fr(a,b),fr(b,a)+root],
+  "分母・分子に √"+b+" を掛けると "+fr(a,b)+"√"+b+"。");}),
+G("有理化・共役な式",()=>{const a=pick([2,3,5,6,7,10]);
+  const root='√<span class="rt">'+a+"</span>";
+  return Q("有理化・共役な式",fr(1,"√"+a+" + 1")+" の分母を有理化せよ。",
+  fr(1,a-1)+"("+root+" − 1)",[fr(1,a-1)+"("+root+" + 1)",fr(1,a+1)+"("+root+" − 1)",root+" − 1"],
+  "分母・分子に (√"+a+" − 1) を掛けると分母は "+a+" − 1 = "+(a-1)+"。");},2),
+G("絶対値の方程式",()=>{const a=R(-5,5),b=R(2,7);
+  return Q("絶対値の方程式","|x "+(a>=0?"− "+a:"+ "+(-a))+"| = "+b+" を解け。",
+  "x = "+fmt(a+b)+", "+fmt(a-b),
+  ["x = "+fmt(a+b),"x = "+fmt(b+a)+", "+fmt(b-a),"x = "+fmt(-a+b)+", "+fmt(-a-b)],
+  "x "+(a>=0?"− "+a:"+ "+(-a))+" = ±"+b+" とおく。");}),
+G("1次不等式",()=>{const a=pick([-5,-4,-3,-2,2,3,4,5]);let t=nz(-5,5);const b=R(-5,5);
+  const c=a*t+b, ge=Math.random()<0.5;
+  const sym=ge?"≧":">", rsym=a>0?sym:(ge?"≦":"<"), wsym=a>0?(ge?"≦":"<"):sym;
+  return Q("1次不等式",lin(a,b)+" "+sym+" "+fmt(c)+" を解け。",
+  "x "+rsym+" "+fmt(t),
+  ["x "+wsym+" "+fmt(t),"x "+rsym+" "+fmt(-t),"x "+(ge?">":"≧")+" "+fmt(t)],
+  (a<0?"両辺を負の数 "+a+" で割るので不等号の向きが変わる。":"両辺を正の数 "+a+" で割るので不等号の向きはそのまま。"));}),
+G("循環小数と分数",()=>{if(Math.random()<0.5){const a=R(1,8);
+    return Q("循環小数と分数",'0.<span class="ov">'+a+"</span> を分数で表せ。",
+    fr(a,9),[fr(a,10),fr(a,99),fr(a+1,9)],
+    "0."+a+a+a+"… は "+a+"/9。");}
+  const a=R(1,9),b=R(0,9),n=a*10+b;
+  return Q("循環小数と分数",'0.<span class="ov">'+a+b+"</span> を分数で表せ。",
+  fr(n,99),[fr(n,100),fr(n,90),fr(n,9)],
+  "2桁の循環節は分母 99。"+n+"/99 を約分する。");}),
+G("式の値",()=>{const s=R(3,9),p=R(2,14);const ans=s*s-2*p;
+  return Q("式の値","x + y = "+s+", xy = "+p+" のとき、x<sup>2</sup> + y<sup>2</sup> の値を求めよ。",
+  fmt(ans),numW(ans,[2*p,-p,4]),
+  "x<sup>2</sup>+y<sup>2</sup> = (x+y)<sup>2</sup> − 2xy = "+(s*s)+" − "+(2*p)+"。");}),
+G("3乗の展開",()=>{const a=R(2,5),sg=Math.random()<0.5?1:-1;
+  return Q("3乗の展開",plin(1,sg*a)+"("+quad(1,-sg*a,a*a)+") を展開せよ。",
+  P([[1,"x<sup>3</sup>"],[sg*a*a*a,""]]),
+  [P([[1,"x<sup>3</sup>"],[-sg*a*a*a,""]]),cub(1,0,0,sg*a),P([[1,"x<sup>3</sup>"],[3*sg*a,"x"],[sg*a*a*a,""]])],
+  "(x"+(sg>0?"+":"−")+a+")(x<sup>2</sup>"+(sg>0?"−":"+")+a+"x+"+(a*a)+") = x<sup>3</sup>"+(sg>0?"+":"−")+(a*a*a)+"。");},2)
+]);
+
+U("shugo","数I","集合と命題",[
+G("集合の要素の個数",()=>{const both=R(2,9),na=both+R(2,12),nb=both+R(2,12);
+  return Q("集合の要素の個数","n(A) = "+na+", n(B) = "+nb+", n(A∩B) = "+both+" のとき、n(A∪B) を求めよ。",
+  fmt(na+nb-both),numW(na+nb-both,[both,-both,-2*both]),
+  "n(A∪B) = n(A)+n(B)−n(A∩B) = "+na+"+"+nb+"−"+both+"。");}),
+G("和集合と共通部分",()=>{const base=shuf([1,2,3,4,5,6,7,8,9]);
+  const A=base.slice(0,4).sort((x,y)=>x-y),B=base.slice(2,6).sort((x,y)=>x-y);
+  const inter=A.filter(x=>B.includes(x)),uni=[...new Set([...A,...B])].sort((x,y)=>x-y);
+  const diffA=A.filter(x=>!B.includes(x)),diffB=B.filter(x=>!A.includes(x));
+  const set=s=>"{"+s.join(", ")+"}";const askInter=Math.random()<0.5;
+  return Q("和集合と共通部分","A = "+set(A)+", B = "+set(B)+" のとき、"+(askInter?"A∩B":"A∪B")+" を求めよ。",
+  set(askInter?inter:uni),[set(askInter?uni:inter),set(diffA),set(diffB)],
+  askInter?"両方に共通する要素を集める。":"どちらかに入る要素をすべて集める。");}),
+G("補集合",()=>{const n=R(8,10);const A=shuf([1,2,3,4,5,6,7,8,9,10].slice(0,n)).slice(0,4).sort((x,y)=>x-y);
+  const comp=[];for(let i=1;i<=n;i++)if(!A.includes(i))comp.push(i);
+  const set=s=>"{"+s.join(", ")+"}";
+  const w1=comp.slice(1),w2=comp.concat([A[0]]).sort((x,y)=>x-y);
+  return Q("補集合","全体集合 U = {1, 2, …, "+n+"}, A = "+set(A)+" のとき、Ā を求めよ。",
+  set(comp),[set(A),set(w1),set(w2)],"U のうち A に入らない要素を集める。");}),
+G("部分集合の個数",()=>{const n=R(3,7),proper=Math.random()<0.5;const ans=Math.pow(2,n)-(proper?1:0);
+  return Q("部分集合の個数","要素の個数が "+n+" の集合の"+(proper?"真部分集合":"部分集合")+"の個数を求めよ。",
+  fmt(ans),uniqW(fmt(ans),[fmt(ans+(proper?1:-1)),fmt(2*n),fmt(ans-2),fmt(ans+2)]),
+  "部分集合は 2<sup>"+n+"</sup> = "+Math.pow(2,n)+" 個"+(proper?"。真部分集合は全体集合自身を除く。":"（空集合と全体集合自身を含む）。"));}),
+G("必要条件と十分条件",()=>{const sc=pick([
+    ["x = 2","x<sup>2</sup> = 4",1],["x > 3","x > 1",1],["x > 1","x > 3",0],
+    ["四角形が正方形である","四角形がひし形である",1],
+    ["n が 6 の倍数である","n が 3 の倍数である",1],
+    ["n が 3 の倍数である","n が 6 の倍数である",0],
+    ["三角形が正三角形である","三角形が二等辺三角形である",1],
+    ["x = 0","xy = 0",1],["xy = 0","x = 0",0]]);
+  const opts=["必要条件であるが十分条件ではない","十分条件であるが必要条件ではない","必要十分条件である","必要条件でも十分条件でもない"];
+  return Q("必要条件と十分条件","p: "+sc[0]+"、q: "+sc[1]+" とする。p は q であるための何条件か。",
+  opts[sc[2]],opts.filter((_,i)=>i!==sc[2]),
+  sc[2]===1?"p ⇒ q は真だが q ⇒ p は偽。だから十分条件だが必要条件ではない。"
+           :"q ⇒ p は真だが p ⇒ q は偽。だから必要条件だが十分条件ではない。");}),
+G("対偶",()=>{const sc=pick([
+    ["x > 2 ならば x<sup>2</sup> > 4","x<sup>2</sup> ≦ 4 ならば x ≦ 2","x<sup>2</sup> > 4 ならば x > 2","x ≦ 2 ならば x<sup>2</sup> ≦ 4"],
+    ["n が偶数ならば n<sup>2</sup> は偶数","n<sup>2</sup> が奇数ならば n は奇数","n<sup>2</sup> が偶数ならば n は偶数","n が奇数ならば n<sup>2</sup> は奇数"],
+    ["雨が降れば地面が濡れる","地面が濡れていなければ雨は降っていない","地面が濡れれば雨が降った","雨が降らなければ地面は濡れない"],
+    ["x = 3 ならば x<sup>2</sup> = 9","x<sup>2</sup> ≠ 9 ならば x ≠ 3","x<sup>2</sup> = 9 ならば x = 3","x ≠ 3 ならば x<sup>2</sup> ≠ 9"]]);
+  return Q("対偶","命題「"+sc[0]+"」の対偶はどれか。",sc[1],[sc[2],sc[3],sc[0]],
+  "対偶は「q でない ⇒ p でない」。元の命題と真偽が一致する。");}),
+G("命題の否定",()=>{const sc=pick([
+    ["すべての実数 x について x<sup>2</sup> ≧ 0","ある実数 x について x<sup>2</sup> < 0","すべての実数 x について x<sup>2</sup> < 0","ある実数 x について x<sup>2</sup> ≧ 0"],
+    ["x > 3","x ≦ 3","x < 3","x ≧ 3"],
+    ["a = 0 かつ b = 0","a ≠ 0 または b ≠ 0","a ≠ 0 かつ b ≠ 0","a = 0 または b = 0"],
+    ["ある整数 n について n<sup>2</sup> = 2","すべての整数 n について n<sup>2</sup> ≠ 2","ある整数 n について n<sup>2</sup> ≠ 2","すべての整数 n について n<sup>2</sup> = 2"]]);
+  return Q("命題の否定","「"+sc[0]+"」の否定はどれか。",sc[1],[sc[2],sc[3],"否定は存在しない"],
+  "「すべての」⇔「ある」、「かつ」⇔「または」を入れ替え、不等号の否定に注意する。");}),
+G("条件を満たす要素",()=>{if(Math.random()<0.5){const a=R(-4,0),b=a+R(4,7);
+    const cnt=b-a; /* a < x <= b integers */
+    return Q("条件を満たす要素","集合 {x | "+fmt(a)+" < x ≦ "+b+", x は整数} の要素の個数を求めよ。",
+    fmt(cnt),numW(cnt,[1,-1,2]),"該当する整数は "+fmt(a+1)+" から "+b+" までの "+cnt+" 個。");}
+  const n=pick([10,15,20,30]);const primes=[2,3,5,7,11,13,17,19,23,29].filter(p=>p<=n);
+  return Q("条件を満たす要素",n+" 以下の素数の個数を求めよ。",
+  fmt(primes.length),numW(primes.length,[1,-1,2]),n+" 以下の素数は "+primes.join(", ")+"。");}),
+G("ド・モルガンの法則",()=>{const both=R(2,8),na=both+R(3,10),nb=both+R(3,10);
+  const uni=na+nb-both,U=uni+R(2,12);const ans=U-uni;
+  return Q("ド・モルガンの法則","n(U) = "+U+", n(A) = "+na+", n(B) = "+nb+", n(A∩B) = "+both+" のとき、n(Ā∩B̄) を求めよ。",
+  fmt(ans),numW(ans,[both,-both,2]),
+  "Ā∩B̄ は「A にも B にも入らない」部分。n(A∪B) = "+uni+" だから "+U+" − "+uni+"。");},2)
+]);
+
+U("niji","数I","2次関数",[
+G("平方完成と頂点",()=>{const p=nz(-5,5),q=R(-6,6);const b=-2*p,c=p*p+q;
+  return Q("平方完成と頂点","y = "+quad(1,b,c)+" のグラフの頂点の座標を求めよ。",
+  pt(fmt(p),fmt(q)),[pt(fmt(-p),fmt(q)),pt(fmt(p),fmt(-q)),pt(fmt(b),fmt(c))],
+  "平方完成すると y = (x "+(p>=0?"− "+p:"+ "+(-p))+")<sup>2</sup> "+(q>=0?"+ "+q:"− "+(-q))+"。");}),
+G("最大値・最小値（頂点）",()=>{const p=nz(-5,5),q=R(-4,8),down=Math.random()<0.5;
+  const a=down?-1:1;
+  return Q("最大値・最小値","y = "+(down?"−":"")+plin(1,-p)+"<sup>2</sup> "+(q>=0?"+ "+q:"− "+(-q))+" の"+(down?"最大値":"最小値")+"を求めよ。",
+  "x = "+fmt(p)+" で"+(down?"最大値":"最小値")+" "+fmt(q),
+  ["x = "+fmt(-p)+" で"+(down?"最大値":"最小値")+" "+fmt(q),
+   "x = "+fmt(p)+" で"+(down?"最小値":"最大値")+" "+fmt(q),
+   "x = 0 で"+(down?"最大値":"最小値")+" "+fmt(a*p*p+q)],
+  "頂点は ("+fmt(p)+", "+fmt(q)+") で、グラフは"+(down?"上に凸":"下に凸")+"。");}),
+G("区間での最大・最小",()=>{const p=R(-2,2),q=R(-3,3),l=p-R(1,3);let r=p+R(1,4);if(r-p===p-l)r++;
+  const fl=(l-p)*(l-p)+q,frv=(r-p)*(r-p)+q;const mx=Math.max(fl,frv),mn=q;
+  const xat=fl>frv?l:r;
+  return Q("区間での最大・最小","y = "+plin(1,-p)+"<sup>2</sup> "+(q>=0?"+ "+q:"− "+(-q))+"（"+fmt(l)+" ≦ x ≦ "+r+"）の最大値を求めよ。",
+  "x = "+fmt(xat)+" で最大値 "+mx,
+  ["x = "+fmt(p)+" で最大値 "+mn,"x = "+fmt(fl>frv?r:l)+" で最大値 "+Math.min(fl,frv),
+   "x = "+fmt(xat)+" で最大値 "+(mx+1)],
+  "下に凸なので最大値は区間の端のどちらか。端の値を比べる。");},2),
+G("判別式と共有点",()=>{const type=R(0,2);let b,c;
+  if(type===0){const r1=nz(-5,5);let r2=nz(-5,5);if(r2===r1)r2+=2;b=-(r1+r2);c=r1*r2;}
+  else if(type===1){const r=nz(-5,5);b=-2*r;c=r*r;}
+  else{b=2*R(-3,3);c=b*b/4+R(1,5);}
+  const D=b*b-4*c;const cnt=D>0?2:(D===0?1:0);
+  return Q("判別式と共有点","放物線 y = "+quad(1,b,c)+" と x 軸の共有点の個数を求めよ。",
+  cnt+" 個",["2 個","1 個","0 個"].filter(s=>s!==cnt+" 個").concat(["無数にある"]),
+  "判別式 D = "+fmt(b)+"<sup>2</sup> − 4・"+fmt(c)+" = "+fmt(D)+"。D"+(D>0?">0 なら2個":D===0?"=0 なら1個（接する）":"<0 なら0個")+"。");}),
+G("2次不等式",()=>{let a=nz(-5,4),b=a+R(2,6);const gt=Math.random()<0.5,eq=Math.random()<0.4;
+  const sym=gt?(eq?"≧":">"):(eq?"≦":"<");
+  const ans=gt?("x "+(eq?"≦":"<")+" "+fmt(a)+", x "+(eq?"≧":">")+" "+b)
+              :(fmt(a)+" "+(eq?"≦":"<")+" x "+(eq?"≦":"<")+" "+b);
+  const w1=gt?(fmt(a)+" "+(eq?"≦":"<")+" x "+(eq?"≦":"<")+" "+b)
+              :("x "+(eq?"≦":"<")+" "+fmt(a)+", x "+(eq?"≧":">")+" "+b);
+  const w2=gt?("x "+(eq?"<":"≦")+" "+fmt(a)+", x "+(eq?">":"≧")+" "+b)
+              :(fmt(a)+" "+(eq?"<":"≦")+" x "+(eq?"<":"≦")+" "+b);
+  const c1=gt?("x "+(eq?"≦":"<")+" "+fmt(-a)+", x "+(eq?"≧":">")+" "+b)
+              :(fmt(-a)+" "+(eq?"≦":"<")+" x "+(eq?"≦":"<")+" "+b);
+  const c2=gt?("x "+(eq?"≦":"<")+" "+fmt(a)+", x "+(eq?"≧":">")+" "+fmt(-b))
+              :(fmt(a)+" "+(eq?"≦":"<")+" x "+(eq?"≦":"<")+" "+fmt(-b));
+  return Q("2次不等式",quad(1,-(a+b),a*b)+" "+sym+" 0 を解け。",
+  ans,uniqW(ans,[w1,c1,c2,w2]),
+  "左辺 = (x "+(a>=0?"− "+a:"+ "+(-a))+")(x − "+b+")。グラフが x 軸の"+(gt?"上":"下")+"にある範囲を読む。");}),
+G("2次方程式の解",()=>{if(Math.random()<0.5){let a=nz(-6,6),b=nz(-6,6);if(a===b)b+=3;
+    const hi=Math.max(a,b),lo=Math.min(a,b);
+    return Q("2次方程式の解",quad(1,-(a+b),a*b)+" = 0 を解け。",
+    "x = "+fmt(lo)+", "+fmt(hi),
+    ["x = "+fmt(-lo)+", "+fmt(-hi),"x = "+fmt(lo),"x = "+fmt(hi)+", "+fmt(lo+1)],
+    "因数分解すると (x "+(a>=0?"− "+a:"+ "+(-a))+")(x "+(b>=0?"− "+b:"+ "+(-b))+") = 0。");}
+  const p=nz(-4,4);let k=pick([2,3,5,6,7]);const c=p*p-k;
+  return Q("2次方程式の解",quad(1,2*p,c)+" = 0 を解け。",
+  "x = "+fmt(-p)+" ± √<span class=\"rt\">"+k+"</span>",
+  ["x = "+fmt(p)+" ± √<span class=\"rt\">"+k+"</span>",
+   "x = "+fmt(-p)+" ± "+fr(1,2)+"√<span class=\"rt\">"+k+"</span>",
+   "x = "+fmt(-p)+" ± √<span class=\"rt\">"+(k+1)+"</span>"],
+  "解の公式（偶数公式）: x = "+fmt(-p)+" ± √("+fmt(p)+"<sup>2</sup> − "+fmt(c)+")。");}),
+G("グラフの平行移動",()=>{const p=nz(-5,5),q=nz(-5,5);
+  return Q("グラフの平行移動","放物線 y = x<sup>2</sup> を x 軸方向に "+fmt(p)+"、y 軸方向に "+fmt(q)+" だけ平行移動した放物線の方程式を求めよ。",
+  "y = "+plin(1,-p)+"<sup>2</sup> "+(q>=0?"+ "+q:"− "+(-q)),
+  ["y = "+plin(1,p)+"<sup>2</sup> "+(q>=0?"+ "+q:"− "+(-q)),
+   "y = "+plin(1,-p)+"<sup>2</sup> "+(q>=0?"− "+q:"+ "+(-q)),
+   "y = "+plin(1,p)+"<sup>2</sup> "+(q>=0?"− "+q:"+ "+(-q))],
+  "x を x − ("+fmt(p)+") に、y を y − ("+fmt(q)+") に置き換える。");}),
+G("頂点と1点から式決定",()=>{const p=R(-3,3),q=R(-3,5),a=pick([-3,-2,2,3]);const x0=p+pick([-2,-1,1,2]);
+  const y0=a*(x0-p)*(x0-p)+q;
+  return Q("頂点と1点から式決定","頂点が ("+fmt(p)+", "+fmt(q)+") で、点 ("+x0+", "+fmt(y0)+") を通る放物線 y = a"+plin(1,-p)+"<sup>2</sup> "+(q>=0?"+ "+q:"− "+(-q))+" の a を求めよ。",
+  fmt(a),numW(a,[1,-1,-2*a]),"x = "+x0+", y = "+fmt(y0)+" を代入して a について解く。");}),
+G("放物線と直線の共有点",()=>{const m=R(-4,4);const type=R(0,2);
+  /* x^2 = mx + k  => x^2 - mx - k =0, D=m^2+4k */
+  let k;if(type===0)k=R(1,6);else if(type===1){k=-(m*m)/4;if(!Number.isInteger(k))k=0;}
+  else k=-R(3,8);
+  const D=m*m+4*k;const cnt=D>0?2:(D===0?1:0);
+  return Q("放物線と直線の共有点","放物線 y = x<sup>2</sup> と直線 y = "+lin(m,k)+" の共有点の個数を求めよ。",
+  cnt+" 個",["2 個","1 個","0 個"].filter(s=>s!==cnt+" 個").concat(["無数にある"]),
+  "連立すると x<sup>2</sup> − ("+fmt(m)+")x − ("+fmt(k)+") = 0。判別式 D = "+fmt(D)+"。");},2),
+G("定義域と値域",()=>{const a=R(1,4),b=a+R(1,3);const mx=Math.max(a*a,b*b);
+  return Q("定義域と値域","y = x<sup>2</sup>（"+fmt(-a)+" ≦ x ≦ "+b+"）の値域を求めよ。",
+  "0 ≦ y ≦ "+mx,
+  [fr(a*a,1)+" ≦ y ≦ "+mx,"0 ≦ y ≦ "+(a*a+b*b),fmt(-mx)+" ≦ y ≦ "+mx],
+  "頂点 x=0 が区間内にあるので最小値 0、最大値は端の大きい方 "+mx+"。");})
+]);
+
+U("keiryo","数I","図形と計量",[
+G("三角比の値",()=>{const T=[[30,"1/2","√3/2","1/√3"],[45,"√2/2","√2/2","1"],[60,"√3/2","1/2","√3"],
+    [90,"1","0","定義されない"],[120,"√3/2","−1/2","−√3"],[135,"√2/2","−√2/2","−1"],[150,"1/2","−√3/2","−1/√3"]];
+  const e=pick(T),f=pick([["sin",1],["cos",2],["tan",3]]);
+  const disp=s=>s.replace("√3/2",rv(1,2,3)).replace("√2/2",rv(1,2,2))
+    .replace("1/√3",rv(1,3,3)).replace("1/2",fr(1,2))
+    .replace("√3",'√<span class="rt">3</span>').replace("−","−");
+  const all=["1/2","√3/2","√2/2","1","0","−1/2","−√3/2","−√2/2","−1","√3","−√3","1/√3","−1/√3"];
+  const wrongs=shuf(all.filter(s=>s!==e[f[1]])).slice(0,3).map(disp);
+  return Q("三角比の値",f[0]+" "+e[0]+"° の値を求めよ。",disp(e[f[1]]),wrongs,
+  "単位円（半径1の円）上の点の座標から読む。"+e[0]+"° の点は (cos, sin) = ("+disp(e[2])+", "+disp(e[1])+")。");}),
+G("三角比の相互関係",()=>{const t=pick(TRIPLES.slice(0,5));const a=t[0],b=t[1],c=t[2];
+  const askCos=Math.random()<0.5;
+  return Q("三角比の相互関係","θ は鋭角で sin θ = "+fr(a,c)+" のとき、"+(askCos?"cos θ":"tan θ")+" を求めよ。",
+  askCos?fr(b,c):fr(a,b),
+  askCos?[fr(a,b),fr(c,b),fr(b,a)]:[fr(b,a),fr(a,c),fr(c,a)],
+  "sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1 より cos θ = "+fr(b,c)+"（鋭角なので正）。tan θ = sin θ / cos θ。");}),
+G("正弦定理",()=>{const A=pick([[30,1,1],[45,1,2],[60,1,3],[90,2,1]]); /* sin = A1/2 * sqrt(A2) except 90 */
+  const Rr=pick([2,4,5,10]);let aHtml;
+  if(A[0]===90)aHtml=fmt(2*Rr);else aHtml=rv(2*Rr*A[1],2,A[2]);
+  if(Math.random()<0.5)
+    return Q("正弦定理","△ABC の外接円の半径が "+Rr+"、A = "+A[0]+"° のとき、辺 a = BC の長さを求めよ。",
+    aHtml,uniqW(aHtml,[rv(Rr,2,A[2]),fmt(2*Rr),rv(2*Rr,1,A[2]===1?2:A[2]),fmt(Rr)]),
+    "正弦定理 a / sin A = 2R より a = 2・"+Rr+"・sin "+A[0]+"°。");
+  return Q("正弦定理","△ABC で a = BC = "+aHtml+"、A = "+A[0]+"° のとき、外接円の半径 R を求めよ。",
+  fmt(Rr),numW(Rr,[1,2,5]),
+  "正弦定理 a / sin A = 2R より R = a / (2 sin "+A[0]+"°)。");}),
+G("余弦定理",()=>{const a=R(3,8),b=R(3,8),C=pick([60,90,120]);
+  const cosC=C===60?0.5:(C===90?0:-0.5);
+  const c2=a*a+b*b-2*a*b*cosC;
+  const w1=a*a+b*b+2*a*b*cosC,w2=a*a+b*b,w3=(a-b)*(a-b);
+  return Q("余弦定理","△ABC で AB = "+a+", AC = "+b+", A = "+C+"° のとき、BC の長さを求めよ。",
+  sq(c2),uniqW(sq(c2),[sq(Math.max(w1,1)),sq(w2),sq(Math.max(w3,1)),fmt(a+b),sq(c2+1)]),
+  "余弦定理: BC<sup>2</sup> = "+a+"<sup>2</sup> + "+b+"<sup>2</sup> − 2・"+a+"・"+b+"・cos "+C+"° = "+c2+"。");}),
+G("三角形の面積",()=>{const a=2*R(2,6),b=R(3,9),C=pick([[30,1,1],[45,1,2],[60,1,3],[90,2,1],[120,1,3],[150,1,1]]);
+  /* S = 1/2 a b sinC ; sinC = C1/2 sqrt(C2) (90:1) */
+  let ans;if(C[0]===90)ans=fr(a*b,2);else ans=rv(a*b*C[1],4,C[2]);
+  return Q("三角形の面積","△ABC で AB = "+a+", AC = "+b+", A = "+C[0]+"° のとき、面積 S を求めよ。",
+  ans,uniqW(ans,[fmt(a*b),fr(a*b,4),fmt(a*b/2+2),rv(a*b*C[1],2,C[2])]),
+  "S = (1/2)・AB・AC・sin A = (1/2)・"+a+"・"+b+"・sin "+C[0]+"°。");}),
+G("仰角と高さ",()=>{const ang=pick([30,45,60]);const d=ang===45?R(10,40):10*R(1,4);
+  let ans;if(ang===45)ans=fmt(d);else if(ang===30)ans=rv(d,3,3);else ans=rv(d,1,3);
+  return Q("仰角と高さ","建物から "+d+" m 離れた地点で屋上を見上げた角度（仰角）が "+ang+"° であった。目の高さを無視すると、建物の高さは何 m か。",
+  ans,[ang===45?rv(d,1,3):fmt(d),ang===30?rv(d,1,3):rv(d,3,3),fmt(2*d)],
+  "高さ = "+d+" × tan "+ang+"°。");}),
+G("外接円の半径（面積から）",()=>{const sc=pick([[3,4,5,6],[6,8,10,24],[5,12,13,30],[8,15,17,60]]);
+  const Rr=sc[0]*sc[1]*sc[2]/(4*sc[3]);
+  return Q("外接円の半径","3辺が "+sc[0]+", "+sc[1]+", "+sc[2]+" で面積が "+sc[3]+" の三角形の外接円の半径 R を求めよ。",
+  fr(sc[0]*sc[1]*sc[2],4*sc[3]),
+  [fr(sc[0]*sc[1]*sc[2],2*sc[3]),fr(sc[0]*sc[1]*sc[2],8*sc[3]),fmt((sc[0]+sc[1]+sc[2])/2)],
+  "S = abc / (4R) より R = abc / (4S)。");},2),
+G("内接円の半径",()=>{const sc=pick([[3,4,5,6],[6,8,10,24],[5,12,13,30],[8,15,17,60]]);
+  const s=(sc[0]+sc[1]+sc[2])/2,r=sc[3]/s;
+  return Q("内接円の半径","3辺が "+sc[0]+", "+sc[1]+", "+sc[2]+" で面積が "+sc[3]+" の三角形の内接円の半径 r を求めよ。",
+  fmt(r),numW(r,[1,-1,2]),
+  "S = rs（s は半周長 = "+s+"）より r = S / s。");},2),
+G("三角比の方程式",()=>{const sc=pick([
+    ["sin θ = "+fr(1,2),"θ = 30°, 150°","θ = 30°","θ = 60°, 120°","θ = 150°"],
+    ["cos θ = "+fr(1,2),"θ = 60°","θ = 60°, 120°","θ = 30°","θ = 120°"],
+    ["cos θ = −"+fr(1,2),"θ = 120°","θ = 60°","θ = 120°, 240°","θ = 150°"],
+    ["tan θ = 1","θ = 45°","θ = 45°, 135°","θ = 60°","θ = 135°"],
+    ["sin θ = "+rv(1,2,3),"θ = 60°, 120°","θ = 60°","θ = 30°, 150°","θ = 120°"]]);
+  return Q("三角比の方程式","0° ≦ θ ≦ 180° のとき、"+sc[0]+" を満たす θ を求めよ。",
+  sc[1],[sc[2],sc[3],sc[4]],"単位円の上半分で、座標がその値になる角度を読む。");}),
+G("三角比の符号",()=>{const t=pick(TRIPLES.slice(0,5));
+  return Q("三角比の符号","90° < θ < 180° で sin θ = "+fr(t[0],t[2])+" のとき、cos θ を求めよ。",
+  "−"+fr(t[1],t[2]),[fr(t[1],t[2]),"−"+fr(t[0],t[1]),fr(t[1],t[0])],
+  "第2象限では cos θ < 0。大きさは sin<sup>2</sup>θ+cos<sup>2</sup>θ=1 から。");})
+]);
+
+U("data","数I","データの分析",[
+G("平均値",()=>{const m=R(4,12);const dev=shuf([-3,-1,0,1,3]);const data=dev.map(d=>m+d);
+  const sorted=data.slice().sort((x,y)=>x-y);
+  return Q("平均値","データ "+data.join(", ")+" の平均値を求めよ。",
+  fmt(m),numW(m,[1,-1,2]),"合計は "+(5*m)+"。"+(5*m)+" ÷ 5 = "+m+"。");}),
+G("中央値",()=>{const base=R(2,8);const vals=[0,1,3,4,6,8,10].map(v=>base+v);
+  const data=shuf(vals);
+  return Q("中央値","データ "+data.join(", ")+" の中央値を求めよ。",
+  fmt(vals[3]),[fmt(vals[2]),fmt(vals[4]),fmt(Math.round(vals.reduce((s,v)=>s+v,0)/7))],
+  "小さい順に並べると "+vals.join(", ")+"。真ん中（4番目）が中央値。");}),
+G("分散と標準偏差",()=>{const sc=pick([[[-2,-2,2,2],4,2],[[-1,-1,1,1],1,1],[[-3,-1,1,3],5,null],
+    [[-2,0,0,2],2,null],[[-4,0,0,4],8,null],[[-3,-3,3,3],9,3]]);
+  const m=R(5,12),data=shuf(sc[0].map(d=>m+d));const askSd=sc[2]!==null&&Math.random()<0.5;
+  return Q("分散と標準偏差","データ "+data.join(", ")+" の"+(askSd?"標準偏差":"分散")+"を求めよ。",
+  askSd?fmt(sc[2]):fmt(sc[1]),
+  askSd?numW(sc[2],[1,-1,2]):[fmt(sc[1]+1),fmt(Math.max(sc[1]-1,0)),fmt(2*sc[1])],
+  "平均は "+m+"。偏差の2乗の平均が分散 = "+sc[1]+(askSd?"、標準偏差はその平方根。":"。"));}),
+G("最頻値と範囲",()=>{const mode=R(3,9);const data=shuf([mode-2,mode,mode,mode,mode+3,mode+5]);
+  const askMode=Math.random()<0.5;
+  return Q("最頻値と範囲","データ "+data.join(", ")+" の"+(askMode?"最頻値":"範囲")+"を求めよ。",
+  askMode?fmt(mode):fmt(7),
+  askMode?[fmt(mode-2),fmt(mode+3),fmt(mode+1)]:[fmt(5),fmt(6),fmt(8)],
+  askMode?"最も多く現れる値は "+mode+"（3回）。":"最大値 "+(mode+5)+" − 最小値 "+(mode-2)+" = 7。");}),
+G("変量の変換",()=>{const m=R(3,10),v=pick([4,9,16]),a=pick([2,3,-2]),b=R(-5,8);
+  const askVar=Math.random()<0.5;
+  const ans=askVar?a*a*v:a*m+b;
+  return Q("変量の変換","変量 x の平均が "+m+"、分散が "+v+" である。y = "+lin(a,b,"x")+" とするとき、y の"+(askVar?"分散":"平均")+"を求めよ。",
+  fmt(ans),askVar?[fmt(Math.abs(a)*v),fmt(a*a*v+b),fmt(v+b)]:[fmt(a*m),fmt(m+b),fmt(a*(m+b))],
+  askVar?"分散は a<sup>2</sup> 倍になる（"+b+" の平行移動では変わらない）。"
+        :"平均は同じ変換を受ける: "+a+"×"+m+" "+(b>=0?"+ "+b:"− "+(-b))+"。");}),
+G("相関係数",()=>{if(Math.random()<0.5){const sc=pick([[6,2,5],[8,4,5],[-9,3,5],[12,3,5],[-6,2,5]]);
+    const r=sc[0]/(sc[1]*sc[2]);
+    return Q("相関係数","共分散が "+fmt(sc[0])+"、x の標準偏差が "+sc[1]+"、y の標準偏差が "+sc[2]+" のとき、相関係数 r を求めよ。",
+    dec(r),[dec(-r),dec(r/2),dec(Math.min(r*2,0.99))],
+    "r = 共分散 / (xの標準偏差 × yの標準偏差)。");}
+  const sc=pick([["右上がりの直線に近い分布","正の強い相関","正の弱い相関","負の強い相関","相関なし"],
+    ["右下がりの直線に近い分布","負の強い相関","負の弱い相関","正の強い相関","相関なし"],
+    ["円形に散らばった分布","相関なし","正の強い相関","負の強い相関","正の弱い相関"]]);
+  return Q("相関係数","散布図が「"+sc[0]+"」であるとき、相関の様子として正しいものはどれか。",
+  sc[1],[sc[2],sc[3],sc[4]],"相関係数 r は −1 ≦ r ≦ 1。直線に近いほど |r| が1に近い。");}),
+G("偏差値",()=>{const m=pick([50,55,60]),s=pick([5,10]),k=pick([-2,-1,1,2]);const x=m+k*s/ (s===5?1:1);
+  const score=m+k*(s===10?5:5);const dev=50+10*(score-m)/s;
+  return Q("偏差値","平均 "+m+" 点、標準偏差 "+s+" 点のテストで "+score+" 点を取った。偏差値を求めよ。",
+  fmt(dev),numW(dev,[5,-5,10]),
+  "偏差値 = 50 + 10×(得点 − 平均)/標準偏差。");}),
+G("箱ひげ図の読み取り",()=>{const q1=R(10,30),med=q1+R(3,9),q3=med+R(3,9);
+  const mn=q1-R(2,8),mx=q3+R(2,10);const ask=pick(["iqr","range","med"]);
+  const ans=ask==="iqr"?q3-q1:(ask==="range"?mx-mn:med);
+  const label=ask==="iqr"?"四分位範囲":(ask==="range"?"範囲":"中央値");
+  return Q("箱ひげ図の読み取り","あるデータの最小値 "+mn+"、第1四分位数 "+q1+"、中央値 "+med+"、第3四分位数 "+q3+"、最大値 "+mx+" である。"+label+"を求めよ。",
+  fmt(ans),numW(ans,[3,-3,6]),
+  ask==="iqr"?"四分位範囲 = 第3四分位数 − 第1四分位数 = "+q3+" − "+q1+"。"
+   :ask==="range"?"範囲 = 最大値 − 最小値。":"箱の中の線が中央値。");}),
+G("平均の修正",()=>{const n=pick([5,10,20]),m=R(40,80),a=R(20,60),diff=n*R(1,3)*(Math.random()<0.5?-1:1);
+  const b=a+diff;const ans=m+diff/n;
+  return Q("平均の修正",n+" 人のテストの平均点は "+m+" 点と計算されたが、ある人の点数を "+a+" 点と誤って記録しており、正しくは "+b+" 点であった。正しい平均点を求めよ。",
+  fmt(ans),numW(ans,[diff/n,-diff/n,2]),
+  "合計が "+fmt(diff)+" 点変わるので、平均は "+fmt(diff)+" ÷ "+n+" だけ変わる。");},2)
+]);
+/* ================= 数A ================= */
+U("baai","数A","場合の数と確率",[
+G("順列",()=>{const n=R(5,8),r=R(2,3);const ans=nPr(n,r);
+  return Q("順列",n+" 人の中から "+r+" 人を選んで1列に並べる方法は何通りか。",
+  fmt(ans),[fmt(nCr(n,r)),fmt(Math.pow(n,r)),fmt(fact(n-r))],
+  "順列 "+n+"P"+r+" = "+Array.from({length:r},(_,i)=>n-i).join("×")+"。");}),
+G("組合せ",()=>{const n=R(6,10),r=R(2,3);const ans=nCr(n,r);
+  return Q("組合せ",n+" 人の中から "+r+" 人を選ぶ方法は何通りか。",
+  fmt(ans),[fmt(nPr(n,r)),fmt(Math.pow(n,r)),fmt(nCr(n,r)+n)],
+  "組合せ "+n+"C"+r+" = "+n+"P"+r+" ÷ "+r+"!。");}),
+G("円順列",()=>{const n=R(4,7);const ans=fact(n-1);
+  return Q("円順列",n+" 人が円形のテーブルに座る方法は何通りか。",
+  fmt(ans),[fmt(fact(n)),fmt(fact(n-1)/2),fmt(n*n)],
+  "1人の位置を固定して残り "+(n-1)+" 人を並べる: ("+n+"−1)!。");}),
+G("重複順列",()=>{const sc=pick([["0から9までの数字を使って作る3桁の暗証番号（同じ数字を何回使ってもよい）",10,3],
+    ["1から6までの目が出るさいころを2回投げるときの目の出方",6,2],
+    ["A, B, C, D の4文字を使って作る2文字の文字列（同じ文字を何回使ってもよい）",4,2],
+    ["5種類の色を使って3つのマスを塗る方法（同じ色を何回使ってもよい）",5,3]]);
+  const ans=Math.pow(sc[1],sc[2]);
+  return Q("重複順列",sc[0]+"は何通りか。",
+  fmt(ans),uniqW(fmt(ans),[fmt(nPr(sc[1],sc[2])),fmt(sc[1]*sc[2]),fmt(Math.pow(sc[2],sc[1])),fmt(sc[1]+sc[2])]),
+  "各位置とも "+sc[1]+" 通りだから "+sc[1]+"<sup>"+sc[2]+"</sup>。");}),
+G("隣り合う順列",()=>{const n=R(5,7);const ans=2*fact(n-1);
+  return Q("隣り合う順列",n+" 人が1列に並ぶとき、特定の2人が隣り合う並び方は何通りか。",
+  fmt(ans),[fmt(fact(n-1)),fmt(fact(n)-ans),fmt(2*fact(n-2))],
+  "2人を1つのまとまりとみて "+(n-1)+"! 通り、まとまりの中で2! 通り。");},2),
+G("選び方の組合せ",()=>{const m=R(4,7),w=R(4,7),a=R(1,2),b=R(1,2);
+  const ans=nCr(m,a)*nCr(w,b);
+  return Q("選び方の組合せ","男子 "+m+" 人、女子 "+w+" 人の中から、男子 "+a+" 人と女子 "+b+" 人を選ぶ方法は何通りか。",
+  fmt(ans),uniqW(fmt(ans),[fmt(nCr(m+w,a+b)),fmt(nCr(m,a)+nCr(w,b)),fmt(nPr(m,a)*nPr(w,b)),fmt(ans+5)]),
+  m+"C"+a+" × "+w+"C"+b+"。");}),
+G("さいころの確率",()=>{const s=R(3,11);let cnt=0;const pairs=[];
+  for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===s){cnt++;pairs.push("("+i+","+j+")");}
+  return Q("さいころの確率","大小2つのさいころを投げるとき、目の和が "+s+" になる確率を求めよ。",
+  fr(cnt,36),[fr(cnt,12),fr(36-cnt,36),fr(cnt+1,36)],
+  "和が "+s+" になるのは "+pairs.join(" ")+" の "+cnt+" 通り。全36通り。");}),
+G("玉を取り出す確率",()=>{const r=R(3,6),w=R(3,6);const both=Math.random()<0.5;
+  const num=both?nCr(r,2):r*w, den=nCr(r+w,2);
+  return Q("玉を取り出す確率","赤玉 "+r+" 個、白玉 "+w+" 個が入った袋から同時に2個取り出すとき、"+(both?"2個とも赤玉である":"赤玉と白玉が1個ずつである")+"確率を求めよ。",
+  fr(num,den),[fr(num,den+num),fr(den-num,den),fr(num+1,den)],
+  (both?r+"C2":""+r+"×"+w)+" ÷ "+(r+w)+"C2 = "+num+" ÷ "+den+"。");}),
+G("条件付き確率",()=>{const n=pick([12,18,24,30]);
+  let even=0,both=0;for(let i=1;i<=n;i++){if(i%2===0){even++;if(i%3===0)both++;}}
+  return Q("条件付き確率","1から"+n+"までの整数が書かれたカードから1枚引いたところ、偶数であった。このとき、その数が3の倍数である確率を求めよ。",
+  fr(both,even),[fr(both,n),fr(both,n/3),fr(even-both,even)],
+  "偶数は "+even+" 個、そのうち3の倍数は "+both+" 個。条件付き確率は "+both+"/"+even+"。");},2),
+G("期待値",()=>{const sc=pick([[1000,fr(1,10),100,fr(3,10),0],[500,fr(1,5),100,fr(2,5),0],[2000,fr(1,20),500,fr(1,5),0]]);
+  const p1=sc[0]===1000?0.1:(sc[0]===500?0.2:0.05),p2=sc[0]===1000?0.3:(sc[0]===500?0.4:0.2);
+  const ans=sc[0]*p1+sc[2]*p2;
+  return Q("期待値","くじを1回引くと、確率 "+sc[1]+" で "+sc[0]+" 円、確率 "+sc[3]+" で "+sc[2]+" 円が当たり、それ以外は外れる。賞金の期待値を求めよ。",
+  fmt(ans)+" 円",[fmt(ans+50)+" 円",fmt(ans-50)+" 円",fmt((sc[0]+sc[2])/2)+" 円"],
+  "期待値 = "+sc[0]+"×"+sc[1]+" + "+sc[2]+"×"+sc[3]+" + 0×(残り)。");}),
+G("反復試行の確率",()=>{const n=pick([4,5,6]),k=R(1,n-1);const num=nCr(n,k),den=Math.pow(2,n);
+  return Q("反復試行の確率","硬貨を "+n+" 回投げるとき、表がちょうど "+k+" 回出る確率を求めよ。",
+  fr(num,den),uniqW(fr(num,den),[fr(num,den*2),fr(1,den),fr(nCr(n,Math.min(k+1,n)),den),fr(k,n+1)]),
+  n+"C"+k+" × ("+fr(1,2)+")<sup>"+n+"</sup>。");}),
+G("余事象の確率",()=>{const n=pick([2,3]);const den=Math.pow(6,n),num=den-Math.pow(5,n);
+  return Q("余事象の確率","さいころを "+n+" 回投げるとき、少なくとも1回は6の目が出る確率を求めよ。",
+  fr(num,den),[fr(n,6),fr(Math.pow(5,n),den),fr(1,6)],
+  "余事象「1回も6が出ない」の確率は ("+fr(5,6)+")<sup>"+n+"</sup>。1から引く。");}),
+G("数珠順列",()=>{const n=R(5,7);const ans=fact(n-1)/2;
+  return Q("数珠順列","異なる "+n+" 個の玉でネックレスを作る方法は何通りか。",
+  fmt(ans),[fmt(fact(n-1)),fmt(fact(n)),fmt(fact(n-1)*2)],
+  "円順列 ("+n+"−1)! を、裏返しで重なる分だけ2で割る。");},2)
+]);
+
+U("zukei","数A","図形の性質",[
+G("円周角の定理",()=>{const a=R(20,80);
+  if(Math.random()<0.5)
+    return Q("円周角の定理","円の中心角 ∠AOB = "+(2*a)+"° のとき、同じ弧 AB に対する円周角 ∠APB（P は大きい方の弧上にない点）を求めよ。",
+    a+"°",[(2*a)+"°",(180-a)+"°",(90-a>0?90-a:45)+"°"],
+    "円周角は中心角の半分。");
+  return Q("円周角の定理","円周角 ∠APB = "+a+"° のとき、同じ弧 AB に対する中心角 ∠AOB（小さい方）を求めよ。",
+  (2*a)+"°",[a+"°",(180-2*a>0?180-2*a:60)+"°",(90+a)+"°"],
+  "中心角は円周角の2倍。");}),
+G("接弦定理",()=>{const a=R(25,75);
+  return Q("接弦定理","円の接線と弦 AB のなす角が "+a+"° のとき、その弦に対する円周角（接線と反対側の弧の上の点から見る角）を求めよ。",
+  a+"°",[(90-a)+"°",(180-a)+"°",(2*a)+"°"],
+  "接弦定理: 接線と弦のなす角は、その弦に対する円周角に等しい。");}),
+G("方べきの定理",()=>{const a=R(2,6),b=R(3,8),c=R(2,6);const d=a*b/c;
+  if(!Number.isInteger(d))return null;
+  return Q("方べきの定理","円の2つの弦 AB, CD が円の内部の点 P で交わり、PA = "+a+", PB = "+b+", PC = "+c+" である。PD の長さを求めよ。",
+  fmt(d),numW(d,[1,-1,2]),
+  "方べきの定理: PA・PB = PC・PD より "+a+"×"+b+" = "+c+"×PD。");}),
+G("チェバの定理",()=>{const sc=pick([[2,3,3,4],[1,2,3,2],[3,2,2,3],[2,1,1,3],[4,3,3,2]]);
+  /* AF/FB=sc0/sc1, BD/DC=sc2/sc3, CE/EA = ? product=1 => CE/EA=(sc1*sc3)/(sc0*sc2) */
+  const n=sc[1]*sc[3],d=sc[0]*sc[2];
+  return Q("チェバの定理","△ABC の辺 BC, CA, AB 上の点 D, E, F について、3直線 AD, BE, CF が1点で交わる。AF : FB = "+sc[0]+" : "+sc[1]+"、BD : DC = "+sc[2]+" : "+sc[3]+" のとき、CE : EA を求めよ。",
+  fr(n,d)+" : 1",[fr(d,n)+" : 1",fr(n,d+1)+" : 1",fr(n+1,d)+" : 1"],
+  "チェバの定理: (AF/FB)・(BD/DC)・(CE/EA) = 1。");},2),
+G("メネラウスの定理",()=>{const sc=pick([[2,3,3,4],[1,2,3,2],[3,2,2,3],[2,1,1,3]]);
+  const n=sc[1]*sc[3],d=sc[0]*sc[2];
+  return Q("メネラウスの定理","△ABC の辺 AB, BC, CA（の延長）上の点 F, D, E が一直線上にある。AF : FB = "+sc[0]+" : "+sc[1]+"、BD : DC = "+sc[2]+" : "+sc[3]+" のとき、CE : EA を求めよ。",
+  fr(n,d)+" : 1",[fr(d,n)+" : 1",fr(n,d+1)+" : 1",fr(n+1,d)+" : 1"],
+  "メネラウスの定理: (AF/FB)・(BD/DC)・(CE/EA) = 1。");},2),
+G("三角形の重心",()=>{const k=R(2,7);const askAG=Math.random()<0.5;
+  return Q("三角形の重心","△ABC の重心を G、辺 BC の中点を M とする。AM = "+(3*k)+" のとき、"+(askAG?"AG":"GM")+" の長さを求めよ。",
+  fmt(askAG?2*k:k),[fmt(askAG?k:2*k),fmt(3*k),fmt(askAG?2*k+1:k+1)],
+  "重心は中線を 2 : 1 に分ける（頂点側が2）。");}),
+G("内心と外心の角",()=>{const A=2*R(15,40);
+  if(Math.random()<0.5)
+    return Q("内心の角","△ABC の内心を I とし、A = "+A+"° のとき、∠BIC を求めよ。",
+    (90+A/2)+"°",[(90-A/2)+"°",(180-A)+"°",(2*A)+"°"],
+    "∠BIC = 90° + A/2。");
+  return Q("外心の角","△ABC の外心を O とし、A = "+A+"° のとき、中心角 ∠BOC（小さい方）を求めよ。",
+  (2*A)+"°",[A+"°",(90+A/2)+"°",(180-A)+"°"],
+  "中心角は円周角 A の2倍。");}),
+G("円に内接する四角形",()=>{const a=R(60,130);
+  return Q("円に内接する四角形","四角形 ABCD が円に内接し、∠A = "+a+"° のとき、∠C を求めよ。",
+  (180-a)+"°",[a+"°",(90+a/2)+"°",(360-2*a)+"°"],
+  "内接四角形の対角の和は 180°。");}),
+G("角の二等分線と比",()=>{const sc=pick([[6,4,5],[8,6,7],[9,6,10],[4,6,5],[10,5,9]]);
+  const c=sc[0],b=sc[1],a=sc[2];const bd=a*c/(b+c);
+  if(!Number.isInteger(bd))return null;
+  return Q("角の二等分線と比","△ABC で AB = "+c+", AC = "+b+", BC = "+a+"。∠A の二等分線と辺 BC の交点を D とするとき、BD の長さを求めよ。",
+  fmt(bd),[fr(a*b,b+c),fmt(c),fmt(bd+1)],
+  "BD : DC = AB : AC = "+c+" : "+b+"。BD = "+a+" × "+c+"/"+(b+c)+"。");}),
+G("接線の長さ",()=>{const t=pick(TRIPLES.slice(0,5));const r=t[0],tan=t[1],op=t[2];
+  return Q("接線の長さ","円の中心 O から点 P までの距離が "+op+"、円の半径が "+r+" である。P から円に引いた接線の長さを求めよ。",
+  fmt(tan),[fmt(op-r),fmt(op+r),sq(op*op+r*r)],
+  "接点で半径と接線は垂直。接線の長さ = √("+op+"<sup>2</sup> − "+r+"<sup>2</sup>)。");}),
+G("中点連結定理",()=>{const bc=2*R(3,9);
+  if(Math.random()<0.5)
+    return Q("中点連結定理","△ABC の辺 AB, AC の中点をそれぞれ D, E とする。BC = "+bc+" のとき、DE の長さを求めよ。",
+    fmt(bc/2),[fmt(bc),fmt(bc/2+1),fmt(bc*2)],
+    "中点連結定理: DE ∥ BC で DE = BC/2。");
+  return Q("中点連結定理","△ABC の辺 AB, AC の中点を D, E とするとき、△ADE と △ABC の面積比を求めよ。",
+  "1 : 4",["1 : 2","1 : 3","2 : 3"],
+  "相似比が 1 : 2 なので面積比は 1 : 4。");})
+]);
+
+U("seisu","数A","整数の性質",[
+G("最大公約数と最小公倍数",()=>{const g=R(2,9);const sc=pick([[3,5],[4,9],[5,7],[8,9],[7,10],[9,10]]);
+  const a=g*sc[0],b=g*sc[1];const askGcd=Math.random()<0.5;
+  return Q("最大公約数と最小公倍数",a+" と "+b+" の"+(askGcd?"最大公約数":"最小公倍数")+"を求めよ。",
+  fmt(askGcd?g:g*sc[0]*sc[1]),
+  askGcd?[fmt(g*2),fmt(Math.max(g-1,1)),fmt(sc[0])]:[fmt(a*b),fmt(g*sc[0]*sc[1]+g),fmt(a+b)],
+  a+" = "+g+"×"+sc[0]+"、"+b+" = "+g+"×"+sc[1]+"（"+sc[0]+" と "+sc[1]+" は互いに素）。");}),
+G("約数の個数",()=>{const sc=pick([[2,3,3,2],[2,2,5,1],[3,2,5,2],[2,4,3,1],[2,1,7,2],[3,3,2,2]]);
+  const n=Math.pow(sc[0],sc[1])*Math.pow(sc[2],sc[3]);const ans=(sc[1]+1)*(sc[3]+1);
+  return Q("約数の個数",n+" = "+sc[0]+"<sup>"+sc[1]+"</sup> × "+sc[2]+"<sup>"+sc[3]+"</sup> の正の約数の個数を求めよ。",
+  fmt(ans),[fmt(sc[1]*sc[3]),fmt(sc[1]+sc[3]+2),fmt(ans+2)],
+  "指数に1を加えて掛ける: ("+sc[1]+"+1)("+sc[3]+"+1)。");}),
+G("ユークリッドの互除法",()=>{const b=R(12,40),q=R(2,5),r=R(2,b-1);const a=b*q+r;
+  return Q("ユークリッドの互除法",a+" を "+b+" で割ると商が "+q+"、余りが "+r+" である。"+a+" と "+b+" の最大公約数と等しいのはどれか。",
+  b+" と "+r+" の最大公約数",
+  [a+" と "+r+" の最大公約数",b+" と "+q+" の最大公約数",r+" と "+q+" の最大公約数"],
+  "互除法: gcd("+a+", "+b+") = gcd("+b+", "+r+")。");}),
+G("1次不定方程式の解",()=>{const a=R(2,6);let b=R(3,8);if(gcd(a,b)!==1)b+=1;
+  const x0=R(1,6),y0=R(1,6),c=a*x0+b*y0;
+  return Q("1次不定方程式の解",a+"x + "+b+"y = "+c+" の整数解の1つはどれか。",
+  "x = "+x0+", y = "+y0,
+  ["x = "+(x0+1)+", y = "+y0,"x = "+x0+", y = "+(y0+1),"x = "+y0+", y = "+x0],
+  "代入して確かめる。"+a+"×"+x0+" + "+b+"×"+y0+" = "+c+"。");}),
+G("n進法",()=>{if(Math.random()<0.5){const n=R(9,31);const bin=n.toString(2);
+    const w=[(n+1).toString(2),(n-1).toString(2),(n+2).toString(2)];
+    return Q("n進法","10進法の "+n+" を2進法で表せ。",
+    bin+"<sub>(2)</sub>",w.map(s=>s+"<sub>(2)</sub>"),
+    "2で割り続けて余りを逆に読む。");}
+  const bits=Array.from({length:5},(_,i)=>i===0?1:R(0,1));const bin=bits.join("");
+  const n=parseInt(bin,2);
+  return Q("n進法","2進法の "+bin+"<sub>(2)</sub> を10進法で表せ。",
+  fmt(n),numW(n,[1,-1,4]),
+  "各桁に 16, 8, 4, 2, 1 を掛けて足す。");}),
+G("合同式と余り",()=>{const m=pick([3,5,7,9]);const a=R(m+1,m+9);const n=R(2,4);
+  const ans=Math.pow(a,n)%m;
+  return Q("合同式と余り",a+"<sup>"+n+"</sup> を "+m+" で割った余りを求めよ。",
+  fmt(ans),uniqW(fmt(ans),[fmt((ans+1)%m),fmt((ans+m-1)%m),fmt(a%m),fmt(ans+m)]),
+  a+" ≡ "+(a%m)+" (mod "+m+") だから "+a+"<sup>"+n+"</sup> ≡ "+(a%m)+"<sup>"+n+"</sup> (mod "+m+")。");}),
+G("互いに素な数",()=>{const p=pick([7,11,13,17,19,23]);
+  return Q("互いに素な数","1から"+p+"までの整数のうち、"+p+" と互いに素なものの個数を求めよ。",
+  fmt(p-1),[fmt(p),fmt(p-2),fmt((p-1)/2)],
+  p+" は素数なので、"+p+" 自身以外のすべてが互いに素。");}),
+G("余りの計算",()=>{const d=pick([5,7,9,11]),r=R(1,d-1);const ans=(r*r)%d;
+  return Q("余りの計算","整数 n を "+d+" で割ると余りが "+r+" である。n<sup>2</sup> を "+d+" で割った余りを求めよ。",
+  fmt(ans),[fmt((2*r)%d),fmt(r),fmt((ans+1)%d)],
+  "n ≡ "+r+" (mod "+d+") より n<sup>2</sup> ≡ "+(r*r)+" ≡ "+ans+" (mod "+d+")。");}),
+G("倍数の個数",()=>{const N=pick([50,60,100]),a=pick([3,4]),b=pick([5,7]);
+  const ans=Math.floor(N/a)+Math.floor(N/b)-Math.floor(N/lcm(a,b));
+  return Q("倍数の個数","1から"+N+"までの整数のうち、"+a+" の倍数または "+b+" の倍数であるものの個数を求めよ。",
+  fmt(ans),[fmt(Math.floor(N/a)+Math.floor(N/b)),fmt(ans-Math.floor(N/lcm(a,b))),fmt(ans+2)],
+  a+" の倍数 "+Math.floor(N/a)+" 個、"+b+" の倍数 "+Math.floor(N/b)+" 個、両方の倍数（"+lcm(a,b)+" の倍数）"+Math.floor(N/lcm(a,b))+" 個を引く。");},2),
+G("3の倍数の判定",()=>{const d1=R(1,9),d2=R(0,9);const need=(3-(d1+d2)%3)%3;
+  const opts=[need,(need+1)%10,(need+2)%10,(need+3)%10];
+  return Q("3の倍数の判定","3桁の数 "+d1+d2+"□ が3の倍数になるような □ のうち、最も小さいものを求めよ。",
+  fmt(need),opts.slice(1).map(fmt),
+  "各位の和 "+d1+"+"+d2+"+□ が3の倍数になればよい。");})
+]);
+/* ================= 数II ================= */
+U("shomei","数II","式と証明",[
+G("二項定理",()=>{const n=R(4,7),a=R(2,3),k=R(1,n-1);
+  const ans=nCr(n,k)*Math.pow(a,n-k);
+  return Q("二項定理","(x + "+a+")<sup>"+n+"</sup> の展開式における x<sup>"+k+"</sup> の係数を求めよ。",
+  fmt(ans),uniqW(fmt(ans),[fmt(nCr(n,k)),fmt(nCr(n,k)*Math.pow(a,k)),fmt(Math.pow(a,n-k)),fmt(ans+a)]),
+  n+"C"+k+" × "+a+"<sup>"+(n-k)+"</sup>。");}),
+G("剰余の定理",()=>{const a=nz(-3,3),b=R(-4,4),c=R(-5,5),d=R(-5,5);
+  const ans=a*a*a+b*a*a+c*a+d;
+  return Q("剰余の定理","P(x) = "+cub(1,b,c,d)+" を "+plin(1,-a)+" で割った余りを求めよ。",
+  fmt(ans),numW(ans,[1,-1,2*a]),
+  "剰余の定理: 余りは P("+fmt(a)+")。");}),
+G("因数定理",()=>{const a=nz(-4,4),b=R(-5,5);const k=-(a*a+b*a);
+  return Q("因数定理","P(x) = "+P([[1,"x<sup>2</sup>"],[b,"x"]])+" + k が "+plin(1,-a)+" で割り切れるとき、定数 k を求めよ。",
+  fmt(k),numW(k,[1,-1,2*a]),
+  "因数定理より P("+fmt(a)+") = 0。"+(a*a)+" "+(b*a>=0?"+ "+(b*a):"− "+(-b*a))+" + k = 0。");}),
+G("高次方程式",()=>{let r=shuf([-4,-3,-2,-1,1,2,3,4]).slice(0,3).sort((x,y)=>x-y);
+  const b=-(r[0]+r[1]+r[2]),c=r[0]*r[1]+r[1]*r[2]+r[2]*r[0],d=-r[0]*r[1]*r[2];
+  return Q("高次方程式",cub(1,b,c,d)+" = 0 を解け。",
+  "x = "+r.map(fmt).join(", "),
+  ["x = "+r.map(v=>fmt(-v)).join(", "),
+   "x = "+r.slice(0,2).map(fmt).join(", "),
+   "x = "+[r[0],r[1],r[2]+1].map(fmt).join(", ")],
+  "因数分解すると "+r.map(v=>plin(1,-v)).join("")+" = 0。");}),
+G("相加平均と相乗平均",()=>{const a=pick([4,9,16,25]);
+  return Q("相加平均と相乗平均","x > 0 のとき、x + "+fr(a,"x")+" の最小値を求めよ。",
+  fmt(2*Math.sqrt(a)),[fmt(Math.sqrt(a)),fmt(2*a),fmt(2*Math.sqrt(a)+1)],
+  "相加・相乗平均の関係より x + "+a+"/x ≧ 2√"+a+"。等号は x = "+Math.sqrt(a)+" のとき。");}),
+G("恒等式の係数",()=>{const a=nz(-5,5),b=nz(-5,5);
+  return Q("恒等式の係数",plin(1,a)+plin(1,b)+" = x<sup>2</sup> + px + q が x についての恒等式であるとき、p, q を求めよ。",
+  "p = "+fmt(a+b)+", q = "+fmt(a*b),
+  ["p = "+fmt(a*b)+", q = "+fmt(a+b),"p = "+fmt(-(a+b))+", q = "+fmt(a*b),
+   "p = "+fmt(a+b)+", q = "+fmt(-a*b)],
+  "左辺を展開して係数を比べる。");}),
+G("3乗の因数分解",()=>{const a=R(2,5),sg=Math.random()<0.5?1:-1;
+  return Q("3乗の因数分解","x<sup>3</sup> "+(sg>0?"+":"−")+" "+(a*a*a)+" を因数分解せよ。",
+  plin(1,sg*a)+"("+quad(1,-sg*a,a*a)+")",
+  [plin(1,-sg*a)+"("+quad(1,sg*a,a*a)+")",
+   plin(1,sg*a)+"("+quad(1,sg*a,a*a)+")",
+   plin(1,sg*a)+"("+quad(1,-sg*a,-a*a)+")"],
+  "a<sup>3</sup>±b<sup>3</sup> = (a±b)(a<sup>2</sup>∓ab+b<sup>2</sup>)。");}),
+G("不等式の等号成立",()=>{const sc=pick([
+    ["a<sup>2</sup> + b<sup>2</sup> ≧ 2ab","a = b","a = −b","a = 0","b = 0"],
+    ["x > 0 のとき x + 1/x ≧ 2","x = 1","x = 0","x = 2","x = −1"],
+    ["(a − b)<sup>2</sup> ≧ 0","a = b","a = −b","a = 1","b = 1"]]);
+  return Q("不等式の等号成立","不等式 "+sc[0]+" で等号が成り立つのはいつか。",
+  sc[1],[sc[2],sc[3],sc[4]],"等号成立条件は証明の要。式変形で (差)<sup>2</sup> = 0 になるとき。");}),
+G("部分分数分解",()=>{const a=R(2,5);
+  return Q("部分分数分解",fr(1,"x"+plin(1,a))+" を部分分数に分解せよ。",
+  fr(1,a)+"("+fr(1,"x")+" − "+fr(1,plin(1,a))+")",
+  [fr(1,"x")+" − "+fr(1,plin(1,a)),
+   fr(1,a)+"("+fr(1,"x")+" + "+fr(1,plin(1,a))+")",
+   fr(1,a)+"("+fr(1,plin(1,a))+" − "+fr(1,"x")+")"],
+  fr(1,"x")+" − "+fr(1,plin(1,a))+" = "+fr(a,"x"+plin(1,a))+" だから "+fr(1,a)+" を掛ける。");},2),
+G("背理法の仮定",()=>{const sc=pick([
+    ["√<span class=\"rt\">2</span> が無理数であること","√2 が有理数であると仮定する","√2 が整数であると仮定する","√2 が偶数であると仮定する"],
+    ["素数が無限に存在すること","素数が有限個しかないと仮定する","素数が1つもないと仮定する","すべての数が素数であると仮定する"]]);
+  return Q("背理法の仮定","「"+sc[0]+"」を背理法で証明するとき、最初に置く仮定はどれか。",
+  sc[1],[sc[2],sc[3],"結論そのものを仮定する"],
+  "背理法では結論の否定を仮定して矛盾を導く。");})
+]);
+
+U("fukuso","数II","複素数と方程式",[
+G("iの累乗",()=>{const n=R(5,30);const vals=["1","i","−1","−i"];const ans=vals[n%4];
+  return Q("iの累乗","i<sup>"+n+"</sup> の値を求めよ。",
+  ans,vals.filter(v=>v!==ans),
+  "i<sup>1</sup>=i, i<sup>2</sup>=−1, i<sup>3</sup>=−i, i<sup>4</sup>=1 の周期4。"+n+" ÷ 4 の余りは "+(n%4)+"。");}),
+G("複素数の四則",()=>{const a=nz(-4,4),b=nz(-4,4),c=nz(-4,4),d=nz(-4,4);
+  const re=a*c-b*d,im=a*d+b*c;
+  return Q("複素数の四則","("+cx(a,b)+")("+cx(c,d)+") を計算せよ。",
+  cx(re,im),[cx(a*c+b*d,im),cx(re,a*d-b*c),cx(a+c,b+d)],
+  "展開して i<sup>2</sup> = −1 を使う。実部 = "+a+"×"+fmt(c)+" − ("+fmt(b)+")×("+fmt(d)+")。");}),
+G("複素数の割り算",()=>{const p=nz(-3,3),q=nz(-3,3),c=R(1,3),d=nz(-3,3);
+  const re=p*c-q*d,im=p*d+q*c;
+  return Q("複素数の割り算",fr(cx(re,im),cx(c,d))+" を計算せよ。",
+  cx(p,q),uniqW(cx(p,q),[cx(q,p),cx(-p,q),cx(p,-q),cx(p+1,q)]),
+  "分母・分子に分母の共役な複素数 "+cx(c,-d)+" を掛ける。");}),
+G("絶対値と共役",()=>{const t=pick(TRIPLES.slice(0,5));const a=t[0]*(Math.random()<0.5?-1:1),b=t[1];
+  if(Math.random()<0.5)
+    return Q("複素数の絶対値","z = "+cx(a,b)+" のとき、|z| を求めよ。",
+    fmt(t[2]),[fmt(Math.abs(a)+b),sq(a*a+b*b+1),fmt(t[2]+1)],
+    "|z| = √("+fmt(a)+"<sup>2</sup> + "+b+"<sup>2</sup>)。");
+  return Q("共役な複素数","z = "+cx(a,b)+" の共役な複素数 z̄ を求めよ。",
+  cx(a,-b),[cx(-a,b),cx(-a,-b),cx(b,a)],
+  "虚部の符号だけを変える。");}),
+G("虚数解をもつ2次方程式",()=>{const p=nz(-4,4),k=R(1,5);const c=p*p+k*k;
+  return Q("虚数解をもつ2次方程式",quad(1,2*p,c)+" = 0 を解け。",
+  "x = "+fmt(-p)+" ± "+(k===1?"":k)+"i",
+  ["x = "+fmt(p)+" ± "+(k===1?"":k)+"i",
+   "x = "+fmt(-p)+" ± "+(k+1)+"i",
+   "解なし"],
+  "解の公式: x = "+fmt(-p)+" ± √("+fmt(p)+"<sup>2</sup> − "+c+") = "+fmt(-p)+" ± √(−"+(k*k)+")。");}),
+G("解と係数の関係",()=>{let a=nz(-5,5),b=nz(-5,5);if(a===b)b+=2;
+  const s=a+b,p=a*b;const askSq=Math.random()<0.5;
+  if(askSq)
+    return Q("解と係数の関係","2次方程式 "+quad(1,-s,p)+" = 0 の2つの解を α, β とするとき、α<sup>2</sup> + β<sup>2</sup> を求めよ。",
+    fmt(s*s-2*p),[fmt(s*s+2*p),fmt(s*s-p),fmt(p*p-2*s)],
+    "α+β = "+fmt(s)+", αβ = "+fmt(p)+"。α<sup>2</sup>+β<sup>2</sup> = (α+β)<sup>2</sup> − 2αβ。",);
+  return Q("解と係数の関係","2次方程式 "+quad(1,-s,p)+" = 0 の2つの解を α, β とするとき、α + β と αβ を求めよ。",
+  "α + β = "+fmt(s)+", αβ = "+fmt(p),
+  ["α + β = "+fmt(-s)+", αβ = "+fmt(p),
+   "α + β = "+fmt(s)+", αβ = "+fmt(-p),
+   "α + β = "+fmt(p)+", αβ = "+fmt(s)],
+  "x<sup>2</sup> + bx + c = 0 では α+β = −b, αβ = c。");}),
+G("判別式と実数解の条件",()=>{const p=R(1,5);const type=pick(["ge","gt","lt"]);
+  const cond=type==="ge"?"実数解をもつ":(type==="gt"?"異なる2つの実数解をもつ":"実数解をもたない");
+  const ans=type==="ge"?("k ≦ "+(p*p)):(type==="gt"?("k < "+(p*p)):("k > "+(p*p)));
+  return Q("判別式と実数解の条件","2次方程式 "+P([[1,"x<sup>2</sup>"],[2*p,"x"]])+" + k = 0 が"+cond+"ための k の条件を求めよ。",
+  ans,["k ≦ "+(p*p),"k < "+(p*p),"k > "+(p*p),"k ≧ "+(p*p)].filter(s=>s!==ans).slice(0,3),
+  "判別式 D/4 = "+p+"<sup>2</sup> − k。実数解の条件は D ≧ 0、異なる2解は D > 0。");}),
+G("1の3乗根ω",()=>{const sc=pick([
+    ["ω<sup>2</sup> + ω + 1","0","1","−1","ω"],
+    ["ω<sup>3</sup>","1","ω","ω<sup>2</sup>","−1"],
+    ["ω<sup>2</sup> + ω","−1","0","1","−ω"],
+    ["1 + ω","−ω<sup>2</sup>","ω<sup>2</sup>","0","1"]]);
+  return Q("1の3乗根ω","ω は x<sup>2</sup> + x + 1 = 0 の解の1つである。"+sc[0]+" の値を求めよ。",
+  sc[1],[sc[2],sc[3],sc[4]],
+  "ω<sup>2</sup>+ω+1 = 0 と ω<sup>3</sup> = 1（ω ≠ 1）を使う。");},2),
+G("実数になる条件",()=>{const k=nz(-4,4);
+  /* (k+i)(1+i) = (k-1)+(k+1)i ; ask value making it real -> k=-1 fixed, so generalize: (x+i)(a+bi) imag = bx + a =0 */
+  const a=R(1,4),b=pick([1,2]);const x=-a/b;
+  return Q("実数になる条件","複素数 (x + i)("+cx(a,b)+") が実数になるとき、実数 x を求めよ。",
+  fr(-a,b),uniqW(fr(-a,b),[fr(a,b),fr(-b,a),fmt(a),fr(b,a),fmt(-a),"0",fr(-a,b+1)]),
+  "展開すると虚部は "+b+"x + "+a+"。これが 0 になる条件。");},2),
+G("解から方程式を作る",()=>{const a=nz(-4,4),b=R(1,4);
+  return Q("解から方程式を作る",fmt(a)+" ± "+(b===1?"":b)+"i を解にもつ、x の2次方程式（x<sup>2</sup> の係数は1）を求めよ。",
+  quad(1,-2*a,a*a+b*b)+" = 0",
+  [quad(1,2*a,a*a+b*b)+" = 0",quad(1,-2*a,a*a-b*b)+" = 0",quad(1,-a,a*a+b*b)+" = 0"],
+  "解の和は "+fmt(2*a)+"、積は "+fmt(a*a+b*b)+"。x<sup>2</sup> − (和)x + (積) = 0。");})
+]);
+
+U("zukei2","数II","図形と方程式",[
+G("2点間の距離",()=>{const t=pick(TRIPLES);const x=R(-4,4),y=R(-4,4);
+  const x2=x+t[0]*(Math.random()<0.5?-1:1),y2=y+t[1];
+  return Q("2点間の距離","2点 A"+pt(fmt(x),fmt(y))+", B"+pt(fmt(x2),fmt(y2))+" の間の距離を求めよ。",
+  fmt(t[2]),[fmt(t[0]+t[1]),fmt(t[2]+1),sq(t[0]*t[0]+t[1]*t[1]+1)],
+  "√(("+fmt(x2-x)+")<sup>2</sup> + ("+t[1]+")<sup>2</sup>)。");}),
+G("内分点と重心",()=>{if(Math.random()<0.5){const x1=R(-4,4),y1=R(-4,4);
+    const mx=R(-3,3),my=R(-3,3);const x2=2*mx-x1,y2=2*my-y1;
+    return Q("中点","2点 A"+pt(fmt(x1),fmt(y1))+", B"+pt(fmt(x2),fmt(y2))+" の中点の座標を求めよ。",
+    pt(fmt(mx),fmt(my)),[pt(fmt(x1+x2),fmt(y1+y2)),pt(fmt(mx+1),fmt(my)),pt(fmt(my),fmt(mx))],
+    "中点は座標の平均。");}
+  const gx=R(-2,3),gy=R(-2,3);
+  const A=[gx+R(-4,4),gy+R(-4,4)],B=[gx+R(-4,4),gy+R(-4,4)];
+  const C=[3*gx-A[0]-B[0],3*gy-A[1]-B[1]];
+  return Q("三角形の重心","3点 A"+pt(fmt(A[0]),fmt(A[1]))+", B"+pt(fmt(B[0]),fmt(B[1]))+", C"+pt(fmt(C[0]),fmt(C[1]))+" を頂点とする三角形の重心の座標を求めよ。",
+  pt(fmt(gx),fmt(gy)),[pt(fmt(gx+1),fmt(gy)),pt(fmt(gy),fmt(gx)),pt(fmt(gx),fmt(gy-1))],
+  "重心は3頂点の座標の平均。");}),
+G("直線の方程式",()=>{const m=nz(-4,4),x0=R(-3,3),b=R(-5,5);const y0=m*x0+b;
+  return Q("直線の方程式","点 "+pt(fmt(x0),fmt(y0))+" を通り、傾きが "+fmt(m)+" の直線の方程式を求めよ。",
+  "y = "+lin(m,b),["y = "+lin(m,y0),"y = "+lin(-m,b),"y = "+lin(m,b+1)],
+  "y − ("+fmt(y0)+") = "+fmt(m)+"(x − ("+fmt(x0)+")) を整理する。");}),
+G("平行と垂直の条件",()=>{const m=pick([-3,-2,-1,1,2,3,4]);const perp=Math.random()<0.5;
+  return Q("平行と垂直の条件","直線 y = "+lin(m,R(-4,4))+" に"+(perp?"垂直":"平行")+"な直線の傾きを求めよ。",
+  perp?fr(-1,m):fmt(m),
+  perp?[fr(1,m),fmt(-m),fmt(m)]:[fmt(-m),fr(-1,m),fr(1,m)],
+  perp?"垂直な2直線の傾きの積は −1。":"平行な2直線の傾きは等しい。");}),
+G("点と直線の距離",()=>{const sc=pick([[3,4],[4,3],[6,8],[5,12]]);
+  const a=sc[0],b=sc[1],den=Math.sqrt(a*a+b*b);
+  const x0=R(-2,3),y0=R(-2,3);const dist=R(1,4);
+  const c=dist*den-(a*x0+b*y0);
+  return Q("点と直線の距離","点 "+pt(fmt(x0),fmt(y0))+" と直線 "+P([[a,"x"],[b,"y"],[c,""]])+" = 0 の距離を求めよ。",
+  fmt(dist),numW(dist,[1,-1,2]),
+  "距離 = |"+a+"・("+fmt(x0)+") + "+b+"・("+fmt(y0)+") + ("+fmt(c)+")| / √("+a+"<sup>2</sup>+"+b+"<sup>2</sup>)。");},2),
+G("円の中心と半径",()=>{const p=nz(-4,4),q=nz(-4,4),r=R(2,6);
+  const D=-2*p,E=-2*q,F=p*p+q*q-r*r;
+  return Q("円の中心と半径","円 "+P([[1,"x<sup>2</sup>"],[1,"y<sup>2</sup>"],[D,"x"],[E,"y"],[F,""]])+" = 0 の中心と半径を求めよ。",
+  "中心 "+pt(fmt(p),fmt(q))+", 半径 "+r,
+  ["中心 "+pt(fmt(-p),fmt(-q))+", 半径 "+r,
+   "中心 "+pt(fmt(p),fmt(q))+", 半径 "+(r*r),
+   "中心 "+pt(fmt(D),fmt(E))+", 半径 "+r],
+  "平方完成すると "+plin(1,-p)+"<sup>2</sup> + "+plin(1,-q,"y")+"<sup>2</sup> = "+(r*r)+"。");}),
+G("円と直線の位置関係",()=>{const r=R(3,6);const type=R(0,2);
+  const k=type===0?r-R(1,2):(type===1?r:r+R(1,3));
+  const ans=type===0?"異なる2点で交わる":(type===1?"接する":"共有点をもたない");
+  return Q("円と直線の位置関係","円 x<sup>2</sup> + y<sup>2</sup> = "+(r*r)+" と直線 x = "+k+" の位置関係を答えよ。",
+  ans,["異なる2点で交わる","接する","共有点をもたない","中心を通る"].filter(s=>s!==ans),
+  "中心 (0,0) から直線までの距離は "+k+"、半径は "+r+"。距離と半径を比べる。");}),
+G("軌跡",()=>{const a=R(2,6);
+  return Q("軌跡","2点 A(0, 0), B("+(2*a)+", 0) から等しい距離にある点 P の軌跡の方程式を求めよ。",
+  "x = "+a,["x = "+(2*a),"y = "+a,"x = "+(a+1)],
+  "PA = PB を座標で書いて整理すると x = "+a+"（線分 AB の垂直二等分線）。");}),
+G("不等式の表す領域と最大値",()=>{const s=R(4,8);let a=R(1,4),b=R(1,4);if(a===b)b++;
+  const mx=Math.max(a*s,b*s);const at=a>b?pt(fmt(s),0):pt(0,fmt(s));
+  return Q("領域と最大値","x ≧ 0, y ≧ 0, x + y ≦ "+s+" のとき、"+P([[a,"x"],[b,"y"]])+" の最大値を求めよ。",
+  fmt(mx),[fmt(Math.min(a*s,b*s)),fmt((a+b)*s),fmt(mx+a)],
+  "最大値は領域の頂点 "+at+" でとる。");},2),
+G("円の接線",()=>{const sc=pick([[3,4,5],[4,3,5],[6,8,10],[5,12,13],[8,6,10]]);
+  const x1=sc[0]*(Math.random()<0.5?-1:1),y1=sc[1],r=sc[2];
+  return Q("円の接線","円 x<sup>2</sup> + y<sup>2</sup> = "+(r*r)+" 上の点 "+pt(fmt(x1),fmt(y1))+" における接線の方程式を求めよ。",
+  P([[x1,"x"],[y1,"y"]])+" = "+(r*r),
+  [P([[x1,"x"],[-y1,"y"]])+" = "+(r*r),
+   P([[y1,"x"],[x1,"y"]])+" = "+(r*r),
+   P([[x1,"x"],[y1,"y"]])+" = "+r],
+  "x<sup>2</sup>+y<sup>2</sup>=r<sup>2</sup> 上の点 (x<sub>1</sub>, y<sub>1</sub>) での接線は x<sub>1</sub>x + y<sub>1</sub>y = r<sup>2</sup>。");})
+]);
+U("sankaku","数II","三角関数",[
+G("弧度法",()=>{const T=[[30,fr(1,6)+"π"],[45,fr(1,4)+"π"],[60,fr(1,3)+"π"],[90,fr(1,2)+"π"],
+    [120,fr(2,3)+"π"],[135,fr(3,4)+"π"],[150,fr(5,6)+"π"],[180,"π"],[270,fr(3,2)+"π"]];
+  const e=pick(T);
+  if(Math.random()<0.5)
+    return Q("弧度法",e[0]+"° を弧度法で表せ。",e[1],
+    shuf(T.filter(t=>t[0]!==e[0])).slice(0,3).map(t=>t[1]),
+    "180° = π ラジアン。"+e[0]+"° = "+e[0]+"/180 × π。");
+  return Q("弧度法",e[1]+" ラジアンを度数法で表せ。",e[0]+"°",
+  shuf(T.filter(t=>t[0]!==e[0])).slice(0,3).map(t=>t[0]+"°"),
+  "π ラジアン = 180°。");}),
+G("三角関数の値",()=>{const T=[[210,"−1/2","−√3/2"],[225,"−√2/2","−√2/2"],[240,"−√3/2","−1/2"],
+    [300,"−√3/2","1/2"],[330,"−1/2","√3/2"],[180,"0","−1"],[270,"−1","0"]];
+  const disp=s=>s.replace("√3/2",rv(1,2,3)).replace("√2/2",rv(1,2,2)).replace("1/2",fr(1,2));
+  const e=pick(T),f=pick([["sin",1],["cos",2]]);
+  const all=["1/2","−1/2","√3/2","−√3/2","√2/2","−√2/2","0","1","−1"];
+  return Q("三角関数の値",f[0]+" "+e[0]+"° の値を求めよ。",disp(e[f[1]]),
+  shuf(all.filter(s=>s!==e[f[1]])).slice(0,3).map(disp),
+  "単位円上の点の座標で考える。象限による符号に注意。");}),
+G("三角関数の周期",()=>{const b=R(2,4),tanF=Math.random()<0.4;
+  const pf=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?(n===1?"π":n+"π"):fr(n,d)+"π";};
+  const ans=tanF?pf(1,b):pf(2,b);
+  return Q("三角関数の周期","y = "+(tanF?"tan":"sin")+" "+b+"θ の周期を求めよ。",
+  ans,uniqW(ans,[pf(1,b),pf(2,b),"2π","π","4π"]),
+  (tanF?"tan θ の周期は π":"sin θ の周期は 2π")+"。"+b+"θ になると周期は "+b+" 分の1。");}),
+G("加法定理",()=>{const sc=pick([
+    ["sin 75°",rv(1,4,6)+" + "+rv(1,4,2)],
+    ["cos 15°",rv(1,4,6)+" + "+rv(1,4,2)],
+    ["sin 15°",rv(1,4,6)+" − "+rv(1,4,2)],
+    ["cos 75°",rv(1,4,6)+" − "+rv(1,4,2)]]);
+  const plus=sc[1].includes("+");
+  const wrongs=[rv(1,4,6)+(plus?" − ":" + ")+rv(1,4,2),
+    rv(1,2,6)+(plus?" + ":" − ")+rv(1,2,2),rv(1,2,3)];
+  return Q("加法定理",sc[0]+" の値を求めよ。",sc[1],wrongs,
+  "75° = 45° + 30°、15° = 45° − 30° として加法定理を使う。");},2),
+G("2倍角の公式",()=>{const t=pick(TRIPLES.slice(0,5));
+  const s=t[0],c=t[1],h=t[2];const askSin=Math.random()<0.5;
+  if(askSin)
+    return Q("2倍角の公式","sin θ = "+fr(s,h)+", cos θ = "+fr(c,h)+" のとき、sin 2θ を求めよ。",
+    fr(2*s*c,h*h),[fr(s*c,h*h),fr(2*s,h),fr(c*c-s*s,h*h)],
+    "sin 2θ = 2 sin θ cos θ。");
+  return Q("2倍角の公式","sin θ = "+fr(s,h)+", cos θ = "+fr(c,h)+" のとき、cos 2θ を求めよ。",
+  fr(c*c-s*s,h*h),[fr(s*s-c*c,h*h),fr(2*s*c,h*h),fr(2*c*c,h*h)],
+  "cos 2θ = cos<sup>2</sup>θ − sin<sup>2</sup>θ。");}),
+G("三角関数の合成",()=>{const t=pick(TRIPLES.slice(0,6));
+  return Q("三角関数の合成",t[0]+" sin θ + "+t[1]+" cos θ を R sin(θ + α) の形に変形するとき、R を求めよ。",
+  fmt(t[2]),[fmt(t[0]+t[1]),fmt(t[2]+1),sq(t[0]*t[0]+t[1]*t[1]+1)],
+  "R = √("+t[0]+"<sup>2</sup> + "+t[1]+"<sup>2</sup>)。");}),
+G("三角方程式",()=>{const sc=pick([
+    ["sin θ = "+fr(1,2),"θ = "+fr(1,6)+"π, "+fr(5,6)+"π","θ = "+fr(1,6)+"π","θ = "+fr(1,3)+"π, "+fr(2,3)+"π","θ = "+fr(5,6)+"π"],
+    ["cos θ = "+fr(1,2),"θ = "+fr(1,3)+"π, "+fr(5,3)+"π","θ = "+fr(1,3)+"π","θ = "+fr(2,3)+"π, "+fr(4,3)+"π","θ = "+fr(5,3)+"π"],
+    ["tan θ = 1","θ = "+fr(1,4)+"π, "+fr(5,4)+"π","θ = "+fr(1,4)+"π","θ = "+fr(3,4)+"π, "+fr(7,4)+"π","θ = "+fr(5,4)+"π"],
+    ["sin θ = 0","θ = 0, π","θ = 0","θ = "+fr(1,2)+"π, "+fr(3,2)+"π","θ = π"]]);
+  return Q("三角方程式","0 ≦ θ < 2π のとき、"+sc[0]+" を満たす θ を求めよ。",
+  sc[1],[sc[2],sc[3],sc[4]],"単位円上で座標がその値になる点をすべて拾う。");}),
+G("三角不等式",()=>{const sc=pick([
+    ["sin θ > "+fr(1,2),fr(1,6)+"π < θ < "+fr(5,6)+"π","0 ≦ θ < "+fr(1,6)+"π",""+fr(5,6)+"π < θ < 2π",fr(1,3)+"π < θ < "+fr(2,3)+"π"],
+    ["cos θ > "+fr(1,2),"0 ≦ θ < "+fr(1,3)+"π, "+fr(5,3)+"π < θ < 2π",fr(1,3)+"π < θ < "+fr(5,3)+"π","0 ≦ θ < "+fr(1,6)+"π",fr(2,3)+"π < θ < "+fr(4,3)+"π"],
+    ["sin θ < 0","π < θ < 2π","0 < θ < π",fr(1,2)+"π < θ < "+fr(3,2)+"π","θ = π"]]);
+  return Q("三角不等式","0 ≦ θ < 2π のとき、"+sc[0]+" を満たす θ の範囲を求めよ。",
+  sc[1],[sc[2],sc[3],sc[4]],"単位円上で、条件を満たす弧の範囲を読む。");},2),
+G("三角関数の最大・最小",()=>{const a=R(2,5),b=R(-3,5);const askMax=Math.random()<0.5;
+  const ans=askMax?a+b:b-a;
+  return Q("三角関数の最大・最小","y = "+a+" sin θ "+(b>=0?"+ "+b:"− "+(-b))+" の"+(askMax?"最大値":"最小値")+"を求めよ。",
+  fmt(ans),[fmt(askMax?b-a:a+b),fmt(a),fmt(ans+1)],
+  "−1 ≦ sin θ ≦ 1 だから "+fmt(b-a)+" ≦ y ≦ "+fmt(a+b)+"。");}),
+G("グラフの平行移動",()=>{const sc=pick([[fr(1,3),"右"],[""+fr(1,4),"右"],[fr(1,6),"右"]]);
+  const left=Math.random()<0.5;
+  return Q("グラフの平行移動","y = sin(θ "+(left?"+":"−")+" "+sc[0]+"π) のグラフは、y = sin θ のグラフを θ 軸方向にどう平行移動したものか。",
+  (left?"左":"右")+"へ "+sc[0]+"π","placeholder1,placeholder2,placeholder3".split(",").map((_,i)=>
+    [(left?"右":"左")+"へ "+sc[0]+"π",(left?"左":"右")+"へ "+fr(1,2)+"π","上へ "+sc[0]+"π"][i]),
+  "y = sin(θ − a) は右へ a、y = sin(θ + a) は左へ a の平行移動。");})
+]);
+
+U("shisu","数II","指数関数・対数関数",[
+G("指数の計算",()=>{const sc=pick([[8,fr(2,3),4],[27,fr(2,3),9],[16,fr(3,4),8],[9,fr(3,2),27],[32,fr(2,5),4],[4,fr(3,2),8]]);
+  return Q("指数の計算",sc[0]+"<sup>"+sc[1]+"</sup> の値を求めよ。",
+  fmt(sc[2]),numW(sc[2],[1,-1,sc[2]]),
+  "a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup>。");}),
+G("指数法則",()=>{const a=pick([2,3,5]),m=R(3,7),n=R(2,5),k=R(1,3);
+  const ans=m+n-k;
+  return Q("指数法則",a+"<sup>"+m+"</sup> × "+a+"<sup>"+n+"</sup> ÷ "+a+"<sup>"+k+"</sup> = "+a+"<sup>p</sup> のとき、p を求めよ。",
+  fmt(ans),[fmt(m*n-k),fmt(m+n+k),fmt(ans+1)],
+  "指数は足し引き: "+m+" + "+n+" − "+k+"。");}),
+G("指数方程式",()=>{const sc=pick([[2,5],[3,4],[2,7],[5,3],[3,3]]);
+  const a=sc[0],k=sc[1];const shift=R(1,3);
+  return Q("指数方程式",a+"<sup>x + "+shift+"</sup> = "+Math.pow(a,k)+" を解け。",
+  "x = "+fmt(k-shift),["x = "+fmt(k),"x = "+fmt(k+shift),"x = "+fmt(shift-k)],
+  "右辺は "+a+"<sup>"+k+"</sup>。指数を比べて x + "+shift+" = "+k+"。");}),
+G("指数不等式",()=>{const k=R(2,5);const small=Math.random()<0.5;
+  if(small)
+    return Q("指数不等式","("+fr(1,2)+")<sup>x</sup> > ("+fr(1,2)+")<sup>"+k+"</sup> を解け。",
+    "x < "+k,["x > "+k,"x < "+fmt(-k),"x ≦ "+k],
+    "底 "+fr(1,2)+" は1より小さいので、指数の大小は逆になる。");
+  return Q("指数不等式","2<sup>x</sup> > 2<sup>"+k+"</sup> を解け。",
+  "x > "+k,["x < "+k,"x > "+fmt(-k),"x ≧ "+k],
+  "底2は1より大きいので、指数の大小がそのまま成り立つ。");}),
+G("対数の値",()=>{const sc=pick([[2,32,5],[3,27,3],[2,fr(1,8),-3],[5,25,2],[10,1000,3],[2,1,0],[3,fr(1,9),-2]]);
+  return Q("対数の値","log<sub>"+sc[0]+"</sub> "+sc[1]+" の値を求めよ。",
+  fmt(sc[2]),numW(sc[2],[1,-1,2]),
+  sc[0]+"<sup>"+fmt(sc[2])+"</sup> = "+sc[1]+" だから対数は "+fmt(sc[2])+"。");}),
+G("対数の計算",()=>{const a=pick([2,3,10]);const m=R(2,5),n=R(1,m-1);
+  const askSum=Math.random()<0.5;
+  if(askSum)
+    return Q("対数の計算","log<sub>"+a+"</sub> "+Math.pow(a,m)+" + log<sub>"+a+"</sub> "+Math.pow(a,n)+" を計算せよ。",
+    fmt(m+n),[fmt(m*n),fmt(m-n),fmt(m+n+1)],
+    "log M + log N = log MN。各項は "+m+" と "+n+"。");
+  return Q("対数の計算","log<sub>"+a+"</sub> "+Math.pow(a,m)+" − log<sub>"+a+"</sub> "+Math.pow(a,n)+" を計算せよ。",
+  fmt(m-n),[fmt(m+n),fmt(m/n),fmt(m-n+1)],
+  "log M − log N = log (M/N)。各項は "+m+" と "+n+"。");}),
+G("対数方程式",()=>{const a=pick([2,3]),k=R(2,4),s=R(1,6);
+  return Q("対数方程式","log<sub>"+a+"</sub> (x − "+s+") = "+k+" を解け。",
+  "x = "+(s+Math.pow(a,k)),
+  ["x = "+(Math.pow(a,k)),"x = "+(s+a*k),"x = "+(s+Math.pow(a,k)+1)],
+  "x − "+s+" = "+a+"<sup>"+k+"</sup> = "+Math.pow(a,k)+"。真数条件 x > "+s+" も満たす。");}),
+G("底の変換公式",()=>{const sc=pick([[2,3,8,3],[3,5,9,2],[2,5,16,4],[5,2,25,2]]);
+  return Q("底の変換公式","log<sub>"+sc[0]+"</sub> "+sc[1]+" × log<sub>"+sc[1]+"</sub> "+sc[2]+" を計算せよ。",
+  fmt(sc[3]),numW(sc[3],[1,-1,2]),
+  "底の変換により log<sub>"+sc[0]+"</sub> "+sc[2]+" に等しい。");},2),
+G("常用対数と桁数",()=>{const n=pick([10,20,30,40,50,100]);
+  const digits=Math.floor(n*0.3010)+1;
+  return Q("常用対数と桁数","log<sub>10</sub> 2 = 0.3010 とする。2<sup>"+n+"</sup> は何桁の数か。",
+  digits+" 桁",[(digits-1)+" 桁",(digits+1)+" 桁",(digits+2)+" 桁"],
+  "log<sub>10</sub> 2<sup>"+n+"</sup> = "+n+" × 0.3010 = "+dec(n*0.3010)+"。整数部分 + 1 が桁数。");},2),
+G("対数不等式",()=>{const a=pick([2,3]),k=R(2,4);
+  return Q("対数不等式","log<sub>"+a+"</sub> x < "+k+" を解け。",
+  "0 < x < "+Math.pow(a,k),
+  uniqW("0 < x < "+Math.pow(a,k),["x < "+Math.pow(a,k),"0 < x < "+(a*k),"x > "+Math.pow(a,k),"0 < x < "+(a*k+2)]),
+  "真数条件 x > 0 と、底 "+a+" > 1 より x < "+a+"<sup>"+k+"</sup>。");}),
+G("グラフの漸近線",()=>{const p=nz(-4,4),q=nz(-4,4);const logF=Math.random()<0.5;
+  if(logF)
+    return Q("グラフの漸近線","y = log<sub>2</sub> (x "+(p>=0?"− "+p:"+ "+(-p))+") "+(q>=0?"+ "+q:"− "+(-q))+" のグラフの漸近線を求めよ。",
+    "x = "+fmt(p),["x = "+fmt(-p),"y = "+fmt(q),"y = "+fmt(-q)],
+    "真数が 0 に近づく x = "+fmt(p)+" が漸近線。");
+  return Q("グラフの漸近線","y = 2<sup>x "+(p>=0?"− "+p:"+ "+(-p))+"</sup> "+(q>=0?"+ "+q:"− "+(-q))+" のグラフの漸近線を求めよ。",
+  "y = "+fmt(q),["y = "+fmt(-q),"x = "+fmt(p),"x = "+fmt(-p)],
+  "2<sup>x</sup> の部分が 0 に近づくので y = "+fmt(q)+" が漸近線。");}),
+G("指数関数の応用",()=>{const n=R(2,5);const ans=Math.pow(2,n);
+  return Q("指数関数の応用","ある細菌は1時間ごとに2倍に増える。最初 "+pick([100,200,500])+" 個いた細菌は、"+n+" 時間後に最初と比べて何倍になるか。",
+  ans+" 倍",uniqW(ans+" 倍",[(2*n)+" 倍",(ans/2)+" 倍",(ans*2)+" 倍",(ans+2)+" 倍"]),
+  "1時間ごとに2倍だから "+n+" 時間後は 2<sup>"+n+"</sup> 倍。");})
+]);
+
+U("bibun","数II","微分・積分",[
+G("導関数",()=>{const a=nz(-4,4),b=nz(-5,5),c=nz(-6,6);
+  return Q("導関数","f(x) = "+cub(a,b,c,R(-5,5))+" の導関数 f′(x) を求めよ。",
+  quad(3*a,2*b,c),[quad(3*a,2*b,0),quad(a,2*b,c),quad(3*a,b,c)],
+  "x<sup>n</sup> の微分は n x<sup>n−1</sup>。定数項は消える。");}),
+G("微分係数",()=>{const a=R(1,3),b=nz(-4,4),x0=R(-2,3);
+  const ans=3*a*x0*x0+2*b*x0;
+  return Q("微分係数","f(x) = "+cub(a,b,0,R(-5,5))+" のとき、f′("+fmt(x0)+") を求めよ。",
+  fmt(ans),numW(ans,[1,-1,2]),
+  "f′(x) = "+quad(3*a,2*b,0)+" に x = "+fmt(x0)+" を代入。");}),
+G("接線の方程式",()=>{const a=R(1,2),x0=R(-2,3);
+  const y0=a*x0*x0,m=2*a*x0,b=y0-m*x0;
+  return Q("接線の方程式","放物線 y = "+(a===1?"":a)+"x<sup>2</sup> 上の点 ("+fmt(x0)+", "+y0+") における接線の方程式を求めよ。",
+  "y = "+lin(m,b),["y = "+lin(m,y0),"y = "+lin(-m,b),"y = "+lin(m,b+1)],
+  "y′ = "+(2*a)+"x より接線の傾きは "+fmt(m)+"。");}),
+G("極値",()=>{let p=R(-3,1),q=p+R(2,4);
+  /* f' = 3(x-p)(x-q) => f = x^3 -3/2(p+q)x^2+3pq x ; use integer if p+q even */
+  if((p+q)%2!==0)q++;
+  const B=-3*(p+q)/2,C=3*p*q;
+  const askMax=Math.random()<0.5;
+  return Q("極値","f(x) = "+cub(1,B,C,0)+" が極大値をとる x の値と、極小値をとる x の値を求めよ。",
+  "極大 x = "+fmt(p)+", 極小 x = "+fmt(q),
+  ["極大 x = "+fmt(q)+", 極小 x = "+fmt(p),
+   "極大 x = "+fmt(p)+", 極小 x = "+fmt(p),
+   "極大・極小はない"],
+  "f′(x) = 3"+plin(1,-p)+plin(1,-q)+"。符号が + から − に変わる x = "+fmt(p)+" で極大、− から + の x = "+fmt(q)+" で極小。");},2),
+G("関数の増減",()=>{let p=R(-3,0),q=p+R(2,4);if((p+q)%2!==0)q++;
+  const B=-3*(p+q)/2,C=3*p*q;
+  return Q("関数の増減","f(x) = "+cub(1,B,C,0)+" が増加する x の範囲を求めよ。",
+  "x < "+fmt(p)+", x > "+q,
+  [fmt(p)+" < x < "+q,"x > "+fmt(p),"x < "+q],
+  "f′(x) = 3"+plin(1,-p)+plin(1,-q)+" > 0 となる範囲。");},2),
+G("不定積分",()=>{const a=pick([3,6]),b=pick([2,4]),c=nz(-5,5);
+  return Q("不定積分","∫ ("+quad(a,b,c)+") dx を求めよ（積分定数を C とする）。",
+  cub(a/3,b/2,c,0)+" + C",
+  [cub(a,b,c,0)+" + C",cub(a/3,b/2,0,0)+" + C",quad(2*a,b,0)+" + C"],
+  "x<sup>n</sup> の積分は x<sup>n+1</sup>/(n+1)。");}),
+G("定積分",()=>{const a=pick([3,6]),up=R(2,4);
+  const ans=a*up*up*up/3;
+  if(!Number.isInteger(ans))return null;
+  return Q("定積分","∫<sub>0</sub><sup>"+up+"</sup> "+(a===1?"":a)+"x<sup>2</sup> dx を求めよ。",
+  fmt(ans),uniqW(fmt(ans),[fmt(a*up*up),fmt(ans+up),fmt(ans-1),fmt(ans+2)]),
+  "原始関数は "+fr(a,3)+"x<sup>3</sup>。0 から "+up+" まで代入する。");}),
+G("定積分の計算（1次式）",()=>{const m=R(1,4),b=R(-3,5),lo=R(-2,1),hi=lo+R(2,4);
+  const F=x=>m*x*x/2+b*x;const ans=F(hi)-F(lo);
+  return Q("定積分の計算","∫<sub>"+fmt(lo)+"</sub><sup>"+hi+"</sup> ("+lin(m,b)+") dx を求めよ。",
+  Number.isInteger(ans)?fmt(ans):fr(Math.round(ans*2),2),
+  [fmt(Math.round(ans)+1),fmt(Math.round(ans)-1),fmt(Math.round(ans)+2)],
+  "原始関数 "+P([[m/2===1?1:m/2,"x<sup>2</sup>"],[b,"x"]])+" に上端・下端を代入して引く。");}),
+G("面積（x軸との間）",()=>{const a=pick([3,6]);const ans=a*a*a/3;
+  if(!Number.isInteger(ans))return null;
+  return Q("面積","曲線 y = x<sup>2</sup> と x 軸、および直線 x = "+a+" で囲まれた部分の面積を求めよ。",
+  fmt(ans),[fmt(ans*3),fmt(ans+1),fr(a*a,2)],
+  "面積 = ∫<sub>0</sub><sup>"+a+"</sup> x<sup>2</sup> dx。");}),
+G("2曲線間の面積",()=>{const a=R(-2,1),b=a+pick([2,4]);
+  /* y = -(x-a)(x-b) and x-axis area = (b-a)^3/6 */
+  const ans=Math.pow(b-a,3)/6;
+  const bb=-(a+b),cc=a*b;
+  return Q("2曲線間の面積","放物線 y = "+quad(-1,-bb,-cc)+" と x 軸で囲まれた部分の面積を求めよ。",
+  Number.isInteger(ans)?fmt(ans):fr(Math.round(ans*3),3),
+  [fmt(Math.round(ans)+1),fmt(Math.round(ans)-1),fmt((b-a)*(b-a))],
+  "x 軸との交点は x = "+fmt(a)+", "+b+"。∫<sub>"+fmt(a)+"</sub><sup>"+b+"</sup> ("+quad(-1,-bb,-cc)+") dx を計算する。");},2),
+G("速度と加速度",()=>{const a=R(1,3),t0=R(1,4);
+  const v=3*a*t0*t0;
+  return Q("速度と加速度","直線上を動く点の位置が s = "+(a===1?"":a)+"t<sup>3</sup> で表されるとき、t = "+t0+" における速度を求めよ。",
+  fmt(v),uniqW(fmt(v),[fmt(a*t0*t0*t0),fmt(6*a*t0),fmt(v+1),fmt(a*t0*t0),fmt(3*a*t0)]),
+  "速度は位置の微分: s′ = "+(3*a)+"t<sup>2</sup>。");}),
+G("定積分で表された関数",()=>{const a=R(1,3),b=nz(-4,4);
+  return Q("定積分で表された関数","F(x) = ∫<sub>0</sub><sup>x</sup> ("+quad(a,b,0,"t")+") dt のとき、F′(x) を求めよ。",
+  quad(a,b,0),[cub(a/3,b/2,0,0),quad(2*a,b,0),quad(a,0,0)],
+  "∫<sub>a</sub><sup>x</sup> f(t) dt を微分すると f(x) に戻る。");},2)
+]);
+/* ================= 数B ================= */
+U("suretsu","数B","数列",[
+G("等差数列の一般項",()=>{const a=R(1,9),d=nz(-4,5),n=R(6,15);const ans=a+(n-1)*d;
+  return Q("等差数列の一般項","初項 "+a+"、公差 "+fmt(d)+" の等差数列の第 "+n+" 項を求めよ。",
+  fmt(ans),numW(ans,[d,-d,10]),
+  "a<sub>n</sub> = a + (n−1)d = "+a+" + "+(n-1)+"×("+fmt(d)+")。");}),
+G("等差数列の和",()=>{const a=R(1,9),d=R(1,5),n=pick([8,10,12,20]);
+  const ans=n*(2*a+(n-1)*d)/2;
+  return Q("等差数列の和","初項 "+a+"、公差 "+d+" の等差数列の初項から第 "+n+" 項までの和を求めよ。",
+  fmt(ans),[fmt(n*(a+(n-1)*d)),fmt(ans+n),fmt(n*(2*a+n*d)/2)],
+  "S<sub>n</sub> = n{2a + (n−1)d}/2。");}),
+G("等比数列の一般項",()=>{const a=R(1,5),r=pick([2,3,-2]),n=R(4,7);
+  const ans=a*Math.pow(r,n-1);
+  return Q("等比数列の一般項","初項 "+a+"、公比 "+fmt(r)+" の等比数列の第 "+n+" 項を求めよ。",
+  fmt(ans),[fmt(a*Math.pow(r,n)),fmt(-ans),fmt(ans+r)],
+  "a<sub>n</sub> = a r<sup>n−1</sup> = "+a+"×("+fmt(r)+")<sup>"+(n-1)+"</sup>。");}),
+G("等比数列の和",()=>{const a=R(1,4),r=pick([2,3]),n=R(4,6);
+  const ans=a*(Math.pow(r,n)-1)/(r-1);
+  return Q("等比数列の和","初項 "+a+"、公比 "+r+" の等比数列の初項から第 "+n+" 項までの和を求めよ。",
+  fmt(ans),uniqW(fmt(ans),[fmt(a*(Math.pow(r,n)-1)),fmt(a*Math.pow(r,n-1)),fmt(ans+a),fmt(ans-a)]),
+  "S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1)。");}),
+G("Σの計算",()=>{const n=pick([10,20,15,12]);const sqF=Math.random()<0.5;
+  const ans=sqF?n*(n+1)*(2*n+1)/6:n*(n+1)/2;
+  return Q("Σの計算","Σ<sub>k=1</sub><sup>"+n+"</sup> k"+(sqF?"<sup>2</sup>":"")+" を求めよ。",
+  fmt(ans),[fmt(sqF?n*(n+1)/2:n*n),fmt(ans+n),fmt(ans-n)],
+  sqF?"Σk<sup>2</sup> = n(n+1)(2n+1)/6。":"Σk = n(n+1)/2。");}),
+G("Σ（1次式）",()=>{const a=R(2,5),b=nz(-4,6),n=pick([10,20]);
+  const ans=a*n*(n+1)/2+b*n;
+  return Q("Σ（1次式）","Σ<sub>k=1</sub><sup>"+n+"</sup> ("+lin(a,b,"k")+") を求めよ。",
+  fmt(ans),[fmt(a*n*(n+1)/2),fmt(ans+b),fmt(a*n*n+b*n)],
+  a+"Σk + "+fmt(b)+"Σ1 = "+a+"×"+(n*(n+1)/2)+" "+(b>=0?"+":"−")+" "+Math.abs(b*n)+"。");}),
+G("階差数列",()=>{const a1=R(1,6),d1=R(1,4),dd=R(1,3),n=R(5,8);
+  /* differences: d1, d1+dd, ... a_n = a1 + (n-1)d1 + dd*(n-1)(n-2)/2 */
+  const ans=a1+(n-1)*d1+dd*(n-1)*(n-2)/2;
+  const terms=[];let cur=a1;for(let i=0;i<4;i++){terms.push(cur);cur+=d1+i*dd;}
+  return Q("階差数列","数列 "+terms.join(", ")+", … の階差数列が等差数列であるとき、第 "+n+" 項を求めよ。",
+  fmt(ans),[fmt(ans+dd),fmt(ans-d1),fmt(a1+(n-1)*d1)],
+  "階差は "+d1+", "+(d1+dd)+", "+(d1+2*dd)+", …。a<sub>n</sub> = a<sub>1</sub> + (階差の和)。");},2),
+G("漸化式（基本）",()=>{const a1=R(1,5),r=pick([2,3]),n=R(4,6);
+  if(Math.random()<0.5){const d=nz(-3,5);const ans=a1+(n-1)*d;
+    return Q("漸化式（基本）","a<sub>1</sub> = "+a1+", a<sub>n+1</sub> = a<sub>n</sub> "+(d>=0?"+ "+d:"− "+(-d))+" で定まる数列の第 "+n+" 項を求めよ。",
+    fmt(ans),numW(ans,[d,-d,10]),
+    "公差 "+fmt(d)+" の等差数列。");}
+  const ans=a1*Math.pow(r,n-1);
+  return Q("漸化式（基本）","a<sub>1</sub> = "+a1+", a<sub>n+1</sub> = "+r+"a<sub>n</sub> で定まる数列の第 "+n+" 項を求めよ。",
+  fmt(ans),[fmt(a1*Math.pow(r,n)),fmt(ans+r),fmt(a1+r*(n-1))],
+  "公比 "+r+" の等比数列。");}),
+G("漸化式（a_{n+1}=pa_n+q）",()=>{const p=pick([2,3]),alpha=R(1,5),q=alpha-p*alpha;
+  const a1=alpha+pick([1,2,4]);const n=R(4,6);
+  const ans=alpha+(a1-alpha)*Math.pow(p,n-1);
+  return Q("漸化式の変形","a<sub>1</sub> = "+a1+", a<sub>n+1</sub> = "+p+"a<sub>n</sub> "+(q>=0?"+ "+q:"− "+(-q))+" で定まる数列の第 "+n+" 項を求めよ。",
+  fmt(ans),[fmt(ans+1),fmt(a1*Math.pow(p,n-1)),fmt(alpha+(a1-alpha)*Math.pow(p,n))],
+  "a<sub>n+1</sub> − "+alpha+" = "+p+"(a<sub>n</sub> − "+alpha+") と変形できる。");},2),
+G("等差中項・等比中項",()=>{if(Math.random()<0.5){const a=R(1,15),d=R(2,9);const c=a+2*d;
+    return Q("等差中項",a+", x, "+c+" がこの順に等差数列をなすとき、x を求めよ。",
+    fmt(a+d),[fmt(a+2*d),fmt(Math.sqrt(a*c)%1===0?Math.sqrt(a*c):a+d+1),fmt(a+d-1)],
+    "x は "+a+" と "+c+" の平均。");}
+  const sc=pick([[2,18,6],[3,27,9],[4,36,12],[5,20,10],[2,32,8]]);
+  return Q("等比中項",sc[0]+", x, "+sc[1]+" がこの順に等比数列をなすとき、正の数 x を求めよ。",
+  fmt(sc[2]),[fmt((sc[0]+sc[1])/2),fmt(sc[2]*2),fmt(sc[2]-1)],
+  "x<sup>2</sup> = "+sc[0]+"×"+sc[1]+"。");}),
+G("群数列",()=>{const n=R(5,12);const ans=n*(n-1)/2+1;
+  return Q("群数列","自然数を 1 | 2,3 | 4,5,6 | 7,8,9,10 | … のように分ける。第 "+n+" 群の最初の数を求めよ。",
+  fmt(ans),[fmt(n*(n+1)/2+1),fmt(ans-1),fmt(n*n)],
+  "第 "+(n-1)+" 群までに 1+2+…+"+(n-1)+" = "+(n*(n-1)/2)+" 個の数がある。");},2),
+G("部分分数の和",()=>{const n=pick([9,19,99,4,5]);
+  return Q("部分分数の和","Σ<sub>k=1</sub><sup>"+n+"</sup> "+fr(1,"k(k+1)")+" を求めよ。",
+  fr(n,n+1),[fr(1,n+1),fr(n+1,n),fr(n-1,n)],
+  fr(1,"k(k+1)")+" = "+fr(1,"k")+" − "+fr(1,"k+1")+" と分解すると、途中の項が消えて 1 − "+fr(1,n+1)+"。");},2),
+G("和から一般項",()=>{const b=R(-3,5);const n=R(5,12);
+  /* S_n = n^2 + b n ; a_n = 2n + b -1 */
+  const ans=2*n+b-1;
+  return Q("和から一般項","数列 {a<sub>n</sub>} の初項から第 n 項までの和が S<sub>n</sub> = n<sup>2</sup> "+(b>=0?"+ "+b+"n":"− "+(-b)+"n")+" である。第 "+n+" 項 a<sub>"+n+"</sub> を求めよ。",
+  fmt(ans),[fmt(2*n+b),fmt(n*n+b*n),fmt(ans+2)],
+  "n ≧ 2 で a<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub> = 2n "+(b-1>=0?"+ "+(b-1):"− "+(1-b))+"。");},2)
+]);
+
+U("tokei","数B","統計的な推測",[
+G("確率分布の期待値",()=>{const sc=pick([
+    [[0,fr(1,4)],[1,fr(1,2)],[2,fr(1,4)],1],
+    [[1,fr(1,6)],[2,fr(1,3)],[3,fr(1,2)],fr(7,3)],
+    [[0,fr(1,2)],[2,fr(1,3)],[3,fr(1,6)],fr(7,6)]]);
+  const rows=sc.slice(0,3).map(r=>"P(X = "+r[0]+") = "+r[1]).join("、");
+  return Q("確率分布の期待値","確率変数 X の分布が "+rows+" であるとき、E(X) を求めよ。",
+  String(sc[3]),[fr(3,2),fr(5,6),fr(5,3)].filter(s=>s!==String(sc[3])),
+  "E(X) = Σ x・P(X = x)。");}),
+G("確率分布の分散",()=>{const sc=pick([
+    ["P(X = −1) = "+fr(1,2)+"、P(X = 1) = "+fr(1,2),1],
+    ["P(X = 0) = "+fr(1,2)+"、P(X = 2) = "+fr(1,2),1],
+    ["P(X = −2) = "+fr(1,2)+"、P(X = 2) = "+fr(1,2),4]]);
+  return Q("確率分布の分散","確率変数 X の分布が "+sc[0]+" であるとき、V(X) を求めよ。",
+  fmt(sc[1]),[fmt(sc[1]+1),fmt(sc[1]+2),fmt(sc[1]+3)],
+  "V(X) = E(X<sup>2</sup>) − {E(X)}<sup>2</sup>。");}),
+G("二項分布の平均と分散",()=>{const n=pick([20,40,50,100]),p=pick([[fr(1,2),0.5],[fr(1,5),0.2],[fr(3,10),0.3]]);
+  const mean=n*p[1],vari=n*p[1]*(1-p[1]);const askVar=Math.random()<0.5;
+  return Q("二項分布","X が二項分布 B("+n+", "+p[0]+") に従うとき、"+(askVar?"分散 V(X)":"平均 E(X)")+"を求めよ。",
+  dec(askVar?vari:mean),
+  uniqW(dec(askVar?vari:mean),[dec(mean),dec(vari),dec(n*p[1]*p[1]),dec(mean+5),dec(vari+5),dec(mean+10),dec(n)]),
+  "E(X) = np = "+dec(mean)+"、V(X) = np(1−p) = "+dec(vari)+"。");}),
+G("二項分布の確率",()=>{const n=pick([4,5,6]),k=R(1,n-1);
+  return Q("二項分布の確率","1回で成功する確率が "+fr(1,2)+" の試行を "+n+" 回行うとき、ちょうど "+k+" 回成功する確率を求めよ。",
+  fr(nCr(n,k),Math.pow(2,n)),
+  uniqW(fr(nCr(n,k),Math.pow(2,n)),[fr(1,Math.pow(2,n)),fr(nCr(n,k),Math.pow(2,n-1)),fr(k,n+1)]),
+  n+"C"+k+" × ("+fr(1,2)+")<sup>"+n+"</sup>。");}),
+G("正規分布の標準化",()=>{const mu=pick([50,60,100]),sig=pick([5,10,20]),z=pick([-2,-1,1,2]);
+  const x=mu+z*sig;
+  return Q("正規分布の標準化","X が平均 "+mu+"、標準偏差 "+sig+" の正規分布に従うとき、X = "+x+" に対応する標準化変量 Z = (X − "+mu+")/"+sig+" の値を求めよ。",
+  fmt(z),numW(z,[1,-1,2]),
+  "Z = ("+x+" − "+mu+") / "+sig+"。");}),
+G("正規分布の確率",()=>{const sc=pick([
+    ["P(μ ≦ X ≦ μ + σ)","0.3413","0.6826","0.8413","0.1587"],
+    ["P(μ − σ ≦ X ≦ μ + σ)","0.6826","0.3413","0.9544","0.5"],
+    ["P(X ≦ μ + σ)","0.8413","0.3413","0.6826","0.1587"],
+    ["P(X ≧ μ + 2σ)","0.0228","0.9544","0.4772","0.0456"]]);
+  return Q("正規分布の確率","X が平均 μ、標準偏差 σ の正規分布に従う。P(0 ≦ Z ≦ 1) = 0.3413、P(0 ≦ Z ≦ 2) = 0.4772（Z は標準化変量）のとき、"+sc[0]+" を求めよ。",
+  sc[1],[sc[2],sc[3],sc[4]],
+  "標準化して、標準正規分布の面積として読む。μ±σ の範囲は約68%、μ±2σ は約95%。");},2),
+G("標本平均の分布",()=>{const mu=R(40,80),sig=pick([10,20,30]),n=pick([25,100]);
+  const sd=sig/Math.sqrt(n);const askSd=Math.random()<0.5;
+  return Q("標本平均の分布","母平均 "+mu+"、母標準偏差 "+sig+" の母集団から大きさ "+n+" の標本を抽出する。標本平均 X̄ の"+(askSd?"標準偏差":"平均")+"を求めよ。",
+  fmt(askSd?sd:mu),
+  askSd?[fmt(sig),fmt(sig/n),fmt(sd*2)]:[fmt(mu/n),fmt(mu+sig),fmt(mu-1)],
+  "E(X̄) = μ、標準偏差は σ/√n = "+sig+"/√"+n+"。");}),
+G("母平均の推定",()=>{const xbar=pick([50,60,100]),sig=pick([10,20]),n=pick([25,100]);
+  const half=1.96*sig/Math.sqrt(n);
+  const lo=dec(xbar-half),hi=dec(xbar+half);
+  return Q("母平均の推定","母標準偏差が "+sig+" と分かっている母集団から大きさ "+n+" の標本を抽出したところ、標本平均は "+xbar+" であった。母平均に対する信頼度95%の信頼区間を求めよ。",
+  lo+" ≦ μ ≦ "+hi,
+  [dec(xbar-half/2)+" ≦ μ ≦ "+dec(xbar+half/2),
+   dec(xbar-2*half)+" ≦ μ ≦ "+dec(xbar+2*half),
+   dec(xbar-half)+" ≦ μ ≦ "+xbar],
+  "信頼区間は X̄ ± 1.96・σ/√n = "+xbar+" ± "+dec(half)+"。");},2),
+G("仮説検定の判断",()=>{const p=pick([0.01,0.03,0.04,0.08,0.2,0.35]);
+  const reject=p<0.05;
+  return Q("仮説検定の判断","有意水準5%で仮説検定を行ったところ、p 値が "+p+" であった。判断として正しいものはどれか。",
+  reject?"帰無仮説を棄却する":"帰無仮説を棄却しない",
+  [reject?"帰無仮説を棄却しない":"帰無仮説を棄却する",
+   "帰無仮説が正しいと証明された","対立仮説が正しいと証明された"],
+  "p 値が有意水準 0.05 より"+(reject?"小さいので棄却する":"大きいので棄却しない")+"。棄却しないことは「正しいと証明された」わけではない。");}),
+G("母比率の推定",()=>{const sc=pick([[0.5,100,0.098],[0.5,400,0.049],[0.2,100,0.0784]]);
+  const lo=dec(sc[0]-sc[2]),hi=dec(sc[0]+sc[2]);
+  return Q("母比率の推定","大きさ "+sc[1]+" の標本で標本比率が "+sc[0]+" であった。母比率 p に対する信頼度95%の信頼区間を求めよ。",
+  lo+" ≦ p ≦ "+hi,
+  [dec(sc[0]-sc[2]/2)+" ≦ p ≦ "+dec(sc[0]+sc[2]/2),
+   dec(sc[0]-2*sc[2])+" ≦ p ≦ "+dec(sc[0]+2*sc[2]),
+   "0 ≦ p ≦ 1"],
+  "区間は p̂ ± 1.96√(p̂(1−p̂)/n) = "+sc[0]+" ± "+sc[2]+"。");},2),
+G("信頼区間の幅と標本の大きさ",()=>{return Q("信頼区間の幅","信頼度を変えずに標本の大きさを4倍にすると、母平均の信頼区間の幅はどうなるか。",
+  "半分になる",["4分の1になる","変わらない","2倍になる"],
+  "幅は 1/√n に比例する。n が4倍なら幅は 1/2。");})
+]);
+
+/* ================= 数C ================= */
+U("vector","数C","ベクトル",[
+G("ベクトルの成分計算",()=>{const a=[R(-4,5),R(-4,5)],b=[R(-4,5),R(-4,5)];
+  const plus=Math.random()<0.5;
+  const ans=plus?[a[0]+b[0],a[1]+b[1]]:[a[0]-b[0],a[1]-b[1]];
+  return Q("ベクトルの成分計算",va("a")+" = ("+a.map(fmt).join(", ")+"), "+va("b")+" = ("+b.map(fmt).join(", ")+") のとき、"+va("a")+(plus?" + ":" − ")+va("b")+" を求めよ。",
+  pt(fmt(ans[0]),fmt(ans[1])),
+  uniqW(pt(fmt(ans[0]),fmt(ans[1])),[pt(fmt(a[0]-b[0]),fmt(a[1]-b[1])),pt(fmt(ans[1]),fmt(ans[0])),
+    pt(fmt(ans[0]+1),fmt(ans[1])),pt(fmt(ans[0]),fmt(ans[1]-1)),pt(fmt(ans[0]-1),fmt(ans[1]+1))]),
+  "成分ごとに"+(plus?"足す":"引く")+"。");}),
+G("ベクトルの大きさ",()=>{const t=pick(TRIPLES);
+  const a=t[0]*(Math.random()<0.5?-1:1),b=t[1];
+  return Q("ベクトルの大きさ",va("a")+" = ("+fmt(a)+", "+b+") のとき、|"+va("a")+"| を求めよ。",
+  fmt(t[2]),[fmt(Math.abs(a)+b),fmt(t[2]+1),sq(a*a+b*b+1)],
+  "|"+va("a")+"| = √("+fmt(a)+"<sup>2</sup> + "+b+"<sup>2</sup>)。");}),
+G("内積（成分）",()=>{const a=[R(-4,5),R(-4,5)],b=[R(-4,5),R(-4,5)];
+  const ans=a[0]*b[0]+a[1]*b[1];
+  return Q("内積（成分）",va("a")+" = ("+a.map(fmt).join(", ")+"), "+va("b")+" = ("+b.map(fmt).join(", ")+") のとき、"+va("a")+"・"+va("b")+" を求めよ。",
+  fmt(ans),[fmt(a[0]*b[1]+a[1]*b[0]),fmt(ans+1),fmt(a[0]+b[0]+a[1]+b[1])],
+  "成分同士を掛けて足す: "+fmt(a[0])+"×("+fmt(b[0])+") + "+fmt(a[1])+"×("+fmt(b[1])+")。");}),
+G("内積と角",()=>{const la=R(2,6),lb=R(2,6),ang=pick([60,90,120]);
+  const ansS=ang===90?"0":fr((ang===60?1:-1)*la*lb,2);
+  return Q("内積と角","|"+va("a")+"| = "+la+", |"+va("b")+"| = "+lb+" で、"+va("a")+" と "+va("b")+" のなす角が "+ang+"° のとき、"+va("a")+"・"+va("b")+" を求めよ。",
+  ansS,uniqW(ansS,[fmt(la*lb),fmt(-la*lb),fr(la*lb,4),fmt(la+lb)]),
+  va("a")+"・"+va("b")+" = |"+va("a")+"||"+va("b")+"|cos "+ang+"°。");}),
+G("平行・垂直の条件",()=>{const a=[R(1,4),R(1,4)];const perp=Math.random()<0.5;
+  /* b=(k, a0) parallel: a0*a0 - a1*k=0 k=a0^2/a1 ; choose a1 divides */
+  if(perp){const k=-a[1]*2; /* b=(2, k?) let's construct b=(b1,k), dot= a0*b1+a1*k=0 */
+    const b1=R(1,4);const kk=-a[0]*b1/a[1];
+    if(!Number.isInteger(kk))return null;
+    return Q("垂直の条件",va("a")+" = ("+a.join(", ")+"), "+va("b")+" = ("+b1+", k) が垂直であるとき、k を求めよ。",
+    fmt(kk),[fmt(-kk),fmt(kk+1),fmt(kk-1)],
+    "垂直条件は内積 = 0: "+a[0]+"×"+b1+" + "+a[1]+"k = 0。");}
+  const b1=R(1,4);const kk=a[1]*b1/a[0];
+  if(!Number.isInteger(kk))return null;
+  return Q("平行の条件",va("a")+" = ("+a.join(", ")+"), "+va("b")+" = ("+b1+", k) が平行であるとき、k を求めよ。",
+  fmt(kk),[fmt(-kk),fmt(kk+1),fr(a[0]*b1,a[1])],
+  "平行条件は成分の比が等しい: "+b1+"/"+a[0]+" = k/"+a[1]+"。");}),
+G("単位ベクトル",()=>{const t=pick(TRIPLES.slice(0,6));
+  return Q("単位ベクトル",va("a")+" = ("+t[0]+", "+t[1]+") と同じ向きの単位ベクトルを求めよ。",
+  pt(fr(t[0],t[2]),fr(t[1],t[2])),
+  [pt(fr(t[1],t[2]),fr(t[0],t[2])),pt(fr(t[0],t[0]+t[1]),fr(t[1],t[0]+t[1])),pt(fmt(t[0]),fmt(t[1]))],
+  "|"+va("a")+"| = "+t[2]+" で割る。");}),
+G("内分点の位置ベクトル",()=>{const m=R(1,3);let n=R(1,3);if(n===m)n=m%3+1;
+  return Q("内分点の位置ベクトル","点 P が線分 AB を "+m+" : "+n+" に内分するとき、位置ベクトル "+va("p")+" を "+va("a")+", "+va("b")+" で表せ。",
+  fr(1,m+n)+"("+n+va("a")+" + "+m+va("b")+")",
+  [fr(1,m+n)+"("+m+va("a")+" + "+n+va("b")+")",
+   fr(1,2)+"("+va("a")+" + "+va("b")+")",
+   fr(1,m+n)+"("+va("a")+" + "+va("b")+")"],
+  "内分点は「反対側の比」を掛ける: ("+n+va("a")+"+"+m+va("b")+ ")/"+(m+n)+"。");}),
+G("重心の位置ベクトル",()=>{const gx=R(-2,3),gy=R(-2,3);
+  const A=[gx+R(-4,4),gy+R(-4,4)],B=[gx+R(-4,4),gy+R(-4,4)];
+  const C=[3*gx-A[0]-B[0],3*gy-A[1]-B[1]];
+  return Q("重心の座標","3点 A"+pt(fmt(A[0]),fmt(A[1]))+", B"+pt(fmt(B[0]),fmt(B[1]))+", C"+pt(fmt(C[0]),fmt(C[1]))+" を頂点とする三角形の重心の座標を求めよ。",
+  pt(fmt(gx),fmt(gy)),[pt(fmt(gx+1),fmt(gy)),pt(fmt(gy),fmt(gx)),pt(fmt(gx),fmt(gy+1))],
+  "重心の位置ベクトルは ("+va("a")+"+"+va("b")+"+"+va("c")+")/3。座標の平均。");}),
+G("直線のベクトル方程式",()=>{const A=[R(-3,3),R(-3,3)],d=[nz(-3,3),nz(-3,3)],t=R(2,4);
+  const P0=[A[0]+t*d[0],A[1]+t*d[1]];
+  return Q("直線のベクトル方程式","点 A"+pt(fmt(A[0]),fmt(A[1]))+" を通り、方向ベクトルが ("+d.map(fmt).join(", ")+") の直線上の点で、媒介変数 t = "+t+" に対応する点の座標を求めよ。",
+  pt(fmt(P0[0]),fmt(P0[1])),
+  [pt(fmt(A[0]+d[0]),fmt(A[1]+d[1])),pt(fmt(P0[1]),fmt(P0[0])),pt(fmt(P0[0]+1),fmt(P0[1]))],
+  "点は A + t×(方向ベクトル)。");}),
+G("空間ベクトル",()=>{const sc=pick([[1,2,2,3],[2,3,6,7],[1,4,8,9],[2,6,3,7],[4,4,7,9]]);
+  const a=[sc[0],sc[1],sc[2]];
+  if(Math.random()<0.5)
+    return Q("空間ベクトルの大きさ",va("a")+" = ("+a.join(", ")+") のとき、|"+va("a")+"| を求めよ。",
+    fmt(sc[3]),[fmt(a[0]+a[1]+a[2]),fmt(sc[3]+1),sq(sc[3]*sc[3]+1)],
+    "各成分の2乗の和の平方根。");
+  const b=[R(-3,4),R(-3,4),R(-3,4)];
+  const ans=a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return Q("空間ベクトルの内積",va("a")+" = ("+a.join(", ")+"), "+va("b")+" = ("+b.map(fmt).join(", ")+") のとき、"+va("a")+"・"+va("b")+" を求めよ。",
+  fmt(ans),[fmt(ans+1),fmt(a[0]+b[0]+a[1]+b[1]+a[2]+b[2]),fmt(-ans)],
+  "成分同士を掛けて足す（3成分分）。");}),
+G("平面の方程式",()=>{const n=[R(1,3),R(1,3),R(1,3)],A=[R(-2,3),R(-2,3),R(-2,3)];
+  const d=n[0]*A[0]+n[1]*A[1]+n[2]*A[2];
+  return Q("平面の方程式","点 ("+A.map(fmt).join(", ")+") を通り、法線ベクトルが ("+n.join(", ")+") の平面の方程式を求めよ。",
+  P([[n[0],"x"],[n[1],"y"],[n[2],"z"]])+" = "+fmt(d),
+  [P([[n[0],"x"],[n[1],"y"],[n[2],"z"]])+" = "+fmt(-d),
+   P([[n[0],"x"],[n[1],"y"],[n[2],"z"]])+" = 0",
+   P([[n[2],"x"],[n[1],"y"],[n[0],"z"]])+" = "+fmt(d)],
+  "法線ベクトル (a,b,c) の平面は ax+by+cz = d。通る点を代入して d を決める。");},2),
+G("ベクトルと三角形の面積",()=>{const a=[R(2,6),R(-2,3)],b=[R(-2,3),R(2,6)];
+  const det=a[0]*b[1]-a[1]*b[0];if(det===0)return null;
+  const ans=Math.abs(det)/2;
+  return Q("ベクトルと面積",va("a")+" = ("+a.map(fmt).join(", ")+"), "+va("b")+" = ("+b.map(fmt).join(", ")+") を2辺とする三角形の面積を求めよ。",
+  Number.isInteger(ans)?fmt(ans):fr(Math.abs(det),2),
+  uniqW(Number.isInteger(ans)?fmt(ans):fr(Math.abs(det),2),
+    [fmt(Math.round(ans)+1),fmt(Math.abs(det)),fmt(Math.max(Math.round(ans)-1,1)),fmt(Math.round(ans)+2),fmt(Math.round(ans)+3)]),
+  "面積 = (1/2)|a<sub>1</sub>b<sub>2</sub> − a<sub>2</sub>b<sub>1</sub>| = (1/2)|"+fmt(det)+"|。");},2)
+]);
+
+U("kyokusen","数C","平面上の曲線と複素数平面",[
+G("放物線の焦点",()=>{const p=pick([1,2,3,4,-2,-3]);const horiz=Math.random()<0.5;
+  if(horiz)
+    return Q("放物線の焦点","放物線 y<sup>2</sup> = "+(4*p)+"x の焦点の座標を求めよ。",
+    pt(fmt(p),0),[pt(fmt(-p),0),pt(0,fmt(p)),pt(fmt(2*p),0)],
+    "y<sup>2</sup> = 4px の焦点は (p, 0)。");
+  return Q("放物線の焦点","放物線 x<sup>2</sup> = "+(4*p)+"y の焦点の座標を求めよ。",
+  pt(0,fmt(p)),[pt(fmt(p),0),pt(0,fmt(-p)),pt(0,fmt(2*p))],
+  "x<sup>2</sup> = 4py の焦点は (0, p)。");}),
+G("楕円の焦点",()=>{const sc=pick([[5,4,3],[5,3,4],[13,12,5],[10,6,8],[25,24,7]]);
+  const a=sc[0],b=sc[1],c=sc[2];
+  return Q("楕円の焦点","楕円 "+fr("x<sup>2</sup>",a*a)+" + "+fr("y<sup>2</sup>",b*b)+" = 1 の焦点の座標を求めよ。",
+  pt("±"+c,0),[pt(0,"±"+c),pt("±"+a,0),pt("±"+b,0)],
+  "c<sup>2</sup> = a<sup>2</sup> − b<sup>2</sup> = "+(a*a)+" − "+(b*b)+" = "+(c*c)+"。焦点は (±c, 0)。");}),
+G("双曲線の漸近線",()=>{const a=R(2,5);let b=R(2,5);if(b===a)b=a+1;
+  return Q("双曲線の漸近線","双曲線 "+fr("x<sup>2</sup>",a*a)+" − "+fr("y<sup>2</sup>",b*b)+" = 1 の漸近線の方程式を求めよ。",
+  "y = ±"+fr(b,a)+"x",
+  ["y = ±"+fr(a,b)+"x","y = ±"+fr(b*b,a*a)+"x","x = ±"+a],
+  "漸近線は y = ±(b/a)x。");}),
+G("極座標と直交座標",()=>{const sc=pick([
+    [2,60,"1",rv(1,1,3)],[2,30,rv(1,1,3),"1"],[4,45,rv(2,1,2),rv(2,1,2)],
+    [2,120,"−1",rv(1,1,3)],[6,90,"0","6"],[4,180,"−4","0"]]);
+  return Q("極座標と直交座標","極座標 (r, θ) = ("+sc[0]+", "+sc[1]+"°) の点を直交座標で表せ。",
+  pt(sc[2],sc[3]),uniqW(pt(sc[2],sc[3]),[pt(sc[3],sc[2]),
+    pt(sc[2]==="0"?"0":(String(sc[2]).startsWith("−")?String(sc[2]).slice(1):"−"+sc[2]),sc[3]),
+    pt(sc[2],sc[3]==="0"?"0":(String(sc[3]).startsWith("−")?String(sc[3]).slice(1):"−"+sc[3])),
+    pt(fmt(sc[0]),0),pt(0,fmt(sc[0])),pt(fmt(sc[0]),fmt(sc[0]))]),
+  "x = r cos θ、y = r sin θ。");}),
+G("直交座標から極座標",()=>{const sc=pick([
+    ["1",rv(1,1,3),2,60],[rv(1,1,3),"1",2,30],["−1",rv(1,1,3),2,120],
+    ["0","−3",3,270],["−4","0",4,180]]);
+  return Q("直交座標から極座標","点 "+pt(sc[0],sc[1])+" の極座標 (r, θ)（r > 0, 0° ≦ θ < 360°）を求めよ。",
+  pt(fmt(sc[2]),sc[3]+"°"),
+  [pt(fmt(sc[2]),(sc[3]+90)%360+"°"),pt(fmt(sc[2]+1),sc[3]+"°"),pt(fmt(sc[2]),(360-sc[3])%360+"°")],
+  "r = √(x<sup>2</sup>+y<sup>2</sup>)、θ は x 軸の正の向きから測る角。");}),
+G("極方程式の表す図形",()=>{const a=R(2,5);const cosF=Math.random()<0.5;
+  return Q("極方程式の表す図形","極方程式 r = "+(2*a)+(cosF?" cos θ":" sin θ")+" が表す図形を求めよ。",
+  "中心 "+(cosF?pt(fmt(a),0):pt(0,fmt(a)))+", 半径 "+a+" の円",
+  ["中心 "+(cosF?pt(0,fmt(a)):pt(fmt(a),0))+", 半径 "+a+" の円",
+   "中心 (0, 0), 半径 "+(2*a)+" の円",
+   "中心 "+(cosF?pt(fmt(a),0):pt(0,fmt(a)))+", 半径 "+(2*a)+" の円"],
+  "両辺に r を掛けて x = r cos θ、y = r sin θ、r<sup>2</sup> = x<sup>2</sup>+y<sup>2</sup> を使うと円の方程式になる。");},2),
+G("複素数平面上の円",()=>{const a=nz(-4,4),b=nz(-4,4),r=R(2,6);
+  return Q("複素数平面上の円","複素数 z が |z − ("+cx(a,b)+")| = "+r+" を満たすとき、点 z の軌跡を求めよ。",
+  "中心 "+pt(fmt(a),fmt(b))+", 半径 "+r+" の円",
+  ["中心 "+pt(fmt(-a),fmt(-b))+", 半径 "+r+" の円",
+   "中心 "+pt(fmt(a),fmt(b))+", 半径 "+(r*r)+" の円",
+   "中心 "+pt(fmt(b),fmt(a))+", 半径 "+r+" の円"],
+  "|z − α| = r は、点 α を中心とする半径 r の円。");}),
+G("複素数の偏角と絶対値",()=>{const sc=pick([
+    ["1 + i",rv(1,1,2),45],["1 − i",rv(1,1,2),-45],["−1 + i",rv(1,1,2),135],
+    [rv(1,1,3)+" + i","2",30],["1 + "+rv(1,1,3)+"i","2",60],["−2i","2",-90]]);
+  const askArg=Math.random()<0.5;
+  return Q("複素数の偏角と絶対値","z = "+sc[0]+" の"+(askArg?"偏角 arg z（−180° < arg z ≦ 180°）":"絶対値 |z|")+" を求めよ。",
+  askArg?fmt(sc[2])+"°":sc[1],
+  askArg?uniqW(fmt(sc[2])+"°",[fmt(-sc[2])+"°",fmt(sc[2]+90>180?sc[2]-90:sc[2]+90)+"°",fmt(90-sc[2])+"°",fmt(sc[2]+45>180?sc[2]-45:sc[2]+45)+"°"])
+        :[rv(1,1,3),"1",fr(3,2)],
+  "複素数平面上で点の位置を考え、原点からの距離と x 軸からの角を読む。");}),
+G("ド・モアブルの定理",()=>{const th=pick([30,45,60]),n=R(3,6);let tot=(th*n)%360;
+  return Q("ド・モアブルの定理","(cos "+th+"° + i sin "+th+"°)<sup>"+n+"</sup> を cos θ + i sin θ の形で表すとき、θ（0° ≦ θ < 360°）を求めよ。",
+  tot+"°",uniqW(tot+"°",[((th+n)%360)+"°",((th*n+90)%360)+"°",((360-tot)%360)+"°",((tot+45)%360)+"°"]),
+  "ド・モアブル: (cos θ + i sin θ)<sup>n</sup> = cos nθ + i sin nθ。"+th+"×"+n+" = "+(th*n)+"°。");}),
+G("複素数の回転",()=>{const a=nz(-4,4),b=nz(-4,4);
+  return Q("複素数の回転","複素数 z = "+cx(a,b)+" に i を掛けると、複素数平面上で点 z はどう移動するか。また iz を求めよ。",
+  "原点を中心に90°回転し、iz = "+cx(-b,a),
+  ["原点を中心に−90°回転し、iz = "+cx(b,-a),
+   "原点を中心に180°回転し、iz = "+cx(-a,-b),
+   "実軸について対称移動し、iz = "+cx(a,-b)],
+  "i を掛けることは原点中心の +90° 回転。i("+cx(a,b)+") = "+cx(-b,a)+"。");}),
+G("2次曲線の平行移動",()=>{const p=nz(-4,4),q=nz(-4,4),a=R(2,5),b=R(2,5);
+  return Q("2次曲線の平行移動","楕円 "+fr(plin(1,-p)+"<sup>2</sup>",a*a)+" + "+fr(plin(1,-q,"y")+"<sup>2</sup>",b*b)+" = 1 の中心の座標を求めよ。",
+  pt(fmt(p),fmt(q)),[pt(fmt(-p),fmt(-q)),pt(fmt(a),fmt(b)),pt(fmt(q),fmt(p))],
+  "(x − p)<sup>2</sup> の形から中心は ("+fmt(p)+", "+fmt(q)+")。");}),
+G("媒介変数表示",()=>{const a=R(2,5);let b=R(2,5);if(b===a)b=a+1;
+  if(Math.random()<0.5)
+    return Q("媒介変数表示","x = "+a+" cos t, y = "+b+" sin t（t は媒介変数）が表す曲線の方程式を求めよ。",
+    fr("x<sup>2</sup>",a*a)+" + "+fr("y<sup>2</sup>",b*b)+" = 1",
+    [fr("x<sup>2</sup>",a)+" + "+fr("y<sup>2</sup>",b)+" = 1",
+     fr("x<sup>2</sup>",b*b)+" + "+fr("y<sup>2</sup>",a*a)+" = 1",
+     "x<sup>2</sup> + y<sup>2</sup> = "+(a*a+b*b)],
+    "cos<sup>2</sup>t + sin<sup>2</sup>t = 1 を使う楕円。");
+  return Q("媒介変数表示","x = t, y = t<sup>2</sup>（t は媒介変数）が表す曲線の方程式を求めよ。",
+  "y = x<sup>2</sup>",["x = y<sup>2</sup>","y = x","x<sup>2</sup> + y<sup>2</sup> = 1"],
+  "t を消去すると y = x<sup>2</sup>（放物線）。");})
+]);
+/* ================= UI ================= */
+const $=id=>document.getElementById(id);
+const stripTags=s=>s.replace(/<\/?(span|sup|sub|br)[^>]*>/g,"").replace(/\s+/g,"");
+function poolUnits(){return UNITS.filter(u=>SUBJ==="all"||u.subj===SUBJ);}
+function poolGens(u){return u.gens.filter(g=>LV===2||g.lv===1);}
+function makeQuestion(forceUnit){
+  for(let attempt=0;attempt<300;attempt++){
+    let unit;
+    if(forceUnit)unit=forceUnit;
+    else if(UNIT!=="all")unit=UNITS.find(u=>u.id===UNIT);
+    else unit=pick(poolUnits());
+    if(!unit)continue;
+    const gens=poolGens(unit);
+    const gen=pick(gens);
+    let q=null;
+    try{q=gen();}catch(e){q=null;}
+    if(!q)continue;
+    const choices=shuf([q.ans].concat(q.wrongs));
+    const uniq=new Set(choices.map(stripTags));
+    if(choices.length!==4||uniq.size!==4)continue;
+    q.unit=unit;q.choices=choices;q.correctIdx=choices.indexOf(q.ans);
+    return q;
+  }
+  return null;
+}
+function renderTabs(){
+  const subjects=["all","数I","数A","数II","数B","数C"];
+  $("subjTabs").innerHTML=subjects.map(s=>
+    '<button class="tab" data-subj="'+s+'" aria-pressed="'+(SUBJ===s)+'">'+
+    (s==="all"?"全科目":'<span class="dot" style="background:'+SUBJ_COLOR[s]+'"></span>'+s)+"</button>").join("");
+  document.querySelectorAll("#subjTabs .tab").forEach(b=>b.onclick=()=>{
+    SUBJ=b.dataset.subj;UNIT="all";renderTabs();renderUnits();refresh();});
+}
+function renderUnits(){
+  const units=poolUnits();
+  let html='<button class="unit" data-unit="all" aria-pressed="'+(UNIT==="all")+'">全単元ランダム<small>'+
+    units.reduce((s,u)=>s+poolGens(u).length,0)+" パターン</small></button>";
+  html+=units.map(u=>'<button class="unit" data-unit="'+u.id+'" aria-pressed="'+(UNIT===u.id)+'">'+
+    u.name+"<small>"+u.subj+" ・ "+poolGens(u).length+" パターン</small></button>").join("");
+  $("unitChips").innerHTML=html;
+  document.querySelectorAll("#unitChips .unit").forEach(b=>b.onclick=()=>{
+    UNIT=b.dataset.unit;renderUnits();refresh();});
+}
+function renderPatList(){
+  const bySubj={};
+  UNITS.forEach(u=>{(bySubj[u.subj]=bySubj[u.subj]||[]).push(u);});
+  $("patList").innerHTML=Object.keys(bySubj).map(s=>
+    "<h3>"+s+"</h3>"+bySubj[s].map(u=>
+      "<div><b>"+u.name+"</b><ul>"+u.gens.map(g=>"<li>"+g.pat+(g.lv===2?"（基礎＋）":"")+"</li>").join("")+"</ul></div>"
+    ).join("")).join("");
+  $("totalPat").textContent=UNITS.reduce((s,u)=>s+u.gens.length,0);
+  $("totalUnit").textContent=UNITS.length;
+}
+function updateStats(){
+  $("stN").textContent=stats.n;
+  $("stRate").textContent=stats.n?Math.round(stats.ok/stats.n*100)+"%":"–";
+  $("stStreak").textContent=stats.streak;
+  $("hist").innerHTML=histArr.slice(-14).map(h=>'<i class="'+(h?"ok":"ng")+'"></i>').join("");
+}
+function newQuestion(){
+  cur=makeQuestion();answered=false;qCount++;
+  if(!cur){$("qText").textContent="問題を生成できませんでした。単元を変えてみてください。";return;}
+  $("qMeta").innerHTML=
+    '<span class="badge" style="background:'+SUBJ_COLOR[cur.unit.subj]+'">'+cur.unit.subj+"</span>"+
+    '<span class="badge subj">'+cur.unit.name+"</span>"+
+    '<span class="pat">パターン: '+cur.pat+"</span>"+
+    '<span class="qno">Q'+qCount+"</span>";
+  $("qText").innerHTML=cur.q;
+  $("choices").innerHTML=cur.choices.map((c,i)=>
+    '<button class="choice" data-i="'+i+'"><span class="lab">'+"ABCD"[i]+"</span><span>"+c+"</span></button>").join("");
+  document.querySelectorAll("#choices .choice").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  const v=$("verdict");v.className="verdict";v.innerHTML="";
+  $("giveBtn").disabled=false;
+  $("nextBtn").textContent="次の問題 →";
+}
+function answer(i){
+  if(answered||!cur)return;
+  answered=true;
+  const ok=i===cur.correctIdx;
+  stats.n++;if(ok){stats.ok++;stats.streak++;}else stats.streak=0;
+  histArr.push(ok);updateStats();
+  document.querySelectorAll("#choices .choice").forEach((b,j)=>{
+    b.disabled=true;
+    if(j===cur.correctIdx)b.classList.add("correct");
+    else if(j===i)b.classList.add("wrong");
+  });
+  const v=$("verdict");
+  v.className="verdict show "+(ok?"ok":"ng");
+  v.innerHTML='<b class="head">'+(ok?"○ 正解！":"× 不正解")+"</b>　正解は <b>"+"ABCD"[cur.correctIdx]+"</b>"+
+    '<div class="exp">'+cur.exp+"</div>";
+  $("giveBtn").disabled=true;
+}
+function giveUp(){
+  if(answered||!cur)return;
+  answered=true;stats.n++;stats.streak=0;histArr.push(false);updateStats();
+  document.querySelectorAll("#choices .choice").forEach((b,j)=>{
+    b.disabled=true;if(j===cur.correctIdx)b.classList.add("correct");});
+  const v=$("verdict");
+  v.className="verdict show ng";
+  v.innerHTML='<b class="head">答えは '+"ABCD"[cur.correctIdx]+"</b>"+
+    '<div class="exp">'+cur.exp+"</div>";
+  $("giveBtn").disabled=true;
+}
+function newSet(){
+  const items=[];const usedPat=new Set();
+  let guard=0;
+  while(items.length<10&&guard++<400){
+    const q=makeQuestion();
+    if(!q)break;
+    const key=q.unit.id+"/"+q.pat;
+    if(usedPat.has(key)&&guard<200)continue;
+    usedPat.add(key);items.push(q);
+  }
+  const scope=UNIT==="all"?(SUBJ==="all"?"全科目":SUBJ):UNITS.find(u=>u.id===UNIT).name;
+  $("setTitle").textContent="10問セット（"+scope+"）";
+  $("setList").className="setlist";
+  $("toggleAns").textContent="解答・解説を表示";
+  $("setList").innerHTML=items.map((q,i)=>
+    '<div class="setitem"><div class="qmeta">'+
+    '<span class="badge" style="background:'+SUBJ_COLOR[q.unit.subj]+'">'+q.unit.subj+"</span>"+
+    '<span class="badge subj">'+q.unit.name+"</span>"+
+    '<span class="pat">'+q.pat+"</span></div>"+
+    '<div class="qtext">('+(i+1)+") "+q.q+"</div>"+
+    '<div class="ans"><b>答え: '+q.ans+"</b><br>"+q.exp+"</div></div>").join("");
+}
+function refresh(){
+  if(MODE==="single"){qCount=0;newQuestion();}
+  else newSet();
+}
+$("nextBtn").onclick=()=>newQuestion();
+$("giveBtn").onclick=giveUp;
+$("newSet").onclick=newSet;
+$("toggleAns").onclick=()=>{
+  const el=$("setList");const on=el.classList.toggle("reveal");
+  $("toggleAns").textContent=on?"解答・解説を隠す":"解答・解説を表示";};
+document.querySelectorAll("#lvSeg button").forEach(b=>b.onclick=()=>{
+  LV=+b.dataset.lv;
+  document.querySelectorAll("#lvSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderUnits();refresh();});
+document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
+  MODE=b.dataset.mode;
+  document.querySelectorAll("#modeSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("singleView").hidden=MODE!=="single";
+  $("setView").hidden=MODE!=="set";
+  refresh();});
+document.addEventListener("keydown",e=>{
+  if(MODE!=="single")return;
+  const k=e.key.toLowerCase();
+  if(["1","2","3","4"].includes(k))answer(+k-1);
+  else if(["a","b","c","d"].includes(k))answer("abcd".indexOf(k));
+  else if(k==="enter"&&answered)newQuestion();
+});
+renderTabs();renderUnits();renderPatList();updateStats();newQuestion();
+</script>
+</body>
+</html>
