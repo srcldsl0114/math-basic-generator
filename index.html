@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>数1A・2BC 共通テスト対策パターン演習</title>
+<title>数1A・2BC・英語 共通テスト対策パターン演習</title>
 <style>
 :root{
   color-scheme:light dark;
@@ -160,6 +160,43 @@ svg.graph text{fill:var(--muted);font-size:11px;font-family:ui-monospace,Consola
   .unit small{font-size:.64rem}
   .qcard{padding:17px 16px 16px}
 }
+
+/* group random (1A / 2BC) */
+.unit.group{flex:1 1 100%;background:var(--panel2);font-size:.95rem}
+.unit.group[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.unit.group[aria-pressed="true"] small{color:var(--bg);opacity:.85}
+.jump{display:flex;gap:6px}
+.jump a{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;
+  padding:6px 14px;font-weight:700;font-size:.88rem;text-decoration:none}
+/* english section */
+.engSection{margin-top:30px;overflow:hidden}
+.engHead{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;
+  background:#0d5c63;color:#fff;padding:18px 22px}
+.engHead h2{margin:0;font-size:1.2rem}
+.engHead p{margin:4px 0 0;font-size:.88rem;line-height:1.6;opacity:.92;max-width:640px}
+.engBadge{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-weight:900;letter-spacing:.14em;
+  border:2px solid rgba(255,255,255,.75);border-radius:10px;padding:6px 10px;font-size:.85rem}
+.engTotal{margin-left:auto;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.85rem}
+.engTotal b{font-size:1.1rem}
+.engLayout{display:grid;grid-template-columns:308px 1fr;gap:18px;align-items:start;padding:18px}
+.engControls h3{font-size:.8rem;margin:14px 0 8px;color:var(--muted);letter-spacing:.12em}
+.engControls h3:first-child{margin-top:0}
+.engCard{min-width:0}
+.engQ{font-family:Georgia,"Times New Roman","Hiragino Mincho ProN",serif;font-weight:600}
+.passage{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:14px;font-family:Georgia,"Times New Roman",serif;
+  font-size:1.04rem;line-height:1.8;overflow-wrap:anywhere}
+.setitem .passage{margin-top:10px}
+.blank{display:inline-block;min-width:3.2em;border-bottom:2.5px solid #0e7c86;height:.9em;vertical-align:baseline;margin:0 .15em}
+.btn.engPrimary{background:#0d5c63;color:#fff}
+.engSetHead{padding:4px 0 14px}
+@media (max-width:860px){
+  .engLayout{grid-template-columns:1fr;gap:12px;padding:13px}
+  .engHead{padding:15px 16px}
+  .engTotal{margin-left:0}
+  .unit.group{grid-column:1/-1}
+  .engControls .units{grid-template-columns:repeat(2,1fr)}
+}
 @media print{
   .controls,.actions,.kbd,.lead .total{display:none!important}
   body{background:#fff}.layout{grid-template-columns:1fr}
@@ -172,10 +209,11 @@ svg.graph text{fill:var(--muted);font-size:11px;font-family:ui-monospace,Consola
 <div class="wrap">
   <div class="lead">
     <h1>共通テスト対策パターン演習</h1>
-    <p>数I・A・II・B・C — 基礎から共通テスト形式まで。仮説検定・信頼区間は棄却域の境界やp値を自分で計算する問題で、料金・売上・調査などの文章題や、買い物・速さ・食塩水・割合の2つの条件から連立方程式を立てる文章題も多めに入っています。モード「大問形式」では、小問が連なる誘導型の大問を出題します。</p>
-    <div class="total">収録 <b id="totalPat">–</b> パターン / <span id="totalUnit">–</span> 単元</div>
+    <p>数学（数I・A・II・B・C）と英語 — 基礎から共通テスト形式まで。数学は「数I・A全体でランダム」「数II・B・C全体でランダム」でも出題でき、英語はページ下部の別枠にあります。仮説検定・信頼区間は棄却域の境界やp値を自分で計算する問題で、料金・売上・調査などの文章題や、買い物・速さ・食塩水・割合の2つの条件から連立方程式を立てる文章題も多めに入っています。モード「大問形式」では、小問が連なる誘導型の大問を出題します。</p>
+    <div class="jump"><a href="#mathSection">数学</a><a href="#english">英語 ↓</a></div>
+    <div class="total">数学 収録 <b id="totalPat">–</b> パターン / <span id="totalUnit">–</span> 単元</div>
   </div>
-  <div class="layout">
+  <div class="layout" id="mathSection">
     <aside class="panel controls">
       <h2>科目</h2>
       <div class="tabs" id="subjTabs"></div>
@@ -238,6 +276,66 @@ svg.graph text{fill:var(--muted);font-size:11px;font-family:ui-monospace,Consola
       </div>
     </section>
   </div>
+  <section class="panel engSection" id="english">
+    <div class="engHead">
+      <span class="engBadge">ENGLISH</span>
+      <div>
+        <h2>英語 — 共通テスト対策パターン演習</h2>
+        <p>語彙・文法・語法に加えて、お知らせ・メール・広告・表などの実用文や短文読解も出題します。数学とは別に、分野・レベル・モードを選べます。</p>
+      </div>
+      <div class="engTotal">収録 <b id="engTotalPat">–</b> パターン</div>
+    </div>
+    <div class="engLayout">
+      <aside class="engControls">
+        <h3>分野</h3>
+        <div class="units" id="engCatChips"></div>
+        <h3>レベル</h3>
+        <div class="seg" id="engLvSeg">
+          <button data-lv="1" aria-pressed="true">基礎</button>
+          <button data-lv="2" aria-pressed="false">基礎＋応用</button>
+          <button data-lv="3" aria-pressed="false">共通テスト</button>
+        </div>
+        <p class="hint">「共通テスト」は応用＋共通テスト形式（実用文・情報の読み取り・推論）だけを出題します。</p>
+        <h3>モード</h3>
+        <div class="seg" id="engModeSeg">
+          <button data-mode="single" aria-pressed="true">1問ずつ</button>
+          <button data-mode="set" aria-pressed="false">10問セット</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="engStN">0</b><span>解答数</span></div>
+          <div class="stat"><b id="engStRate">–</b><span>正解率</span></div>
+          <div class="stat"><b id="engStStreak">0</b><span>連続正解</span></div>
+        </div>
+        <div class="hist" id="engHist" aria-hidden="true"></div>
+        <details class="patterns">
+          <summary>パターン一覧を見る</summary>
+          <div id="engPatList"></div>
+        </details>
+      </aside>
+      <div class="stage">
+        <div class="engCard" id="engSingleView">
+          <div class="qmeta" id="engMeta"></div>
+          <div class="passage" id="engPassage" hidden></div>
+          <div class="qtext engQ" id="engQText"></div>
+          <div class="choices" id="engChoices"></div>
+          <div class="verdict" id="engVerdict"></div>
+          <div class="actions">
+            <button class="btn engPrimary" id="engNextBtn">次の問題 →</button>
+            <button class="btn ghost" id="engGiveBtn">わからない（答えを見る）</button>
+          </div>
+          <div class="kbd">キー操作: 英語の枠をクリックしたあと、1〜4 / A〜D で解答、Enter で次の問題</div>
+        </div>
+        <div id="engSetView" hidden>
+          <div class="sethead engSetHead">
+            <h2 id="engSetTitle">10問セット</h2><span class="sp"></span>
+            <button class="btn ghost" id="engToggleAns">解答・解説を表示</button>
+            <button class="btn engPrimary" id="engNewSet">新しい10問</button>
+          </div>
+          <div class="setlist" id="engSetList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 <script>
 "use strict";
@@ -3432,15 +3530,24 @@ D("kyokusen","大問・複素数平面の回転",()=>{const a=nz(-4,4),b=nz(-4,4
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
 const stripTags=s=>s.replace(/<\/?(span|sup|sub|br)[^>]*>/g,"").replace(/\s+/g,"");
-function poolUnits(){return UNITS.filter(u=>SUBJ==="all"||u.subj===SUBJ);}
+const GROUPS={"group-1a":{label:"数I・A全体でランダム",subjects:["数I","数A"]},
+"group-2bc":{label:"数II・B・C全体でランダム",subjects:["数II","数B","数C"]}};
+const SUBJ_LABEL={all:"全科目","1A":"数I・A","2BC":"数II・B・C"};
+function poolUnits(){
+  if(SUBJ==="1A")return UNITS.filter(u=>GROUPS["group-1a"].subjects.includes(u.subj));
+  if(SUBJ==="2BC")return UNITS.filter(u=>GROUPS["group-2bc"].subjects.includes(u.subj));
+  return UNITS.filter(u=>SUBJ==="all"||u.subj===SUBJ);}
+function scopeUnits(){
+  if(GROUPS[UNIT])return UNITS.filter(u=>GROUPS[UNIT].subjects.includes(u.subj));
+  return poolUnits();}
 function poolGens(u){return u.gens.filter(g=>LV===1?g.lv===1:(LV===2?g.lv<=2:g.lv>=2));}
 const LV_LABEL={1:"基礎",2:"応用",3:"共通テスト形式"};
 function makeQuestion(forceUnit){
   for(let attempt=0;attempt<300;attempt++){
     let unit;
     if(forceUnit)unit=forceUnit;
-    else if(UNIT!=="all")unit=UNITS.find(u=>u.id===UNIT);
-    else unit=pick(poolUnits());
+    else if(UNIT!=="all"&&!GROUPS[UNIT])unit=UNITS.find(u=>u.id===UNIT);
+    else unit=pick(scopeUnits());
     if(!unit)continue;
     const gens=poolGens(unit);
     const gen=pick(gens);
@@ -3456,24 +3563,38 @@ function makeQuestion(forceUnit){
   return null;
 }
 function renderTabs(){
-  const subjects=["all","数I","数A","数II","数B","数C"];
+  const subjects=["all","1A","2BC","数I","数A","数II","数B","数C"];
   $("subjTabs").innerHTML=subjects.map(s=>
     '<button class="tab" data-subj="'+s+'" aria-pressed="'+(SUBJ===s)+'">'+
-    (s==="all"?"全科目":'<span class="dot" style="background:'+SUBJ_COLOR[s]+'"></span>'+s)+"</button>").join("");
+    (s==="all"?"全科目":'<span class="dot" style="background:'+(SUBJ_COLOR[s]||(s==="1A"?"var(--c1)":"var(--c2)"))+'"></span>'+(SUBJ_LABEL[s]||s))+"</button>").join("");
   document.querySelectorAll("#subjTabs .tab").forEach(b=>b.onclick=()=>{
-    SUBJ=b.dataset.subj;UNIT="all";renderTabs();renderUnits();refresh();});
+    SUBJ=b.dataset.subj;
+    UNIT=SUBJ==="1A"?"group-1a":(SUBJ==="2BC"?"group-2bc":"all");
+    renderTabs();renderUnits();refresh();});
 }
 function unitCount(u){
   return MODE==="daimon"?DAIMON.filter(g=>g.unit===u.id).length:poolGens(u).length;}
 function renderUnits(){
   const units=poolUnits();
-  let html='<button class="unit" data-unit="all" aria-pressed="'+(UNIT==="all")+'">全単元ランダム<small>'+
-    units.reduce((s,u)=>s+unitCount(u),0)+(MODE==="daimon"?" 大問":" パターン")+"</small></button>";
+  const suffix=MODE==="daimon"?" 大問":" パターン";
+  const cnt=us=>us.reduce((s,u)=>s+unitCount(u),0);
+  let html=Object.keys(GROUPS).map(gid=>{
+    const g=GROUPS[gid];
+    const gu=UNITS.filter(u=>g.subjects.includes(u.subj));
+    return '<button class="unit group" data-unit="'+gid+'" aria-pressed="'+(UNIT===gid)+'">'+
+      g.label+"<small>"+g.subjects.join("・")+" の全単元からランダム ・ "+cnt(gu)+suffix+"</small></button>";
+  }).join("");
+  if(SUBJ!=="1A"&&SUBJ!=="2BC")
+    html+='<button class="unit" data-unit="all" aria-pressed="'+(UNIT==="all")+'">全単元ランダム<small>'+
+      cnt(units)+suffix+"</small></button>";
   html+=units.map(u=>'<button class="unit" data-unit="'+u.id+'" aria-pressed="'+(UNIT===u.id)+'">'+
-    u.name+"<small>"+u.subj+" ・ "+unitCount(u)+(MODE==="daimon"?" 大問":" パターン")+"</small></button>").join("");
+    u.name+"<small>"+u.subj+" ・ "+unitCount(u)+suffix+"</small></button>").join("");
   $("unitChips").innerHTML=html;
   document.querySelectorAll("#unitChips .unit").forEach(b=>b.onclick=()=>{
-    UNIT=b.dataset.unit;renderUnits();refresh();});
+    UNIT=b.dataset.unit;
+    if(UNIT==="group-1a")SUBJ="1A";
+    else if(UNIT==="group-2bc")SUBJ="2BC";
+    renderTabs();renderUnits();refresh();});
 }
 function renderPatList(){
   const bySubj={};
@@ -3550,7 +3671,7 @@ function newSet(){
     if(usedPat.has(key)&&guard<200)continue;
     usedPat.add(key);items.push(q);
   }
-  const scope=UNIT==="all"?(SUBJ==="all"?"全科目":SUBJ):UNITS.find(u=>u.id===UNIT).name;
+  const scope=GROUPS[UNIT]?GROUPS[UNIT].label:(UNIT==="all"?(SUBJ_LABEL[SUBJ]||SUBJ):UNITS.find(u=>u.id===UNIT).name);
   $("setTitle").textContent="10問セット（"+scope+"）";
   $("setList").className="setlist";
   $("toggleAns").textContent="解答・解説を表示";
@@ -3568,7 +3689,7 @@ let dCur=null,dIdx=0,dResults=[],dAnswered=false,dCount=0;
 function makeDaimon(){
   const pool=DAIMON.filter(g=>{
     const u=UNITS.find(x=>x.id===g.unit);
-    return u&&(SUBJ==="all"||u.subj===SUBJ)&&(UNIT==="all"||UNIT===g.unit);});
+    return u&&scopeUnits().includes(u)&&(UNIT==="all"||!!GROUPS[UNIT]||UNIT===g.unit);});
   for(let attempt=0;attempt<300&&pool.length;attempt++){
     const gen=pick(pool);
     let d=null;
@@ -3589,7 +3710,7 @@ function newDaimon(){
   dCur=makeDaimon();dIdx=0;dResults=[];dAnswered=false;dCount++;
   if(!dCur){
     $("dMeta").innerHTML="";$("dSubs").innerHTML="";
-    $("dIntro").textContent="この単元には大問形式のパターンがありません。「全単元ランダム」か別の単元を選んでください。";
+    $("dIntro").textContent="この範囲には大問形式のパターンがありません。「数I・A全体でランダム」「数II・B・C全体でランダム」か別の単元を選んでください。";
     $("dNextBtn").textContent="次の大問 →";$("dGiveBtn").disabled=true;return;}
   renderDaimon();
 }
@@ -3687,7 +3808,16 @@ document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{
   $("lvHint").hidden=MODE==="daimon";
   renderUnits();refresh();});
 document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
   const k=e.key.toLowerCase();
+  if(ACTIVE==="eng"){
+    if(ENG_MODE==="single"){
+      if(["1","2","3","4"].includes(k))answerEng(+k-1);
+      else if(["a","b","c","d"].includes(k))answerEng("abcd".indexOf(k));
+      else if(k==="enter"&&engAnswered)newEngQuestion();
+    }
+    return;
+  }
   if(MODE==="single"){
     if(["1","2","3","4"].includes(k))answer(+k-1);
     else if(["a","b","c","d"].includes(k))answer("abcd".indexOf(k));
@@ -3698,7 +3828,724 @@ document.addEventListener("keydown",e=>{
     else if(k==="enter"&&(dAnswered||(dCur&&dIdx>=dCur.subs.length)))advanceDaimon();
   }
 });
+/* ================= 英語 ================= */
+const ENG_GENS=[];
+function EG(cat,pat,lv,fn){fn.cat=cat;fn.pat=pat;fn.lv=lv;ENG_GENS.push(fn);}
+function EQ(q,ans,wrongs,exp,passage){return{q:q,ans:String(ans),wrongs:wrongs.map(String),exp:exp,passage:passage||""};}
+function bankEG(cat,pat,lv,items){EG(cat,pat,lv,()=>{const it=pick(items);return EQ(it[0],it[1],it[2],it[3],it[4]);});}
+const BLANK='<span class="blank"></span>';
+const noteQ=(s,n)=>s+'<span class="note">'+n+"</span>";
+
+/* --- 語彙 --- */
+bankEG("語彙","単語の意味（文脈）",1,[
+ [noteQ("The hall can hold <u>approximately</u> 300 people.","下線部の意味として最も適切なものはどれか。"),"およそ",["正確に","少なくとも","最大で"],"approximately = およそ・約。数字の前に置かれる。"],
+ [noteQ("Water is <u>essential</u> for all living things.","下線部の意味として最も適切なものはどれか。"),"不可欠な",["便利な","珍しい","危険な"],"essential = 必要不可欠な。It is essential to do 〜 の形も頻出。"],
+ [noteQ("Tickets are still <u>available</u> online.","下線部の意味として最も適切なものはどれか。"),"入手できる",["割引される","売り切れている","無料である"],"available = 利用できる・入手できる。"],
+ [noteQ("This job <u>requires</u> a lot of patience.","下線部の意味として最も適切なものはどれか。"),"必要とする",["生み出す","避ける","減らす"],"require = 必要とする。require A to do（Aに〜するよう求める）も頻出。"],
+ [noteQ("There was a <u>significant</u> increase in sales last year.","下線部の意味として最も適切なものはどれか。"),"かなりの・重要な",["わずかな","一時的な","予想外の"],"significant = 重要な・かなりの。significantly（大幅に）も頻出。"],
+ [noteQ("Scientists <u>observed</u> the behavior of the birds.","下線部の意味として最も適切なものはどれか。"),"観察した",["記録を消した","予想した","守った"],"observe = 観察する・気づく。observation = 観察。"],
+ [noteQ("Regular exercise can <u>reduce</u> the risk of heart disease.","下線部の意味として最も適切なものはどれか。"),"減らす",["高める","測る","防ぎきる"],"reduce = 減らす。反意語は increase。"],
+ [noteQ("The accident <u>occurred</u> near the station.","下線部の意味として最も適切なものはどれか。"),"起こった",["報告された","防がれた","繰り返された"],"occur = 起こる。It occurred to me that 〜（〜だと気づいた）も頻出。"],
+ [noteQ("Is there a <u>particular</u> reason for your choice?","下線部の意味として最も適切なものはどれか。"),"特定の",["一般的な","個人的な秘密の","正当な"],"particular = 特定の。in particular = 特に。"],
+ [noteQ("A <u>convenient</u> store is open near my house.","下線部の意味として最も適切なものはどれか。"),"便利な",["安い","新しい","有名な"],"convenient = 便利な・都合のよい。主語は人ではなく物・場所。"],
+ [noteQ("Reading aloud is <u>beneficial</u> for language learning.","下線部の意味として最も適切なものはどれか。"),"有益な",["必要な","難しい","楽しいだけの"],"beneficial = 有益な。benefit（利益・恩恵）の形容詞形。"],
+ [noteQ("Change is <u>inevitable</u> in a growing city.","下線部の意味として最も適切なものはどれか。"),"避けられない",["望ましい","突然の","小さい"],"inevitable = 避けられない。in-（否定）+ evitable（避けられる）。"],
+ [noteQ("We have <u>sufficient</u> time to finish the work.","下線部の意味として最も適切なものはどれか。"),"十分な",["限られた","余分な","正確な"],"sufficient = 十分な。同義語は enough / adequate。"],
+ [noteQ("She got a <u>temporary</u> job during the summer.","下線部の意味として最も適切なものはどれか。"),"一時的な",["永久的な","理想的な","体力のいる"],"temporary = 一時的な。反意語は permanent。"],
+ [noteQ("Please give me <u>accurate</u> information.","下線部の意味として最も適切なものはどれか。"),"正確な",["詳しい","最新の","個人的な"],"accurate = 正確な。accuracy = 正確さ。"],
+ [noteQ("He was <u>reluctant</u> to speak in front of a large audience.","下線部の意味として最も適切なものはどれか。"),"気が進まなかった",["熱心だった","慣れていた","得意だった"],"be reluctant to do = 〜する気が進まない。"]
+]);
+bankEG("語彙","同義語",2,[
+ ["purchase に最も近い意味の語はどれか。","buy",["sell","borrow","repair"],"purchase = 買う・購入する。名詞でも使われる。"],
+ ["assist に最も近い意味の語はどれか。","help",["prevent","employ","follow"],"assist = 助ける・手伝う。assistant = 助手。"],
+ ["rapid に最も近い意味の語はどれか。","fast",["careful","quiet","sudden"],"rapid = 速い・急速な。rapidly = 急速に。"],
+ ["enormous に最も近い意味の語はどれか。","huge",["tiny","ordinary","narrow"],"enormous = 巨大な・莫大な。"],
+ ["obtain に最も近い意味の語はどれか。","get",["lose","offer","keep"],"obtain = 得る・手に入れる。"],
+ ["sufficient に最も近い意味の語はどれか。","enough",["necessary","extra","lacking"],"sufficient = 十分な = enough。"],
+ ["essential に最も近い意味の語はどれか。","necessary",["useful","possible","popular"],"essential = 不可欠な ≒ necessary。"],
+ ["immediately に最も近い意味の表現はどれか。","at once",["in the end","by chance","for a while"],"immediately = すぐに = at once / right away。"],
+ ["frequent に最も近い意味の語はどれか。","common",["rare","regular in size","recent"],"frequent = 頻繁な・よくある。frequency = 頻度。"],
+ ["wealthy に最も近い意味の語はどれか。","rich",["healthy","generous","famous"],"wealthy = 裕福な。wealth = 富。"],
+ ["perhaps に最も近い意味の語はどれか。","maybe",["certainly","hardly","nearly"],"perhaps = たぶん = maybe。"],
+ ["ancient に最も近い意味の語はどれか。","very old",["modern","valuable","distant"],"ancient = 古代の・古い。"]
+]);
+bankEG("語彙","反意語",1,[
+ ["increase の反意語はどれか。","decrease",["improve","include","produce"],"increase（増える）⇔ decrease（減る）。"],
+ ["accept の反意語はどれか。","refuse",["receive","expect","allow"],"accept（受け入れる）⇔ refuse（断る）。"],
+ ["arrive の反意語はどれか。","depart",["reach","return","enter"],"arrive（到着する）⇔ depart（出発する）。"],
+ ["temporary の反意語はどれか。","permanent",["brief","regular","modern"],"temporary（一時的な）⇔ permanent（永久的な）。"],
+ ["include の反意語はどれか。","exclude",["contain","involve","consist"],"include（含む）⇔ exclude（除く）。"],
+ ["victory の反意語はどれか。","defeat",["success","battle","prize"],"victory（勝利）⇔ defeat（敗北）。"],
+ ["generous の反意語に最も近い語はどれか。","selfish",["kind","wealthy","honest"],"generous（気前のよい）⇔ selfish（自己中心的な）/ stingy（けちな）。"],
+ ["ancient の反意語はどれか。","modern",["old","foreign","simple"],"ancient（古代の）⇔ modern（現代の）。"]
+]);
+bankEG("語彙","熟語・句動詞",2,[
+ ["We had to "+BLANK+" the meeting because the manager was ill.","put off",["put on","put up with","put out"],"put off = 延期する。put up with = 我慢する。"],
+ ["The police are going to "+BLANK+" the cause of the fire.","look into",["look after","look for","look up to"],"look into = 調べる。look after = 世話をする。"],
+ ["She "+BLANK+" a great idea for the school festival.","came up with",["came across as","got rid of","made up for"],"come up with = （考えを）思いつく。"],
+ ["Many students "+BLANK+" the volunteer activity.","took part in",["took care of","took advantage of","took place"],"take part in = 参加する。take place は「行われる」で主語は行事。"],
+ ["We have "+BLANK+" milk. Could you buy some?","run out of",["run into","run over","run away from"],"run out of = 使い果たす・切らす。"],
+ ["He "+BLANK+" his classmates very well.","gets along with",["gets over","gets rid of","gets used to"],"get along with = 〜と仲よくやる。"],
+ ["She "+BLANK+" the job offer because the pay was too low.","turned down",["turned up","turned into","turned over"],"turn down = （申し出を）断る。turn up = 現れる。"],
+ ["The plan was "+BLANK+" by the city office last year.","carried out",["carried on","taken over","given up"],"carry out = 実行する。受動態 be carried out。"],
+ ["Our car "+BLANK+" on the way to the airport.","broke down",["broke into","broke out","broke up"],"break down = 故障する。break out = （火事・戦争が）起こる。"],
+ ["I am looking forward "+BLANK+" you again.","to seeing",["to see","see","seeing to"],"look forward to -ing = 〜するのを楽しみにしている。to は前置詞。"],
+ ["He studied hard to "+BLANK+" the time he had lost.","make up for",["make out","make up","make for"],"make up for = 埋め合わせる。make up = 構成する・でっち上げる。"],
+ ["They decided to "+BLANK+" a new company.","set up",["set off","set aside for","set down to"],"set up = 設立する・設置する。set off = 出発する。"]
+]);
+bankEG("語彙","コロケーション（語の組み合わせ）",1,[
+ ["Please "+BLANK+" attention to the announcement.","pay",["make","take","give"],"pay attention to = 〜に注意を払う。"],
+ ["I think you "+BLANK+" a mistake in your calculation.","made",["did","took","had"],"make a mistake = 間違える。do は homework / research など。"],
+ ["Let's "+BLANK+" a break for ten minutes.","take",["make","do","pay"],"take a break = 休憩する。take a photo / take a walk も take。"],
+ ["Heavy "+BLANK+" caused flooding in the town.","rain",["wind","snow in summer","weather"],"heavy rain = 大雨。風は strong wind。"],
+ ["He always keeps his "+BLANK+".","promise",["word of mouth","appointment book","secret from"],"keep a promise = 約束を守る。break a promise = 破る。"],
+ ["Wearing a mask may help you avoid catching a "+BLANK+".","cold",["fever of","headache pill","cough medicine"],"catch a cold = 風邪をひく。"],
+ ["This app will "+BLANK+" you a lot of time.","save",["spend","waste","take from"],"save time / money = 時間・お金を節約する。"],
+ ["She "+BLANK+" good progress in English this year.","made",["did","took","gave"],"make progress = 進歩する。progress は不可算名詞。"],
+ ["Could you "+BLANK+" me a favor?","do",["make","take","give to"],"do someone a favor = 〜に頼みごとをする・親切にする。"],
+ ["The teacher "+BLANK+" a question to the class.","asked",["said","told","spoke"],"ask a question = 質問する。say / tell は question と組み合わない。"]
+]);
+bankEG("語彙","派生語・品詞",2,[
+ ["The experiment was a great "+BLANK+".","success",["successful","successfully","succeed"],"a great の後ろは名詞。success = 成功。"],
+ ["He "+BLANK+" passed the exam.","successfully",["success","successful","succeed"],"動詞 passed を修飾するのは副詞 successfully。"],
+ ["We need to make a "+BLANK+" by tomorrow.","decision",["decide","decisive","decidedly"],"make a decision = 決定する。decide の名詞形。"],
+ ["For more "+BLANK+", please visit our website.","information",["inform","informative","informed"],"more の後ろは名詞。information は不可算。"],
+ ["Drive "+BLANK+" on snowy roads.","carefully",["careful","care","careless"],"動詞 Drive を修飾するのは副詞 carefully。"],
+ ["This dictionary is very "+BLANK+" for beginners.","useful",["use","uselessly","usage"],"be very の後ろは形容詞。useful = 役に立つ。"],
+ ["Smoking is "+BLANK+" to your health.","dangerous",["danger","dangerously","endanger"],"be の補語は形容詞 dangerous。"],
+ ["The two languages are quite "+BLANK+" from each other.","different",["difference","differ","differently"],"be different from = 〜と異なる。"],
+ ["Her "+BLANK+" made everyone around her smile.","happiness",["happy","happily","unhappy"],"主語の位置なので名詞 happiness。"],
+ ["The new system is more "+BLANK+" than the old one.","efficient",["efficiency","efficiently","effect"],"more の後ろで比較級を作るのは形容詞 efficient（効率的な）。"]
+]);
+bankEG("語彙","文脈に合う語彙",2,[
+ ["The museum is "+BLANK+" on Mondays, so we visited it on Tuesday instead.","closed",["open","crowded","famous"],"instead（代わりに）から、月曜は閉まっていると分かる。"],
+ ["You can "+BLANK+" up to three books from the library at a time.","borrow",["lend","return back","reserve a seat"],"図書館から借りるのは borrow。lend は貸す側。"],
+ ["The concert tickets were sold "+BLANK+" within an hour.","out",["off","up","away"],"sold out = 売り切れ。"],
+ ["Traffic was so heavy that we were "+BLANK+" for the meeting.","late",["early","ready","sorry for"],"渋滞が重いので会議に遅れた。"],
+ ["Please check the "+BLANK+" forecast before you go hiking.","weather",["news paper","traffic jam","temperature only"],"天気予報 = weather forecast。"],
+ ["We need to buy the "+BLANK+" for tonight's curry.","ingredients",["recipes","menus","dishes"],"料理の材料 = ingredients。recipe は作り方。"],
+ ["Volunteers "+BLANK+" trash along the river every month.","collect",["throw","produce","hide"],"ボランティアが川沿いのごみを集める。"],
+ ["The price includes tax, so you don't need to pay "+BLANK+".","extra",["less","in cash only","attention"],"税込みなので追加で払う必要はない。pay extra = 追加料金を払う。"],
+ ["She has a good "+BLANK+" of direction and rarely gets lost.","sense",["feeling of","idea for","knowledge to"],"a sense of direction = 方向感覚。"],
+ ["The train was delayed "+BLANK+" to heavy snow.","due",["because","owing of","thanks"],"due to = 〜のために。because of と同じ働き。"]
+]);
+
+/* --- 文法・語法 --- */
+bankEG("文法・語法","時制・完了形",1,[
+ ["I have lived in this town "+BLANK+" 2015.","since",["for","from","until"],"since + 起点（2015年以来）。for は期間の長さ。"],
+ ["She has been studying English "+BLANK+" three years.","for",["since","during","by"],"for + 期間（3年間）。"],
+ ["By the time we arrived, the movie "+BLANK+" already started.","had",["has","have","was"],"到着した時点より前に始まっていたので過去完了 had started。"],
+ ["Have you finished your homework "+BLANK+"?","yet",["already","ever","still"],"疑問文で「もう〜しましたか」は yet を文末に置く。"],
+ ["He "+BLANK+" to Kyoto twice.","has been",["has gone","went to be","is going"],"経験は have been to。have gone to は「行ってしまって今いない」。"],
+ ["When I called her, she "+BLANK+" a bath.","was taking",["takes","has taken yesterday","take"],"過去のある時点で進行中だった動作は過去進行形。"],
+ ["I will call you as soon as I "+BLANK+" home.","get",["will get","got","am getting yesterday"],"時・条件の副詞節では未来のことでも現在形。"],
+ ["The train "+BLANK+" at 9:30 tomorrow morning.","leaves",["will leaves","left","is leave"],"時刻表・予定は現在形で表すことが多い。"]
+]);
+bankEG("文法・語法","受動態",1,[
+ ["This bridge "+BLANK+" in 1990.","was built",["built","has build","is building"],"橋は建てられる側。過去の受動態 was built。"],
+ ["English "+BLANK+" in many countries.","is spoken",["speaks","is speaking","spoke by"],"英語は話される側。現在の受動態 is spoken。"],
+ ["The room "+BLANK+" every day.","is cleaned",["cleans","is cleaning","cleaned by itself"],"部屋は掃除される側。"],
+ ["The report must "+BLANK+" by Friday.","be submitted",["submit","be submitting","submitted"],"助動詞 + be + 過去分詞。"],
+ ["She was surprised "+BLANK+" the news.","at",["by of","with to","from"],"be surprised at = 〜に驚く。感情の受動態は at / with など前置詞に注意。"],
+ ["The window was broken "+BLANK+" a ball.","by",["with of","from","at"],"動作主は by。道具は with（with a hammer など）。"]
+]);
+bankEG("文法・語法","関係代名詞・関係副詞",1,[
+ ["The man "+BLANK+" is standing over there is my teacher.","who",["which","whose","whom of"],"先行詞が人で主格なので who。"],
+ ["This is the book "+BLANK+" I bought yesterday.","that",["who","whose","what"],"先行詞 the book が目的格。that / which が使える。what は先行詞を含む。"],
+ ["I know a girl "+BLANK+" father is a famous singer.","whose",["who","which","whom"],"所有を表す whose + 名詞。"],
+ ["This is the house "+BLANK+" I was born.","where",["which","that","what"],"場所を表す関係副詞 where = in which。"],
+ ["Do you remember the day "+BLANK+" we first met?","when",["where","which of","what"],"時を表す関係副詞 when。"],
+ ["That is the reason "+BLANK+" he was late.","why",["when","where","how of"],"理由を表す関係副詞 why。the reason why 〜。"],
+ ["She is the only person "+BLANK+" understands me.","that",["which","whom","whose"],"the only が付くと that が好まれる。主格なので whom は不可。"],
+ ["He said he was busy, "+BLANK+" was not true.","which",["that","what","it"],"コンマの後ろで前の内容全体を受けるのは which。that は使えない。"]
+]);
+bankEG("文法・語法","接続詞・譲歩・条件",2,[
+ [BLANK+" it was raining, we went hiking.","Although",["Despite","Because of","Unless"],"後ろが節（主語+動詞）なので Although。Despite の後ろは名詞・動名詞。"],
+ [BLANK+" the rain, we went hiking.","Despite",["Although","Even though","Unless"],"後ろが名詞 the rain なので Despite（〜にもかかわらず）。"],
+ ["You will miss the bus "+BLANK+" you hurry.","unless",["if","because","so that"],"unless = if 〜 not。「急がなければ乗り遅れる」。"],
+ ["Speak slowly "+BLANK+" everyone can understand you.","so that",["in order","because of","such that"],"so that + 主語 + can = 〜できるように。"],
+ ["He was so tired "+BLANK+" he fell asleep at once.","that",["as","which","than"],"so 〜 that … = とても〜なので…。"],
+ ["Take an umbrella in case it "+BLANK+" later.","rains",["will rain","rained yesterday","would rain"],"in case の節では現在形で未来を表す。"],
+ ["I will help you "+BLANK+" you promise to work hard.","as long as",["as far to","so long of","as soon"],"as long as = 〜する限り・〜ならば。"],
+ ["No sooner had he arrived "+BLANK+" it began to rain.","than",["when","that","as"],"No sooner 〜 than … = 〜するとすぐに…。"]
+]);
+bankEG("文法・語法","仮定法",2,[
+ ["If I "+BLANK+" you, I would accept the offer.","were",["am","was being","will be"],"現在の事実に反する仮定法過去。be動詞は were が原則。"],
+ ["If it had not rained yesterday, we "+BLANK+" to the beach.","would have gone",["would go","will have gone","go"],"過去の事実に反する仮定法過去完了。would have + 過去分詞。"],
+ ["I wish I "+BLANK+" speak French.","could",["can","will","am able"],"現在の願望は wish + 仮定法過去。"],
+ ["I wish I "+BLANK+" harder when I was a student.","had studied",["study","studied now","would study yesterday"],"過去への後悔は wish + had + 過去分詞。"],
+ ["If you "+BLANK+" the button, the machine would start.","pressed",["press now","will press","had press"],"主節が would start なので仮定法過去 pressed。"],
+ ["She talks as if she "+BLANK+" everything.","knew",["knows now","will know","has know"],"as if + 仮定法過去 = まるで〜であるかのように。"],
+ ["Without your help, I "+BLANK+" failed.","would have",["will have","had to","must"],"Without 〜 = If it had not been for 〜。過去の仮定。"],
+ ["It is time you "+BLANK+" to bed.","went",["go","will go","are going"],"It is time + 仮定法過去 = もう〜する時間だ。"]
+]);
+bankEG("文法・語法","比較",1,[
+ ["This box is "+BLANK+" that one.","as heavy as",["as heavy than","heavier as","so heavy than"],"as + 原級 + as = 〜と同じくらい。"],
+ ["Mt. Fuji is higher "+BLANK+" any other mountain in Japan.","than",["as","to","from"],"比較級 + than。any other で最上級の意味になる。"],
+ ["The "+BLANK+" you practice, the better you become.","more",["most","much","many"],"The + 比較級, the + 比較級 = 〜すればするほど。"],
+ ["This is "+BLANK+" book I have ever read.","the most interesting",["more interesting","most interesting of","the interestinger"],"最上級 the most interesting + 現在完了 ever。"],
+ ["He runs twice as fast "+BLANK+" I do.","as",["than","to","so"],"倍数 + as 〜 as = 〜の2倍…。"],
+ ["She is one of "+BLANK+" students in her class.","the tallest",["taller","tallest of","the taller"],"one of the + 最上級 + 複数名詞。"],
+ ["I prefer tea "+BLANK+" coffee.","to",["than","from","over than"],"prefer A to B = BよりAを好む。than ではない。"],
+ ["The population of Tokyo is larger than "+BLANK+" of Osaka.","that",["it","one of","those"],"比較対象 population の代わりは that。"]
+]);
+bankEG("文法・語法","不定詞・動名詞",2,[
+ ["I enjoy "+BLANK+" to music in my free time.","listening",["to listen","listen","listened"],"enjoy の目的語は動名詞。enjoy -ing。"],
+ ["She decided "+BLANK+" abroad next year.","to study",["studying","study","studied"],"decide to do = 〜することに決める。"],
+ ["He stopped "+BLANK+" a cup of coffee on his way home.","to drink",["drinking of","drink","drank"],"stop to do = 〜するために立ち止まる。stop -ing は「〜するのをやめる」。"],
+ ["Please remember "+BLANK+" the door when you leave.","to lock",["locking yesterday","lock","locked"],"remember to do = 忘れずに〜する（未来）。remember -ing は過去の記憶。"],
+ ["I am looking forward to "+BLANK+" from you.","hearing",["hear","heard","to hear"],"look forward to -ing。to は前置詞。"],
+ ["It is difficult for me "+BLANK+" up early.","to get",["getting of","get","got"],"It is 〜 for 人 to do の形。"],
+ ["She is good at "+BLANK+" pictures.","drawing",["to draw","draw","drew"],"be good at -ing = 〜するのが得意だ。"],
+ ["He made me "+BLANK+" the room again.","clean",["to clean","cleaning","cleaned"],"使役動詞 make + 人 + 原形不定詞。受動態では to clean になる。"],
+ ["I had my bike "+BLANK+" at the shop.","repaired",["repair","to repair","repairing by me"],"have + 物 + 過去分詞 = 〜してもらう。"],
+ ["There is nothing "+BLANK+" about.","to worry",["worry","worrying of","worried"],"nothing to worry about = 心配することは何もない。"]
+]);
+bankEG("文法・語法","分詞・分詞構文",2,[
+ ["The movie was very "+BLANK+".","interesting",["interested","interest","interests"],"物が主語で「面白い」は interesting。人が感じるときは interested。"],
+ ["I am "+BLANK+" in Japanese history.","interested",["interesting","interest","interests"],"be interested in = 〜に興味がある。"],
+ ["Look at the boy "+BLANK+" under the tree.","sleeping",["slept","sleeps","to sleep yesterday"],"現在分詞が名詞を後ろから修飾する。"],
+ ["This is a book "+BLANK+" in simple English.","written",["writing","writes","wrote"],"本は書かれる側なので過去分詞 written。"],
+ [BLANK+" along the river, I saw many birds.","Walking",["Walked by","To walk yesterday","Walk"],"分詞構文。主語 I が歩いているので Walking。"],
+ [BLANK+" in 1900, the building is now a museum.","Built",["Building","To build","Builds"],"建物は建てられた側なので Built で始める分詞構文。"],
+ ["She sat by the window, "+BLANK+" a book.","reading",["read yesterday","reads","to read of"],"付帯状況の分詞構文。"],
+ ["The letter "+BLANK+" in French was difficult to read.","written",["writing","wrote","writes"],"手紙は書かれた側。written in French。"]
+]);
+bankEG("文法・語法","助動詞",2,[
+ ["He "+BLANK+" have left already; his coat is gone.","must",["can","will to","should to"],"must have + 過去分詞 = 〜したに違いない。"],
+ ["You "+BLANK+" have told me earlier. I waited for an hour.","should",["must to","can","will"],"should have + 過去分詞 = 〜すべきだったのに。"],
+ ["You "+BLANK+" bring your textbook tomorrow; we will not use it.","need not",["must not to","cannot to","should not to"],"need not = 〜する必要はない。must not は禁止。"],
+ ["It "+BLANK+" rain this afternoon, so take an umbrella.","may",["must to","can to","ought"],"may = 〜かもしれない。"],
+ ["She "+BLANK+" speak three languages when she was ten.","could",["can","will","may"],"過去の能力は could。"],
+ ["You had better "+BLANK+" a doctor soon.","see",["to see","seeing","saw"],"had better + 原形 = 〜したほうがよい。"],
+ ["He "+BLANK+" be at home now; the lights are on.","must",["cannot","need not","would rather"],"must be = 〜に違いない（現在の推量）。"],
+ ["I would rather "+BLANK+" at home today.","stay",["to stay","staying","stayed yesterday"],"would rather + 原形 = むしろ〜したい。"]
+]);
+bankEG("文法・語法","前置詞",1,[
+ ["The meeting will start "+BLANK+" 10 o'clock.","at",["in","on","by of"],"時刻の前は at。"],
+ ["My birthday is "+BLANK+" May 5.","on",["in","at","of"],"日付の前は on。月だけなら in May。"],
+ ["She was born "+BLANK+" 2010.","in",["on","at","from"],"年の前は in。"],
+ ["Please finish the work "+BLANK+" Friday.","by",["until of","till to","for"],"by = 期限（〜までに）。until は継続（〜までずっと）。"],
+ ["I waited for him "+BLANK+" an hour.","for",["during","since","while"],"期間の長さは for。during の後ろは特定の期間名詞。"],
+ ["The cat is hiding "+BLANK+" the table.","under",["below of","down to","beneath of"],"テーブルの下は under。"],
+ ["He is good "+BLANK+" mathematics.","at",["in of","for to","with of"],"be good at = 〜が得意だ。"],
+ ["I am interested "+BLANK+" science.","in",["at","for","with"],"be interested in = 〜に興味がある。"],
+ ["She is afraid "+BLANK+" dogs.","of",["from","with","at"],"be afraid of = 〜を恐れる。"],
+ ["The train arrived "+BLANK+" the station on time.","at",["in to","on","for"],"駅に到着する arrive at。大きな都市は arrive in。"]
+]);
+bankEG("文法・語法","冠詞",2,[
+ ["She plays "+BLANK+" piano very well.","the",["a","an","no word"],"楽器の前には the を付ける。play the piano。"],
+ ["He is "+BLANK+" honest man.","an",["a","the of","no word"],"honest は母音の音で始まるので an。"],
+ ["We had "+BLANK+" lunch at a small restaurant.","no word",["a","the","an"],"食事名の前は原則無冠詞。have lunch。"],
+ ["I go to "+BLANK+" school by bus every day.","no word",["the","a","an"],"生徒として通う school は無冠詞。建物としてなら the school。"],
+ [BLANK+" sun rises in the east.","The",["A","An","No word"],"太陽のように唯一のものには the。"],
+ ["She wants to be "+BLANK+" engineer in the future.","an",["a","the","no word"],"職業を表す名詞の前は a / an。engineer は母音で始まる。"],
+ ["He speaks "+BLANK+" English fluently.","no word",["the","an","a"],"言語名の前は無冠詞。"],
+ ["This is "+BLANK+" most useful book in the library.","the",["a","an","no word"],"最上級の前は the。"]
+]);
+bankEG("文法・語法","間接疑問・疑問文",2,[
+ ["Do you know where he "+BLANK+"?","lives",["does he live","live he","is live"],"間接疑問は平叙文の語順。where he lives。"],
+ ["Please tell me what time the train "+BLANK+".","leaves",["does leave","leave does","is leave"],"間接疑問では does を使わない。"],
+ ["I wonder if she "+BLANK+" come tomorrow.","will",["will she","does she","is she"],"if = 〜かどうか。語順は平叙文。"],
+ ["Who "+BLANK+" this picture?","painted",["did paint of","paint","does paints"],"主語を尋ねる Who はそのまま動詞が続く。"],
+ ["How long "+BLANK+" you lived here?","have",["do","are","did yesterday"],"現在完了の疑問文。How long have you lived 〜?"],
+ ["What "+BLANK+" you do last Sunday?","did",["do yesterday","were do","have do"],"過去の疑問文は did + 原形。"],
+ ["She asked me "+BLANK+" I was busy.","if",["that of","what of","do"],"Yes/No疑問文の間接化は if / whether。"],
+ ["Could you tell me how "+BLANK+" to the station?","to get",["get","getting of","got"],"how to do = 〜の仕方・行き方。"]
+]);
+bankEG("文法・語法","否定・倒置・強調",3,[
+ ["Never "+BLANK+" seen such a beautiful sunset.","have I",["I have","did I have of","I had of"],"否定語 Never が文頭に来ると倒置が起こる。"],
+ ["Hardly had I sat down "+BLANK+" the phone rang.","when",["than","that","as"],"Hardly 〜 when … = 〜するとすぐに…。No sooner 〜 than と対で覚える。"],
+ ["Not only "+BLANK+" English, but he also speaks French.","does he speak",["he speaks of","speaks he of","he does speaks"],"Not only が文頭に来ると倒置。does he speak。"],
+ ["It was yesterday "+BLANK+" I met her at the station.","that",["when of","which of","what"],"It is 〜 that … の強調構文。"],
+ ["What I need "+BLANK+" a good rest.","is",["are","be","being"],"What節が主語のとき動詞は単数 is。"],
+ ["Little "+BLANK+" he know about the plan.","did",["does of","had of","was"],"Little（ほとんど〜ない）が文頭に来ると倒置。"],
+ ["Only after the meeting "+BLANK+" I understand the problem.","did",["I did of","had I of","I had"],"Only + 副詞句が文頭に来ると倒置が起こる。"],
+ ["Seldom "+BLANK+" such a mistake.","does he make",["he makes of","makes he of","he does makes"],"Seldom（めったに〜ない）で倒置。"]
+]);
+bankEG("文法・語法","主語と動詞の一致・代名詞",2,[
+ ["Each of the students "+BLANK+" a dictionary.","has",["have","are having","were"],"Each of 〜 は単数扱い。"],
+ ["A number of people "+BLANK+" waiting outside.","are",["is","was of","has"],"a number of = 多くの〜で複数扱い。the number of は単数。"],
+ ["Neither he nor I "+BLANK+" wrong.","am",["is","are","be"],"neither A nor B は B に一致する。I なので am。"],
+ ["Mathematics "+BLANK+" my favorite subject.","is",["are","were","have"],"Mathematics は形は複数でも単数扱い。"],
+ ["The news "+BLANK+" surprising to everyone.","was",["were","are","have been of"],"news は不可算名詞で単数扱い。"],
+ ["Both of them "+BLANK+" good at tennis.","are",["is","was","has"],"Both は複数扱い。"],
+ ["One of my friends "+BLANK+" in Canada now.","lives",["live","are living","were"],"主語は One なので単数 lives。"],
+ ["Everyone "+BLANK+" to pass the exam.","wants",["want","are wanting","were"],"Everyone は単数扱い。"]
+]);
+bankEG("文法・語法","動詞の語法",3,[
+ ["The doctor advised me "+BLANK+" smoking.","to stop",["stop of","stopping of","stopped"],"advise 人 to do = 人に〜するよう勧める。"],
+ ["He prevented me "+BLANK+" going out.","from",["to","of","for"],"prevent 人 from -ing = 人が〜するのを妨げる。"],
+ ["She suggested "+BLANK+" to the park.","going",["to go of","go of","went"],"suggest は目的語に動名詞を取る。suggest -ing。"],
+ ["I am used to "+BLANK+" up early.","getting",["get","got","to get of"],"be used to -ing = 〜することに慣れている。used to do は過去の習慣。"],
+ ["He used to "+BLANK+" here when he was young.","live",["living","lived","lives"],"used to + 原形 = 以前は〜していた。"],
+ ["The teacher made the students "+BLANK+" the poem aloud.","read",["to read","reading","reads"],"make 人 do = 人に〜させる（原形不定詞）。"],
+ ["Let me "+BLANK+" you with your homework.","help",["to help","helping","helps"],"let 人 do = 人に〜させる・〜させてあげる。"],
+ ["She had her hair "+BLANK+" yesterday.","cut",["to cut","cutting by her","cuts"],"have + 物 + 過去分詞 = 〜してもらう。"],
+ ["I saw him "+BLANK+" the street.","cross",["to cross of","crossed of","crosses"],"知覚動詞 see + 人 + 原形（全体を見た場合）。"],
+ ["He denied "+BLANK+" the money.","taking",["to take of","take of","took"],"deny -ing = 〜したことを否定する。"]
+]);
+bankEG("文法・語法","つなぎ言葉（ディスコースマーカー）",2,[
+ ["The plan was expensive. "+BLANK+", it took too much time.","Moreover",["However","Therefore","For example"],"追加の情報を加える Moreover（さらに）。"],
+ ["He studied hard. "+BLANK+", he failed the exam.","However",["Moreover","Therefore","In addition"],"逆接の However（しかしながら）。"],
+ ["It rained heavily. "+BLANK+", the game was canceled.","Therefore",["However","For instance","In contrast"],"結果を表す Therefore（そのため）。"],
+ ["Many fruits are rich in vitamins. "+BLANK+", oranges contain a lot of vitamin C.","For example",["However","As a result","On the other hand"],"例示の For example。"],
+ ["Tokyo is crowded and noisy. "+BLANK+", my hometown is quiet and peaceful.","In contrast",["In addition","Therefore","For example"],"対比の In contrast（対照的に）。"],
+ ["First, wash the rice. "+BLANK+", add water and start the cooker.","Next",["However","Finally of all","In contrast"],"手順の Next（次に）。"],
+ ["The hotel was clean and comfortable. "+BLANK+", the staff were very kind.","In addition",["However","Instead","Otherwise"],"追加の In addition（加えて）。"],
+ ["Hurry up; "+BLANK+", you will miss the train.","otherwise",["moreover","therefore of","for example"],"otherwise = さもないと。"]
+]);
+
+/* --- 読解・情報 --- */
+EG("読解・情報","お知らせ・案内の読み取り",1,()=>{
+  const place=pick(["City Library","Sports Center","Community Hall","Science Museum"]);
+  const open=pick([8,9,10]),close=open+pick([7,8,9]);
+  const closed=pick(["Monday","Tuesday","Wednesday"]);
+  const fee=pick([200,300,400,500]);
+  const passage=place+" — Information\nOpen: "+open+":00 a.m. – "+(close-12)+":00 p.m.\nClosed: every "+closed+"\nAdmission: "+fee+" yen for adults, free for children under 12";
+  const kind=R(0,2);
+  if(kind===0)return EQ("What time does the "+place+" close?",(close-12)+":00 p.m.",
+    uniqW((close-12)+":00 p.m.",[open+":00 a.m.",(close-11)+":00 p.m.",(close-13)+":00 p.m."]),
+    "案内の Open の欄を読む。閉館は "+(close-12)+":00 p.m.。",passage);
+  if(kind===1)return EQ("On which day is the "+place+" closed?",closed+"s",
+    uniqW(closed+"s",["Mondays","Tuesdays","Wednesdays","Sundays"].filter(d=>d!==closed+"s")),
+    "Closed: every "+closed+" とある。",passage);
+  const adults=R(2,3),kids=R(1,2),total=adults*fee;
+  return EQ("How much do "+adults+" adults and "+kids+" children (under 12) pay in total?",
+    total+" yen",uniqW(total+" yen",[(total+fee)+" yen",(total-fee)+" yen",(adults+kids)*fee+" yen",(total+2*fee)+" yen",fee+" yen"]),
+    "大人は1人 "+fee+" 円、12歳未満は無料。"+adults+"×"+fee+" = "+total+" 円。",passage);
+});
+EG("読解・情報","広告・料金表の読み取り",2,()=>{
+  const base=pick([800,1000,1200]),step=pick([400,500,600]);
+  const pA=base,pB=base+step,pC=base+2*step;
+  const passage="Fitness Club — Monthly Plans\nPlan A: "+pA+" yen — gym only\nPlan B: "+pB+" yen — gym + swimming pool\nPlan C: "+pC+" yen — gym + pool + personal trainer";
+  const kind=R(0,2);
+  if(kind===0)return EQ("Which is the cheapest plan that includes the swimming pool?","Plan B",
+    ["Plan A","Plan C","None of the plans"],
+    "プールが使えるのは Plan B と C。安いのは Plan B（"+pB+" 円）。",passage);
+  if(kind===1)return EQ("How much more is Plan C than Plan A per month?",(2*step)+" yen",
+    uniqW((2*step)+" yen",[step+" yen",(3*step)+" yen",(2*step+100)+" yen"]),
+    pC+" − "+pA+" = "+(2*step)+" 円。",passage);
+  const months=pick([3,6]);
+  return EQ("How much does Plan B cost for "+months+" months?",(pB*months)+" yen",
+    uniqW((pB*months)+" yen",[(pA*months)+" yen",(pC*months)+" yen",(pB*(months+1))+" yen",(pB*months+500)+" yen",(pB*(months-1))+" yen"]),
+    pB+"×"+months+" = "+(pB*months)+" 円。",passage);
+});
+EG("読解・情報","表・グラフの読み取り",2,()=>{
+  const acts=shuf(["Reading","Sports","Music","Cooking","Video games","Drawing"]);
+  const vals=shuf([12,18,24,31,38,45]).slice(0,4);
+  const rows=acts.slice(0,4).map((a,i)=>a+": "+vals[i]+"%").join("\n");
+  const passage="Survey: What do students do in their free time? (100 students)\n"+rows;
+  const maxI=vals.indexOf(Math.max.apply(null,vals));
+  const minI=vals.indexOf(Math.min.apply(null,vals));
+  const kind=R(0,2);
+  if(kind===0)return EQ("Which activity is the most popular?",acts[maxI],
+    acts.slice(0,4).filter((a,i)=>i!==maxI),
+    "割合が最も大きいのは "+acts[maxI]+"（"+vals[maxI]+"%）。",passage);
+  if(kind===1)return EQ("How many more students chose "+acts[maxI]+" than "+acts[minI]+"?",
+    (vals[maxI]-vals[minI])+" students",
+    uniqW((vals[maxI]-vals[minI])+" students",[(vals[maxI]-vals[minI]+5)+" students",vals[maxI]+" students",(vals[maxI]+vals[minI])+" students",(vals[maxI]-vals[minI]+10)+" students",vals[minI]+" students"]),
+    "100人中 "+vals[maxI]+" 人と "+vals[minI]+" 人。差は "+(vals[maxI]-vals[minI])+" 人。",passage);
+  return EQ("Which statement is true according to the survey?",
+    "More than 30 students chose "+acts[maxI]+".",
+    ["Fewer than 10 students chose "+acts[minI]+".",
+     acts[minI]+" is more popular than "+acts[maxI]+".",
+     "Half of the students chose "+acts[maxI]+"."],
+    acts[maxI]+" は "+vals[maxI]+"% = "+vals[maxI]+" 人で、30人より多い。",passage);
+});
+EG("読解・情報","天気予報の読み取り",2,()=>{
+  const days=["Friday","Saturday","Sunday","Monday"];
+  const temps=[R(18,24),R(20,27),R(19,26),R(17,23)];
+  const rains=shuf([10,30,60,90]);
+  const passage="Weather Forecast\n"+days.map((d,i)=>d+": "+temps[i]+"°C, chance of rain "+rains[i]+"%").join("\n");
+  const kind=R(0,2);
+  if(kind===0){const i=rains.indexOf(Math.min.apply(null,rains));
+    return EQ("Which day is the best for a picnic?",days[i],days.filter((d,j)=>j!==i),
+    "降水確率が最も低いのは "+days[i]+"（"+rains[i]+"%）。",passage);}
+  if(kind===1){const i=temps.indexOf(Math.max.apply(null,temps));
+    return EQ("Which day will be the warmest?",days[i],days.filter((d,j)=>j!==i),
+    "最高気温が最も高いのは "+days[i]+"（"+temps[i]+"°C）。",passage);}
+  const i=rains.indexOf(Math.max.apply(null,rains));
+  return EQ("On which day should you take an umbrella?",days[i],days.filter((d,j)=>j!==i),
+    "降水確率が最も高いのは "+days[i]+"（"+rains[i]+"%）。",passage);
+});
+EG("読解・情報","メールの読み取り",2,()=>{
+  const name=pick(["Ms. Tanaka","Mr. Smith","Ms. Lee","Mr. Brown"]);
+  const from=pick([2,3,4]),to=from+pick([1,2]);
+  const item=pick(["your notebook","the textbook","your sports shoes","a dictionary"]);
+  const passage="Dear students,\nThe English club meeting on Friday will start at "+to+":00 p.m., not at "+from+":00 p.m. Please bring "+item+" with you. If you cannot come, please let me know by Thursday.\n"+name;
+  const kind=R(0,2);
+  if(kind===0)return EQ("What time will the meeting start on Friday?",to+":00 p.m.",
+    uniqW(to+":00 p.m.",[from+":00 p.m.",(to+1)+":00 p.m.",(from-1)+":00 p.m."]),
+    "not at "+from+":00 p.m. とあるので、開始は "+to+":00 p.m.。変更前と取り違えない。",passage);
+  if(kind===1)return EQ("What should students bring to the meeting?",item.charAt(0).toUpperCase()+item.slice(1),
+    uniqW(item,["your notebook","the textbook","your sports shoes","a dictionary"].filter(x=>x!==item))
+      .map(s=>s.charAt(0).toUpperCase()+s.slice(1)),
+    "Please bring "+item+" とある。",passage);
+  return EQ("What is the main purpose of this email?",
+    "To tell students about a change in the meeting time",
+    ["To cancel the English club meeting","To ask students to join the English club","To introduce a new teacher"],
+    "会議の開始時刻の変更を知らせるメール。",passage);
+});
+EG("読解・情報","ポスター＋メール（複数資料）",3,()=>{
+  const fee=pick([1000,1200,1500]),disc=pick([200,300,500]);
+  const start=pick([10,11,14]);
+  const passage="[Poster] School Concert — Saturday, "+start+":00. Tickets: "+fee+" yen.\n[Email] Dear students, students of our school can buy tickets for "+disc+" yen less than the regular price. Please buy your ticket at the school office by Friday.";
+  const kind=R(0,1);
+  if(kind===0)return EQ("How much does a student of the school pay for a ticket?",
+    (fee-disc)+" yen",uniqW((fee-disc)+" yen",[fee+" yen",disc+" yen",(fee+disc)+" yen",(fee-disc+100)+" yen",(fee-2*disc>0?fee-2*disc:fee+2*disc)+" yen"]),
+    "通常 "+fee+" 円から "+disc+" 円引きで "+(fee-disc)+" 円。2つの資料を組み合わせる。",passage);
+  return EQ("Where should students buy their tickets?","At the school office",
+    ["At the concert hall","Online","At the station"],
+    "メールに buy your ticket at the school office とある。",passage);
+});
+bankEG("読解・情報","手順・指示の読み取り",1,[
+ ["What should you do first?",
+  "Wash your hands with soap.",
+  ["Put the rice in the cooker.","Add water to the rice.","Press the start button."],
+  "手順は First から順に読む。最初は手を洗うこと。",
+  "How to Cook Rice\nFirst, wash your hands with soap. Next, put the rice in the cooker and add water. Then, press the start button. Finally, wait for about 40 minutes."],
+ ["How long should you wait after pressing the start button?",
+  "About 40 minutes",["About 10 minutes","About 20 minutes","About an hour and a half"],
+  "Finally, wait for about 40 minutes とある。",
+  "How to Cook Rice\nFirst, wash your hands with soap. Next, put the rice in the cooker and add water. Then, press the start button. Finally, wait for about 40 minutes."],
+ ["What must you show at the entrance?",
+  "Your student card",["Your ticket money","Your library book","Your bag"],
+  "show your student card at the entrance とある。",
+  "Library Rules\nPlease show your student card at the entrance. You can borrow up to three books for two weeks. Please be quiet inside the library."],
+ ["How many books can you borrow at a time?",
+  "Up to three",["Up to two","Up to five","As many as you want"],
+  "borrow up to three books = 最大3冊まで借りられる。",
+  "Library Rules\nPlease show your student card at the entrance. You can borrow up to three books for two weeks. Please be quiet inside the library."]
+]);
+bankEG("読解・情報","会話の応答",1,[
+ ["A: Excuse me, how can I get to the station?<br>B: "+BLANK,
+  "Go straight and turn left at the second corner.",
+  ["Yes, it is near here.","I went there yesterday.","It takes ten minutes by bus only."],
+  "道を尋ねられたら行き方を答える。"],
+ ["A: Would you like some more tea?<br>B: "+BLANK,
+  "Yes, please. That would be nice.",
+  ["No, I don't like tea yesterday.","Yes, I would like to go.","Please give me the menu of the station."],
+  "Would you like 〜? への自然な応答。"],
+ ["A: I'm sorry I'm late. The train was delayed.<br>B: "+BLANK,
+  "That's all right. We have just started.",
+  ["You are welcome.","Yes, please.","I am late, too, yesterday."],
+  "謝罪への応答は That's all right.（大丈夫ですよ）。"],
+ ["A: How about going to the movies this weekend?<br>B: "+BLANK,
+  "That sounds great. Let's go on Saturday.",
+  ["I went to the movies last year.","The movie was interesting.","Yes, I am going to school."],
+  "提案 How about 〜? への応答。"],
+ ["A: Thank you very much for your help.<br>B: "+BLANK,
+  "You're welcome.",
+  ["Thank you, too, for nothing.","Yes, I helped you.","I am sorry to hear that."],
+  "感謝への応答は You're welcome."],
+ ["A: I have a headache today.<br>B: "+BLANK,
+  "I'm sorry to hear that. You should rest.",
+  ["Congratulations!","That sounds fun.","Me too, I am happy."],
+  "体調不良を聞いたら I'm sorry to hear that."],
+ ["A: May I speak to Mr. Kato, please?<br>B: "+BLANK,
+  "I'm afraid he is out now. Can I take a message?",
+  ["Yes, he speaks English.","No, you may not speak Japanese.","He is speaking to the station."],
+  "電話の応答。take a message = 伝言を受ける。"],
+ ["A: What do you think of this plan?<br>B: "+BLANK,
+  "I think it is a good idea.",
+  ["I think of it yesterday.","It thinks well.","Yes, I do think of plans."],
+  "意見を尋ねる What do you think of 〜? への応答。"]
+]);
+const PASSAGES=[
+ {text:"Many schools in Japan now have small gardens. Students grow vegetables such as tomatoes and cucumbers there. Teachers say that working in the garden helps students understand where food comes from. Some students who did not like vegetables began to eat them after growing them by themselves. The garden is also a good place for students to talk with each other outside the classroom.",
+  main:["School gardens help students learn about food and enjoy vegetables.",
+   ["Students should grow all the food they eat at school.","Tomatoes and cucumbers are the most popular vegetables in Japan.","Teachers should work in gardens instead of teaching in classrooms."],
+   "全体を通して、学校の菜園が生徒に与える良い影響が述べられている。"],
+  detail:["Why did some students begin to eat vegetables?",
+   "Because they grew the vegetables by themselves.",
+   ["Because the vegetables became cheaper.","Because teachers told them to eat more.","Because the garden was near the classroom."],
+   "after growing them by themselves の部分が根拠。"],
+  infer:["What can we learn from the passage?",
+   "Growing food can change students' attitudes toward eating.",
+   ["All students dislike vegetables at first.","School gardens are larger than classrooms.","Students sell vegetables at school."],
+   "自分で育てたことで野菜を食べるようになった、という変化から読み取れる。"]},
+ {text:"Sleep is important for learning. When we sleep, our brains organize the information we learned during the day. In one study, students who slept well after studying remembered more words than students who stayed up late. Experts say that teenagers need about eight hours of sleep every night. However, many students use smartphones late at night and do not get enough sleep.",
+  main:["Getting enough sleep helps students remember what they learn.",
+   ["Smartphones are the best tool for studying.","Teenagers should study late at night.","Brains work only during the day."],
+   "睡眠と学習・記憶の関係が中心話題。"],
+  detail:["According to the passage, how much sleep do teenagers need?",
+   "About eight hours a night.",["About five hours a night.","More than ten hours a night.","It is not mentioned."],
+   "teenagers need about eight hours of sleep と明記されている。"],
+  infer:["What is one problem mentioned in the passage?",
+   "Many students do not sleep enough because of smartphones.",
+   ["Students study too many words every day.","Experts do not agree about sleep.","Schools start too early in the morning."],
+   "However 以降で、スマホで夜更かしして睡眠不足になる問題が挙げられている。"]},
+ {text:"A small library in a town in Finland has a café inside it. People can drink coffee while reading books or newspapers. The library also lends tools, sports equipment, and even musical instruments. The staff say the library is not only a place for books but also a place where people in the town can meet. On weekends, many families spend several hours there.",
+  main:["The library serves as a place for people to gather, not just to read.",
+   ["Coffee is the most popular drink in Finland.","Musical instruments are expensive to buy.","Families should spend weekends at home."],
+   "not only a place for books but also a place where people can meet が要点。"],
+  detail:["What can people borrow from the library besides books?",
+   "Tools, sports equipment, and musical instruments.",
+   ["Coffee and newspapers.","Cars and bicycles.","Clothes and shoes."],
+   "lends tools, sports equipment, and even musical instruments とある。"],
+  infer:["Why do many families stay at the library for hours?",
+   "Because it offers various services and a comfortable place to meet.",
+   ["Because books there are very long.","Because the café is the only one in town.","Because they must return tools on weekends."],
+   "カフェや貸出サービスがあり、集まる場所になっていることから推測できる。"]},
+ {text:"Bees play an important role in farming. As they move from flower to flower, they carry pollen, which helps plants make seeds and fruit. About one third of the food we eat depends on bees and other insects. In recent years, however, the number of bees has been decreasing because of pesticides and the loss of flowers. Some farmers now plant flowers around their fields to protect bees.",
+  main:["Bees are essential for food production, but their numbers are falling.",
+   ["Farmers should stop using fields.","Flowers are more important than vegetables.","Pesticides help bees make honey."],
+   "前半で蜂の重要性、後半で減少の問題が述べられている。"],
+  detail:["How do bees help plants make seeds and fruit?",
+   "By carrying pollen from flower to flower.",
+   ["By eating harmful insects.","By planting flowers around fields.","By making honey for farmers."],
+   "they carry pollen, which helps plants make seeds and fruit が根拠。"],
+  infer:["Why do some farmers plant flowers around their fields?",
+   "To give bees a better environment and protect them.",
+   ["To sell the flowers at markets.","To keep bees away from their crops.","To make their fields look beautiful."],
+   "to protect bees と目的が示されている。"]}
+];
+EG("読解・情報","短文読解（要点）",2,()=>{
+  const p=pick(PASSAGES);
+  return EQ("What is the main idea of the passage?",p.main[0],p.main[1],p.main[2],p.text);
+});
+EG("読解・情報","短文読解（内容一致）",2,()=>{
+  const p=pick(PASSAGES);
+  return EQ(p.detail[0],p.detail[1],p.detail[2],p.detail[3],p.text);
+});
+EG("読解・情報","短文読解（推論）",3,()=>{
+  const p=pick(PASSAGES);
+  return EQ(p.infer[0],p.infer[1],p.infer[2],p.infer[3],p.text);
+});
+bankEG("読解・情報","言い換え（パラフレーズ）",2,[
+ [noteQ("The task was far from easy.","最も近い意味の文はどれか。"),
+  "The task was very difficult.",
+  ["The task was quite easy.","The task was almost finished.","The task was done far away."],
+  "far from 〜 = 決して〜ではない。far from easy = とても難しい。"],
+ [noteQ("He is anything but a coward.","最も近い意味の文はどれか。"),
+  "He is not a coward at all.",
+  ["He is a complete coward.","He is afraid of everything.","He wants to be a coward."],
+  "anything but 〜 = 決して〜ではない。"],
+ [noteQ("She cannot help laughing at his jokes.","最も近い意味の文はどれか。"),
+  "She cannot stop herself from laughing at his jokes.",
+  ["She cannot laugh at his jokes.","She does not want to help him laugh.","His jokes are not funny to her."],
+  "cannot help -ing = 〜せずにはいられない。"],
+ [noteQ("The store is within walking distance of my house.","最も近い意味の文はどれか。"),
+  "I can walk to the store from my house.",
+  ["The store is too far to walk to.","I must take a bus to the store.","The store is inside my house."],
+  "within walking distance = 歩いて行ける距離に。"],
+ [noteQ("He made up his mind to study abroad.","最も近い意味の文はどれか。"),
+  "He decided to study abroad.",
+  ["He changed his mind about studying abroad.","He imagined studying abroad.","He gave up studying abroad."],
+  "make up one's mind = 決心する。"],
+ [noteQ("The meeting was put off until next week.","最も近い意味の文はどれか。"),
+  "The meeting was postponed until next week.",
+  ["The meeting was canceled forever.","The meeting ended early last week.","The meeting was held as planned."],
+  "put off = postpone（延期する）。"]
+]);
+bankEG("読解・情報","指示語の内容",2,[
+ ["What does the underlined word refer to?",
+  "The new bridge",
+  ["The river","The town","The people"],
+  "直前の文の主語 the new bridge を指す。",
+  "The town built a new bridge over the river last year. <u>It</u> connects the town with the station, so many people use it every day."],
+ ["What does the underlined word refer to?",
+  "The students",
+  ["The teacher","The questions","The classroom"],
+  "They は直前の the students を指す。",
+  "The teacher asked the students some questions. <u>They</u> answered them in pairs and shared their ideas with the class."],
+ ["What does the underlined word refer to?",
+  "Reading books every day",
+  ["Going to the library","Buying new books","Writing a diary"],
+  "This は前の文全体の内容（毎日読書すること）を指す。",
+  "My grandfather reads books every day. <u>This</u> keeps his mind active and gives him new ideas."],
+ ["What does the underlined word refer to?",
+  "Plastic bottles",
+  ["The city","The boxes","The volunteers"],
+  "them は plastic bottles を指す。",
+  "The city collects plastic bottles every Friday. Volunteers wash <u>them</u> and put them into large boxes."]
+]);
+bankEG("読解・情報","段落の空所補充",2,[
+ ["Which sentence best fits in the blank?",
+  "However, not everyone agrees with this idea.",
+  ["For example, many people agree with it.","As a result, everyone was happy.","In addition, the idea is very popular."],
+  "後ろで反対意見が続くので、逆接の However で始まる文が入る。",
+  "Some people say that school uniforms are good because students do not need to choose clothes every morning. "+BLANK+" They say students should be free to express themselves through their clothes."],
+ ["Which sentence best fits in the blank?",
+  "For example, she practices the piano every morning.",
+  ["However, she hates music.","As a result, she stopped practicing.","In contrast, her brother likes sports."],
+  "具体例を挙げる For example が適切。",
+  "My sister is very hardworking. "+BLANK+" She also reviews her lessons every night before going to bed."],
+ ["Which sentence best fits in the blank?",
+  "As a result, many people could not go to work.",
+  ["For example, trains are useful.","However, the snow was beautiful.","In addition, winter is cold."],
+  "大雪の結果を述べる As a result が適切。",
+  "It snowed heavily last night and the trains stopped running. "+BLANK+" Schools in the area were also closed."],
+ ["Which sentence best fits in the blank?",
+  "In addition, it is good for your health.",
+  ["However, it is bad for your health.","For example, walking is exercise.","As a result, you will get sick."],
+  "良い点をさらに加える In addition が適切。",
+  "Walking to school saves money. "+BLANK+" It also gives you time to think about your day."]
+]);
+bankEG("読解・情報","要約の空所補充",3,[
+ ["Which word best completes the summary?",
+  "important",
+  ["useless","dangerous","expensive"],
+  "要約: 睡眠は学習にとって重要である。本文の中心内容と一致する。",
+  "Sleep helps the brain organize information learned during the day. Students who sleep well remember more than those who stay up late.\nSummary: Sleep is "+BLANK+" for learning and memory."],
+ ["Which word best completes the summary?",
+  "decrease",
+  ["increase","stay the same in number","move to cities"],
+  "要約: 蜂の数は減少している。has been decreasing と一致する。",
+  "Bees carry pollen and help plants make seeds and fruit. Recently, their numbers have been falling because of pesticides and the loss of flowers.\nSummary: Bees are essential for farming, but their numbers continue to "+BLANK+"."],
+ ["Which word best completes the summary?",
+  "meet",
+  ["study alone","buy books","drink coffee only"],
+  "要約: 図書館は人々が集まる場所である。",
+  "The library has a café and lends tools and instruments. People in the town gather there on weekends.\nSummary: The library is a place where people can "+BLANK+" and use various services."],
+ ["Which word best completes the summary?",
+  "grow",
+  ["buy","sell","cook"],
+  "要約: 自分で野菜を育てることで食べるようになる。",
+  "Students grow vegetables in the school garden. Some who disliked vegetables began to eat them after growing them themselves.\nSummary: When students "+BLANK+" vegetables themselves, they may start to enjoy eating them."]
+]);
+
+/* --- 英語 UI --- */
+let ENG_CAT="all",ENG_LV=1,ENG_MODE="single";
+let engCur=null,engAnswered=false,engCount=0;
+const engStats={n:0,ok:0,streak:0};
+const engHistArr=[];
+const ENG_CATS=["語彙","文法・語法","読解・情報"];
+const ENG_COLOR={"語彙":"#0e7c86","文法・語法":"#5b5bd6","読解・情報":"#c2571b"};
+function engPool(){return ENG_GENS.filter(g=>(ENG_CAT==="all"||g.cat===ENG_CAT)&&
+  (ENG_LV===1?g.lv===1:(ENG_LV===2?g.lv<=2:g.lv>=2)));}
+function makeEngQuestion(){
+  const pool=engPool();
+  for(let attempt=0;attempt<300&&pool.length;attempt++){
+    const gen=pick(pool);
+    let q=null;
+    try{q=gen();}catch(e){q=null;}
+    if(!q)continue;
+    const choices=shuf([q.ans].concat(q.wrongs));
+    if(choices.length!==4||new Set(choices.map(stripTags)).size!==4)continue;
+    q.cat=gen.cat;q.pat=gen.pat;q.lv=gen.lv;q.choices=choices;q.correctIdx=choices.indexOf(q.ans);
+    return q;
+  }
+  return null;
+}
+function renderEngCats(){
+  const cnt=cat=>ENG_GENS.filter(g=>(cat==="all"||g.cat===cat)&&
+    (ENG_LV===1?g.lv===1:(ENG_LV===2?g.lv<=2:g.lv>=2))).length;
+  let html='<button class="unit" data-cat="all" aria-pressed="'+(ENG_CAT==="all")+'">全体ランダム<small>'+cnt("all")+" パターン</small></button>";
+  html+=ENG_CATS.map(c=>'<button class="unit" data-cat="'+c+'" aria-pressed="'+(ENG_CAT===c)+'">'+c+"<small>"+cnt(c)+" パターン</small></button>").join("");
+  $("engCatChips").innerHTML=html;
+  document.querySelectorAll("#engCatChips .unit").forEach(b=>b.onclick=()=>{
+    ENG_CAT=b.dataset.cat;renderEngCats();refreshEng();});
+}
+function renderEngPatList(){
+  $("engPatList").innerHTML=ENG_CATS.map(c=>
+    "<h3>"+c+"</h3><ul>"+ENG_GENS.filter(g=>g.cat===c).map(g=>
+      "<li>"+g.pat+(g.lv===2?"（応用）":g.lv===3?"（共通テスト）":"")+"</li>").join("")+"</ul>").join("");
+  $("engTotalPat").textContent=ENG_GENS.length;
+}
+function updateEngStats(){
+  $("engStN").textContent=engStats.n;
+  $("engStRate").textContent=engStats.n?Math.round(engStats.ok/engStats.n*100)+"%":"–";
+  $("engStStreak").textContent=engStats.streak;
+  $("engHist").innerHTML=engHistArr.slice(-14).map(h=>'<i class="'+(h?"ok":"ng")+'"></i>').join("");
+}
+function engMetaHTML(q){
+  return '<span class="badge" style="background:'+ENG_COLOR[q.cat]+'">'+q.cat+"</span>"+
+    '<span class="badge lv">'+LV_LABEL[q.lv]+"</span>"+
+    '<span class="pat">パターン: '+q.pat+"</span>";
+}
+function newEngQuestion(){
+  engCur=makeEngQuestion();engAnswered=false;engCount++;
+  if(!engCur){$("engQText").textContent="問題を生成できませんでした。分野を変えてみてください。";return;}
+  $("engMeta").innerHTML=engMetaHTML(engCur)+'<span class="qno">Q'+engCount+"</span>";
+  const ps=$("engPassage");
+  if(engCur.passage){ps.hidden=false;ps.innerHTML=engCur.passage.replace(/\n/g,"<br>");}
+  else{ps.hidden=true;ps.innerHTML="";}
+  $("engQText").innerHTML=engCur.q;
+  $("engChoices").innerHTML=engCur.choices.map((c,i)=>
+    '<button class="choice" data-i="'+i+'"><span class="lab">'+"ABCD"[i]+"</span><span>"+c+"</span></button>").join("");
+  document.querySelectorAll("#engChoices .choice").forEach(b=>b.onclick=()=>answerEng(+b.dataset.i));
+  const v=$("engVerdict");v.className="verdict";v.innerHTML="";
+  $("engGiveBtn").disabled=false;
+}
+function answerEng(i){
+  if(engAnswered||!engCur)return;
+  engAnswered=true;
+  const ok=i===engCur.correctIdx;
+  engStats.n++;if(ok){engStats.ok++;engStats.streak++;}else engStats.streak=0;
+  engHistArr.push(ok);updateEngStats();
+  document.querySelectorAll("#engChoices .choice").forEach((b,j)=>{
+    b.disabled=true;
+    if(j===engCur.correctIdx)b.classList.add("correct");
+    else if(j===i)b.classList.add("wrong");
+  });
+  const v=$("engVerdict");
+  v.className="verdict show "+(ok?"ok":"ng");
+  v.innerHTML='<b class="head">'+(ok?"○ 正解！":"× 不正解")+"</b>　正解は <b>"+"ABCD"[engCur.correctIdx]+"</b>"+
+    '<div class="exp">'+engCur.exp+"</div>";
+  $("engGiveBtn").disabled=true;
+}
+function giveUpEng(){
+  if(engAnswered||!engCur)return;
+  engAnswered=true;engStats.n++;engStats.streak=0;engHistArr.push(false);updateEngStats();
+  document.querySelectorAll("#engChoices .choice").forEach((b,j)=>{
+    b.disabled=true;if(j===engCur.correctIdx)b.classList.add("correct");});
+  const v=$("engVerdict");
+  v.className="verdict show ng";
+  v.innerHTML='<b class="head">答えは '+"ABCD"[engCur.correctIdx]+"</b>"+
+    '<div class="exp">'+engCur.exp+"</div>";
+  $("engGiveBtn").disabled=true;
+}
+function newEngSet(){
+  const items=[];const used=new Set();
+  let guard=0;
+  while(items.length<10&&guard++<400){
+    const q=makeEngQuestion();
+    if(!q)break;
+    const key=q.cat+"/"+q.pat+"/"+stripTags(q.q)+stripTags(q.passage);
+    if(used.has(key)&&guard<250)continue;
+    used.add(key);items.push(q);
+  }
+  $("engSetTitle").textContent="10問セット（英語・"+(ENG_CAT==="all"?"全体":ENG_CAT)+"）";
+  $("engSetList").className="setlist";
+  $("engToggleAns").textContent="解答・解説を表示";
+  $("engSetList").innerHTML=items.map((q,i)=>
+    '<div class="setitem"><div class="qmeta">'+engMetaHTML(q)+"</div>"+
+    (q.passage?'<div class="passage">'+q.passage.replace(/\n/g,"<br>")+"</div>":"")+
+    '<div class="qtext engQ">('+(i+1)+") "+q.q+"</div>"+
+    '<div class="choices">'+q.choices.map((c,j)=>
+      '<div class="choice"><span class="lab">'+"ABCD"[j]+"</span><span>"+c+"</span></div>").join("")+"</div>"+
+    '<div class="ans"><b>答え: '+"ABCD"[q.correctIdx]+"　"+q.ans+"</b><br>"+q.exp+"</div></div>").join("");
+}
+function refreshEng(){
+  if(ENG_MODE==="single"){engCount=0;newEngQuestion();}
+  else newEngSet();
+}
+$("engNextBtn").onclick=()=>newEngQuestion();
+$("engGiveBtn").onclick=giveUpEng;
+$("engNewSet").onclick=newEngSet;
+$("engToggleAns").onclick=()=>{
+  const el=$("engSetList");const on=el.classList.toggle("reveal");
+  $("engToggleAns").textContent=on?"解答・解説を隠す":"解答・解説を表示";};
+document.querySelectorAll("#engLvSeg button").forEach(b=>b.onclick=()=>{
+  ENG_LV=+b.dataset.lv;
+  document.querySelectorAll("#engLvSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderEngCats();refreshEng();});
+document.querySelectorAll("#engModeSeg button").forEach(b=>b.onclick=()=>{
+  ENG_MODE=b.dataset.mode;
+  document.querySelectorAll("#engModeSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("engSingleView").hidden=ENG_MODE!=="single";
+  $("engSetView").hidden=ENG_MODE!=="set";
+  refreshEng();});
+let ACTIVE="math";
+$("english").addEventListener("click",()=>{ACTIVE="eng";});
+$("english").addEventListener("focusin",()=>{ACTIVE="eng";});
+$("mathSection").addEventListener("click",()=>{ACTIVE="math";});
+$("mathSection").addEventListener("focusin",()=>{ACTIVE="math";});
+
 renderTabs();renderUnits();renderPatList();updateStats();newQuestion();
+renderEngCats();renderEngPatList();updateEngStats();newEngQuestion();
 </script>
 </body>
 </html>
